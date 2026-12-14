@@ -1,0 +1,5 @@
+ID,Name,Brand,Price_INR,Eco_Score,Traffic_Light,Verdict,Materials,Carbon_CO2e,Water_Liters,Labor
+poly_knit,Ribbed Polyester Knit,Fast-Fashion Retail #890412004512,1490,34,RED,High Impact - Needs Swap,85% Virgin Polyester / 15% Acrylic,13.9 kg,2400 L,Unverified Tier-3
+blend_hoodie,Cotton-Poly Everyday Hoodie,Mainstream Streetwear #890412006120,1899,58,YELLOW,Moderate Impact,60% Cotton / 40% Polyester,7.8 kg,1650 L,Partial Tier-1 Audit
+denim_jacket,Recycled Denim Jacket,ReWeave Circular #890412007893,2650,82,GREEN,Eco-Friendly Choice,80% Recycled / 20% Organic,4.1 kg,480 L,SA8000 Certified
+linen_skirt,Organic Linen Skirt,EarthLoom Studio #890412009104,1850,89,GREEN,Eco-Friendly Choice,100% GOTS Flax Linen,2.6 kg,310 L,Fair Trade Living Wage

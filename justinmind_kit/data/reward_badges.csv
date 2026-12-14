@@ -1,0 +1,7 @@
+Badge_ID,Title,Unlock_Condition,Trigger_Screen,Default_Status
+first_scan,First Scan,Scan 1 clothing barcode or care label,02_Scan,Locked
+eco_80,Eco-Shopper 80+,Scan or view any garment with score >= 80,03c_EcoScore_Green,Locked
+swapper,Circular Swapper,Choose 1 Pre-Loved / Ethical / Rental match,04_Swap,Locked
+rewear,Re-Wear Pioneer,Log 1 Re-Wear or Repair action,05_Points_Badges,Locked
+sharer,Impact Sharer,Share 1 Eco-Score card,03a_EcoScore_Red,Locked
+champ_500,Eco-Champion 500+,Reach GreenPoints >= 500,05_Points_Badges,Locked

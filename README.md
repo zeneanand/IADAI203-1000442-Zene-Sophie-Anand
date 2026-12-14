@@ -1,39 +1,28 @@
-# SustainStyle — Interactive Prototype (FA-2)
+# SustainStyle — Justinmind Prototype Kit & FA-2 Submission
 
 **Course:** Critical and Creative Thinking (`IADAI203`)  
 **Student:** Zene Sophie Anand (`1000442` · Grade `12AI`)  
 **Client Scenario:** GreenLab Innovations Pvt. Ltd.  
-**FA-1 Canva Blueprint:** [SustainStyle Whiteboard (FA-1)](https://www.canva.com/design/DAHb5Ul9ZZs/4TcYnBWvnDHQtsARqI1j9A/edit)  
-**Live Streamlit Prototype:** [Launch SustainStyle App](https://iadai203-1000442-zene-sophie-anand-afvxjyqwbfpme5ehs64zdi.streamlit.app/)
+**Color Palette (Coolors.co):** [View Cohesive Botanical Palette](https://coolors.co/1b4e39-22a06b-dde0bc-f7f3e4-ffb340-ffde59-ffc368-e04f3e)
 
 ---
 
-## What Was Built in FA-2
+## Repository Contents (Justinmind + Mobile Prototype + UX Journal)
 
-Translating the FA-1 Morphological Chart MVP path, SCAMPER ideation, and Storyboard into a working, user-tested interactive prototype:
+1. **`justinmind_kit/` — Complete Justinmind Build & Import Kit**
+   - **`screens/` (`390 × 844 px` Editable Vector SVGs):**
+     - `01_Home.svg` (Topmost navigation tabs, leaf hero banner, Water Saved & Reward Badges summary, Daily Impact Tip, and Red/Yellow/Green recent scans)
+     - `02_Scan.svg` (Hybrid Barcode + Fabric Tag OCR scanner + 3 sample hangtags)
+     - `03a_EcoScore_Red.svg`, `03b_EcoScore_Yellow.svg`, `03c_EcoScore_Green.svg` (Traffic-Light Eco-Score switcher + 4-part breakdown)
+     - `04_Swap.svg` (Pre-Loved, Certified Ethical & Local Rental matches)
+     - `05_Points_Badges.svg` (420 GreenPoints, Level 3→4 progress, 6 Auto-Unlock Reward Badges & Redeemable Eco-Rewards)
+   - **`data/` (CSV Data Masters for Justinmind):**
+     - `garments.csv`, `alternatives.csv`, `reward_badges.csv`, `eco_rewards.csv`
+   - **`JUSTINMIND_SETUP_GUIDE.md`:** Step-by-step instructions to paste the SVGs onto `390×844` Justinmind screens, import the CSV Data Masters, wire click Events & Badge variables, and publish a shareable Justinmind Cloud prototype link.
+   - **`coolors_palette.txt`:** Exact hex codes (`#1B4E39`, `#22A06B`, `#DDE0BC`, `#F7F3E4`, `#FFB340`, `#FFDE59`, `#FFC368`, `#E04F3E`).
 
-1. **Live Streamlit Web Prototype (`app.py`)**
-   - **Home Dashboard (`"Good style. Better planet."`):** Live Water Saved (`10,600 L`), CO₂ Avoided (`31.8 kg`), GreenPoints (`420 pts`), daily impact tip, and clickable recent garment scans.
-   - **Hybrid Barcode + Care-Label OCR Scanner:** 1-tap guest scan (no login wall) with mode toggle between `Barcode Scan` and `Fabric Tag OCR`.
-   - **Fashion Nutrition Label (`Eco-Score`):** 0–100 Traffic-Light rating (Red / Yellow / Green), 4-metric breakdown (`Materials`, `Carbon Footprint`, `Water Usage`, `Ethical Labor`), interactive **Cost-Per-Wear** calculator, and **Social Impact Sharing** (`+15 pts`).
-   - **AI Greener Alternatives (`Swap`):** Filterable *Pre-Loved Match*, *Certified Ethical*, and *Local Rental* recommendations (`Vintage Merino Ribbed Knit`, `Organic Cotton Fisherman Knit`, `Weekend Capsule Knit Rental`).
-   - **GreenPoints & Circular Actions (`Points`):** Level 3 → 4 progress bar, circular actions (`Re-wore Existing Outfit +15 pts`, `Repaired/Donated +30 pts`), and redeemable tiered rewards (`₹200 Tailor & Repair Voucher`, `15% Off Verified Thrift Credit`, `Plant 2 Mangroves`).
-   - **Digital Wardrobe Auditor (`Wardrobe`):** Track garment wears and extend wardrobe lifespan.
+2. **`prototype/` — Interactive HTML5 Mobile Reference (`index.html` & `v1_baseline.html`)**
+   - Interactive `390×844` mobile browser reference demonstrating all screen transitions, Red/Yellow/Green Eco-Score switching, and automatic Reward Badges.
 
-2. **Mobile HTML Prototype (`prototype/index.html` & `prototype/v1_baseline.html`)**
-   - Standalone 390×844 mobile-framed click-through prototype + pre-testing v1.0 baseline.
-
-3. **UI Screenshots (`screenshots/`)**
-   - All final v2.0 screen flows (`01_`–`05_`) plus v1.0 pre-testing baselines (`before_01_`–`before_03_`).
-
-4. **UX Design Journal (`SustainStyle_UX_Design_Journal_FA2.pdf`)**
-   - Complete 6-page submission PDF with User Personas, Design Rationale, Visual System, App UI Flows, Stage 7 User Testing Log (3 testers), and Before-and-After Refinements.
-
----
-
-## Run Locally
-
-```bash
-pip install -r requirements.txt
-streamlit run app.py
-```
+3. **`screenshots/` & `SustainStyle_UX_Design_Journal_FA2.pdf`**
+   - High-resolution UI screenshots and the 6-page UX Design Journal PDF (User Personas, Design Rationale, Visual System, Stage 7 User Testing Log, and Before-and-After Refinements).

@@ -1,0 +1,7 @@
+ID,For_Garment,Category,Title,Price,Eco_Score,CO2_Saved,Water_Saved,Bonus_Points
+alt_merino,Ribbed Polyester Knit,Pre-Loved Match,Vintage Merino Ribbed Knit,₹1250,94,-88% CO2e,-2400 L,20
+alt_fisherman,Ribbed Polyester Knit,Certified Ethical,Organic Cotton Fisherman Knit,₹1980,88,-71% CO2e,-1750 L,20
+alt_rental,Ribbed Polyester Knit,Local Rental,Weekend Capsule Knit Rental,₹450/wk,91,-82% CO2e,-2100 L,25
+alt_recycled_hoodie,Cotton-Poly Everyday Hoodie,Certified Ethical,100% Recycled Cotton Hoodie,₹1950,89,-62% CO2e,-1420 L,20
+alt_thrift_hoodie,Cotton-Poly Everyday Hoodie,Pre-Loved Match,Pre-Loved Heavyweight Pullover,₹890,95,-91% CO2e,-1650 L,25
+alt_linen_swap,Organic Linen Skirt,Pre-Loved Match,Pre-Loved Midi Flax Skirt,₹920,96,-89% CO2e,-310 L,25

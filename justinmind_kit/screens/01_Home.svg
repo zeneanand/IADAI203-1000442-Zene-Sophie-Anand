@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844">
+<g id="StatusBar_Header">
+  <rect x="0" y="0" width="390" height="844" fill="#F7F3E4"/>
+  <text x="22" y="26" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#141C17">9:41</text>
+  <rect x="149" y="10" width="92" height="22" rx="11" fill="#101B16"/>
+  <text x="368" y="26" text-anchor="end" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#141C17">5G · 94%</text>
+  <rect x="0" y="42" width="390" height="48" fill="#F7F3E4"/>
+  <line x1="0" y1="90" x2="390" y2="90" stroke="#1B4E39" stroke-opacity="0.12"/>
+  <rect x="18" y="51" width="30" height="30" rx="9" fill="#1B4E39"/>
+  <path d="M39 58C31 58 26 63 26 71C34 71 39 66 39 58Z" fill="#FFDE59"/>
+  <text x="56" y="72" font-family="Fraunces, Georgia, serif" font-size="19" font-weight="700" fill="#1B4E39">SustainStyle</text>
+  <rect x="292" y="52" width="80" height="28" rx="14" fill="#FFDE59" stroke="#1B4E39" stroke-opacity="0.18"/>
+  <text x="332" y="70" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="800" fill="#1B4E39">420 pts</text>
+</g>
+<g id="Top_Navigation_Tabs">
+  <rect x="0" y="90" width="390" height="44" fill="#FFFFFF"/>
+  <line x1="0" y1="134" x2="390" y2="134" stroke="#1B4E39" stroke-opacity="0.12"/>
+  <g id="TopTab_home">
+    <rect x="16" y="98" width="66" height="28" rx="10" fill="#1B4E39"/>
+    <text x="49" y="116" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">Home</text>
+  </g>
+  <g id="TopTab_scan">
+    <rect x="90" y="98" width="66" height="28" rx="10" fill="#F7F3E4"/>
+    <text x="123" y="116" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#48544B">Scan</text>
+  </g>
+  <g id="TopTab_score">
+    <rect x="164" y="98" width="66" height="28" rx="10" fill="#F7F3E4"/>
+    <text x="197" y="116" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#48544B">Eco-Score</text>
+  </g>
+  <g id="TopTab_swap">
+    <rect x="238" y="98" width="66" height="28" rx="10" fill="#F7F3E4"/>
+    <text x="271" y="116" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#48544B">Swap</text>
+  </g>
+  <g id="TopTab_points">
+    <rect x="312" y="98" width="66" height="28" rx="10" fill="#F7F3E4"/>
+    <text x="345" y="116" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#48544B">Points</text>
+  </g>
+</g>
+<g id="Hero_Banner">
+  <rect x="16" y="148" width="358" height="114" rx="18" fill="#1B4E39"/>
+  <path d="M358 154C320 154 294 180 294 218C332 218 358 192 358 154Z" fill="#DDE0BC" fill-opacity="0.28"/>
+  <path d="M294 218C314 198 336 176 358 154" stroke="#FFDE59" stroke-width="2.5" stroke-opacity="0.55" stroke-linecap="round"/>
+  <text x="32" y="172" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10" font-weight="800" fill="#FFDE59" letter-spacing="1">WEAR BETTER · LIVE GREENER</text>
+  <text x="32" y="198" font-family="Fraunces, Georgia, serif" font-size="21" font-weight="700" fill="#FFFFFF">Good style. Better planet.</text>
+  <text x="32" y="220" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" fill="#FFFFFF" fill-opacity="0.9">Scan tags, read simple Red/Yellow/Green scores,</text>
+  <text x="32" y="236" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" fill="#FFFFFF" fill-opacity="0.9">swap sustainably, and earn Reward Badges.</text>
+</g>
+<g id="Summary_Stats">
+  <rect x="16" y="274" width="174" height="68" rx="14" fill="#E3F3F8" stroke="#1B4E39" stroke-opacity="0.12"/>
+  <text x="28" y="294" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10" font-weight="800" fill="#176682">WATER SAVED</text>
+  <text x="28" y="324" font-family="Fraunces, Georgia, serif" font-size="20" font-weight="700" fill="#1B4E39">10,600 L</text>
+  <rect x="200" y="274" width="174" height="68" rx="14" fill="#FFF6DB" stroke="#1B4E39" stroke-opacity="0.12"/>
+  <text x="212" y="294" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10" font-weight="800" fill="#8F5B00">REWARD BADGES</text>
+  <text x="212" y="324" font-family="Fraunces, Georgia, serif" font-size="20" font-weight="700" fill="#1B4E39">0 / 6 Unlocked</text>
+</g>
+<g id="Daily_Tip_Card">
+  <rect x="16" y="354" width="358" height="58" rx="12" fill="#FFE8B5" stroke="#FFB340"/>
+  <rect x="16" y="354" width="6" height="58" rx="3" fill="#FFB340"/>
+  <text x="32" y="376" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="800" fill="#6D4200">Daily Impact Tip</text>
+  <text x="32" y="395" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#3D2C0F">One cotton tee uses 2,700 L of water. Scan or re-wear first!</text>
+</g>
+<g id="CTA_Open_Scanner">
+  <rect x="16" y="424" width="358" height="44" rx="12" fill="#1B4E39"/>
+  <text x="195" y="451" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Open Hybrid Barcode / OCR Scanner →</text>
+</g>
+<g id="Recent_Garment_Scans">
+  <text x="16" y="492" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="800" fill="#1B4E39">Recent Garment Scans</text>
+  <rect x="16" y="504" width="358" height="56" rx="14" fill="#FFFFFF" stroke="#1B4E39" stroke-opacity="0.12"/>
+  <text x="30" y="527" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#141C17">Ribbed Polyester Knit</text>
+  <text x="30" y="544" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#6C786E">Fast-Fashion · 13.9 kg CO2e</text>
+  <rect x="288" y="519" width="72" height="24" rx="12" fill="#FDECEB"/>
+  <text x="324" y="535" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="800" fill="#E04F3E">34 · Red</text>
+
+  <rect x="16" y="570" width="358" height="56" rx="14" fill="#FFFFFF" stroke="#1B4E39" stroke-opacity="0.12"/>
+  <text x="30" y="593" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#141C17">Cotton-Poly Hoodie</text>
+  <text x="30" y="610" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#6C786E">Blended · 7.8 kg CO2e</text>
+  <rect x="276" y="585" width="84" height="24" rx="12" fill="#FFF4D6"/>
+  <text x="318" y="601" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="800" fill="#C97A00">58 · Yellow</text>
+
+  <rect x="16" y="636" width="358" height="56" rx="14" fill="#FFFFFF" stroke="#1B4E39" stroke-opacity="0.12"/>
+  <text x="30" y="659" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#141C17">Organic Linen Skirt</text>
+  <text x="30" y="676" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#6C786E">100% GOTS Flax · 2.6 kg CO2e</text>
+  <rect x="278" y="651" width="82" height="24" rx="12" fill="#E3F6EC"/>
+  <text x="319" y="667" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="800" fill="#1B7A4B">89 · Green</text>
+</g>
+<g id="Bottom_Navigation">
+  <rect x="0" y="774" width="390" height="70" fill="#FFFFFF"/>
+  <line x1="0" y1="774" x2="390" y2="774" stroke="#1B4E39" stroke-opacity="0.12"/>
+  <g id="Nav_home"><rect x="13" y="783" width="52" height="24" rx="12" fill="#DDE0BC"/><circle cx="39" cy="795" r="5" fill="#1B4E39"/><text x="39" y="824" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1B4E39">Home</text></g>
+  <g id="Nav_scan"><circle cx="117" cy="795" r="5" fill="#6C786E"/><text x="117" y="824" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#6C786E">Scan</text></g>
+  <g id="Nav_score"><circle cx="195" cy="795" r="5" fill="#6C786E"/><text x="195" y="824" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#6C786E">Score</text></g>
+  <g id="Nav_swap"><circle cx="273" cy="795" r="5" fill="#6C786E"/><text x="273" y="824" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#6C786E">Swap</text></g>
+  <g id="Nav_points"><circle cx="351" cy="795" r="5" fill="#6C786E"/><text x="351" y="824" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#6C786E">Points</text></g>
+</g>
+</svg>

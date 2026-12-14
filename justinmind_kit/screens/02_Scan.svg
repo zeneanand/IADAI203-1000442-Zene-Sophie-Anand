@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844">
+<g id="StatusBar_Header">
+  <rect x="0" y="0" width="390" height="844" fill="#F7F3E4"/>
+  <text x="22" y="26" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#141C17">9:41</text>
+  <rect x="149" y="10" width="92" height="22" rx="11" fill="#101B16"/>
+  <text x="368" y="26" text-anchor="end" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#141C17">5G · 94%</text>
+  <rect x="0" y="42" width="390" height="48" fill="#F7F3E4"/>
+  <line x1="0" y1="90" x2="390" y2="90" stroke="#1B4E39" stroke-opacity="0.12"/>
+  <rect x="18" y="51" width="30" height="30" rx="9" fill="#1B4E39"/>
+  <path d="M39 58C31 58 26 63 26 71C34 71 39 66 39 58Z" fill="#FFDE59"/>
+  <text x="56" y="72" font-family="Fraunces, Georgia, serif" font-size="19" font-weight="700" fill="#1B4E39">SustainStyle</text>
+  <rect x="292" y="52" width="80" height="28" rx="14" fill="#FFDE59" stroke="#1B4E39" stroke-opacity="0.18"/>
+  <text x="332" y="70" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="800" fill="#1B4E39">420 pts</text>
+</g>
+<g id="Top_Navigation_Tabs">
+  <rect x="0" y="90" width="390" height="44" fill="#FFFFFF"/>
+  <line x1="0" y1="134" x2="390" y2="134" stroke="#1B4E39" stroke-opacity="0.12"/>
+  <g id="TopTab_home">
+    <rect x="16" y="98" width="66" height="28" rx="10" fill="#F7F3E4"/>
+    <text x="49" y="116" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#48544B">Home</text>
+  </g>
+  <g id="TopTab_scan">
+    <rect x="90" y="98" width="66" height="28" rx="10" fill="#1B4E39"/>
+    <text x="123" y="116" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">Scan</text>
+  </g>
+  <g id="TopTab_score">
+    <rect x="164" y="98" width="66" height="28" rx="10" fill="#F7F3E4"/>
+    <text x="197" y="116" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#48544B">Eco-Score</text>
+  </g>
+  <g id="TopTab_swap">
+    <rect x="238" y="98" width="66" height="28" rx="10" fill="#F7F3E4"/>
+    <text x="271" y="116" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#48544B">Swap</text>
+  </g>
+  <g id="TopTab_points">
+    <rect x="312" y="98" width="66" height="28" rx="10" fill="#F7F3E4"/>
+    <text x="345" y="116" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#48544B">Points</text>
+  </g>
+</g>
+<g id="Scanner_Card">
+  <rect x="16" y="152" width="358" height="318" rx="20" fill="#1B4E39"/>
+  <text x="32" y="182" font-family="Fraunces, Georgia, serif" font-size="19" font-weight="700" fill="#FFFFFF">Meet your next piece.</text>
+  <rect x="32" y="196" width="326" height="34" rx="10" fill="#133829"/>
+  <rect x="36" y="200" width="157" height="26" rx="8" fill="#FFDE59"/>
+  <text x="114" y="217" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="800" fill="#1B4E39">Barcode Scan</text>
+  <text x="274" y="217" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">Fabric Tag OCR</text>
+  <rect x="32" y="242" width="326" height="122" rx="14" fill="#0E261C" stroke="#FFDE59" stroke-dasharray="6 4"/>
+  <line x1="48" y1="286" x2="342" y2="286" stroke="#FFDE59" stroke-width="2.5"/>
+  <rect x="150" y="268" width="4" height="44" fill="#FFFFFF"/><rect x="158" y="268" width="2" height="44" fill="#FFFFFF"/>
+  <rect x="164" y="268" width="6" height="44" fill="#FFFFFF"/><rect x="174" y="268" width="3" height="44" fill="#FFFFFF"/>
+  <rect x="182" y="268" width="5" height="44" fill="#FFFFFF"/><rect x="192" y="268" width="2" height="44" fill="#FFFFFF"/>
+  <rect x="198" y="268" width="6" height="44" fill="#FFFFFF"/><rect x="208" y="268" width="3" height="44" fill="#FFFFFF"/>
+  <rect x="216" y="268" width="4" height="44" fill="#FFFFFF"/><rect x="224" y="268" width="5" height="44" fill="#FFFFFF"/>
+  <text x="195" y="344" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="10.5" fill="#FFDE59" letter-spacing="1.5">ALIGN TAG BARCODE · READY</text>
+  <g id="CTA_Scan_Now">
+    <rect x="32" y="376" width="326" height="42" rx="12" fill="#FFB340"/>
+    <text x="195" y="402" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="800" fill="#141C17">Scan Sample Garment (+10 pts)</text>
+  </g>
+  <g id="Sample_Hangtags">
+    <rect x="32" y="428" width="104" height="28" rx="9" fill="#2A654C" stroke="#FFFFFF" stroke-opacity="0.22"/>
+    <circle cx="48" cy="442" r="4" fill="#E04F3E"/>
+    <text x="90" y="446" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">Knit · 34</text>
+    <rect x="143" y="428" width="104" height="28" rx="9" fill="#2A654C" stroke="#FFFFFF" stroke-opacity="0.22"/>
+    <circle cx="159" cy="442" r="4" fill="#FFB340"/>
+    <text x="201" y="446" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">Hoodie · 58</text>
+    <rect x="254" y="428" width="104" height="28" rx="9" fill="#2A654C" stroke="#FFFFFF" stroke-opacity="0.22"/>
+    <circle cx="270" cy="442" r="4" fill="#22A06B"/>
+    <text x="312" y="446" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">Linen · 89</text>
+  </g>
+</g>
+<g id="OCR_Info_Card">
+  <rect x="16" y="486" width="358" height="86" rx="16" fill="#DDE0BC" stroke="#1B4E39" stroke-opacity="0.14"/>
+  <text x="32" y="512" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="800" fill="#1B4E39">1-Tap Guest Scan (No Login Wall)</text>
+  <text x="32" y="532" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" fill="#273329">Reads hangtag barcodes or care-label fiber percentages</text>
+  <text x="32" y="549" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" fill="#273329">and unlocks your First Scan badge automatically.</text>
+</g>
+<g id="Bottom_Navigation">
+  <rect x="0" y="774" width="390" height="70" fill="#FFFFFF"/>
+  <line x1="0" y1="774" x2="390" y2="774" stroke="#1B4E39" stroke-opacity="0.12"/>
+  <g id="Nav_home"><circle cx="39" cy="795" r="5" fill="#6C786E"/><text x="39" y="824" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#6C786E">Home</text></g>
+  <g id="Nav_scan"><rect x="91" y="783" width="52" height="24" rx="12" fill="#DDE0BC"/><circle cx="117" cy="795" r="5" fill="#1B4E39"/><text x="117" y="824" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1B4E39">Scan</text></g>
+  <g id="Nav_score"><circle cx="195" cy="795" r="5" fill="#6C786E"/><text x="195" y="824" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#6C786E">Score</text></g>
+  <g id="Nav_swap"><circle cx="273" cy="795" r="5" fill="#6C786E"/><text x="273" y="824" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#6C786E">Swap</text></g>
+  <g id="Nav_points"><circle cx="351" cy="795" r="5" fill="#6C786E"/><text x="351" y="824" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#6C786E">Points</text></g>
+</g>
+</svg>
