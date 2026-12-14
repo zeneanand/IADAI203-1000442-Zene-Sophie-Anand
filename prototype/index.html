@@ -96,9 +96,9 @@
     @keyframes screenIn { from { opacity: 0; transform: translate3d(0, 6px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
 
     .leaf-banner {
-      background: linear-gradient(135deg, #0F3D2E 0%, #148F77 100%);
-      color: #FFFFFF; border-radius: 20px; padding: 16px; position: relative; overflow: hidden;
-      margin-bottom: 12px; box-shadow: 0 12px 26px -8px rgba(15, 61, 46, 0.36);
+      background: linear-gradient(135deg, #1B4E39 0%, #27694D 100%);
+      color: #F7F3E4; border-radius: 20px; padding: 16px; position: relative; overflow: hidden;
+      margin-bottom: 12px; box-shadow: 0 12px 26px -8px rgba(27, 78, 57, 0.36);
     }
     .leaf-decor { position: absolute; right: -8px; top: -10px; opacity: 0.26; pointer-events: none; }
     .thread-decor { position: absolute; left: 0; bottom: 0; opacity: 0.3; pointer-events: none; }
@@ -122,8 +122,8 @@
     .stat-val { font-family: 'Fraunces', serif; font-size: 19px; font-weight: 700; color: var(--forest); margin-top: 2px; }
 
     .scanner-hero {
-      background: linear-gradient(155deg, #0F3D2E 0%, #146E5B 100%);
-      color: #FFFFFF; border-radius: 20px; padding: 15px; margin-bottom: 11px;
+      background: linear-gradient(155deg, #1B4E39 0%, #245E45 100%);
+      color: #F7F3E4; border-radius: 20px; padding: 15px; margin-bottom: 11px;
     }
     .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: rgba(255,255,255,0.14); padding: 4px; border-radius: 11px; margin-bottom: 11px; }
     .mode-btn { border: none; background: transparent; color: rgba(255,255,255,0.85); font-size: 11px; font-weight: 700; padding: 6px; border-radius: 8px; cursor: pointer; }
@@ -135,7 +135,7 @@
     }
     .scan-laser {
       position: absolute; left: 14px; right: 14px; height: 2px;
-      background: linear-gradient(90deg, transparent, #E9C46A, #FFFFFF, #E9C46A, transparent);
+      background: linear-gradient(90deg, transparent, #FFDE59, #FFFDF8, #FFDE59, transparent);
       top: 18px; animation: laserSweep 2.2s ease-in-out infinite;
     }
     @keyframes laserSweep { 0%, 100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(0,74px,0); } }
@@ -249,8 +249,8 @@
     }
     .coin-particle {
       position: absolute; top: -28px; width: 22px; height: 22px; border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #FFF2B2, #E9C46A 60%, #D49337);
-      border: 1.5px solid #0F3D2E; color: #0F3D2E; font-size: 10px; font-weight: 900;
+      background: radial-gradient(circle at 35% 35%, #FFDE59, #FFB340 60%, #D98B1E);
+      border: 1.5px solid #1B4E39; color: #1B4E39; font-size: 10px; font-weight: 900;
       display: grid; place-items: center; animation: coinFall 2.4s linear infinite;
     }
     .leaf-particle {
@@ -317,11 +317,11 @@
         <section id="home" class="screen active">
           <div class="leaf-banner">
             <svg class="leaf-decor" width="120" height="120" viewBox="0 0 100 100" fill="none">
-              <path d="M88 12C50 12 24 38 24 76C62 76 88 50 88 12Z" fill="#E9C46A"/>
+              <path d="M88 12C50 12 24 38 24 76C62 76 88 50 88 12Z" fill="#FFDE59"/>
               <path d="M24 76C44 56 66 34 88 12" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
             </svg>
             <svg class="thread-decor" width="180" height="40" viewBox="0 0 180 40" fill="none">
-              <path d="M0 32 C45 8, 95 42, 180 14" stroke="#E9C46A" stroke-width="2" stroke-dasharray="5 4"/>
+              <path d="M0 32 C45 8, 95 42, 180 14" stroke="#FFDE59" stroke-width="2" stroke-dasharray="5 4"/>
             </svg>
             <div class="eyebrow">Wear Better · Live Greener</div>
             <h1 class="serif-title">Good style. Better planet.</h1>
@@ -355,7 +355,7 @@
 
           <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:8px;margin-bottom:12px">
             <button class="cta-primary" onclick="go('scan')">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E9C46A" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFDE59" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
               Scan Garment
             </button>
             <button class="cta-gold" style="margin-top:0" onclick="go('closet')">
@@ -368,7 +368,7 @@
           <div class="scan-item-row" onclick="selectAndView('poly_knit')">
             <div class="row-left">
               <div class="row-icon" style="background:var(--red-soft)">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E76F51" stroke-width="2"><path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E04F3E" stroke-width="2"><path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>
               </div>
               <div><div style="font-size:12.5px;font-weight:700">Ribbed Polyester Knit</div><div style="font-size:10.5px;color:var(--ink-muted)">Fast-Fashion · 13.9 kg CO₂e</div></div>
             </div>
@@ -386,7 +386,7 @@
           <div class="scan-item-row" onclick="selectAndView('linen_skirt')">
             <div class="row-left">
               <div class="row-icon" style="background:var(--green-soft)">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#148F77" stroke-width="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/></svg>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#22A06B" stroke-width="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/></svg>
               </div>
               <div><div style="font-size:12.5px;font-weight:700">Organic Linen Skirt</div><div style="font-size:10.5px;color:var(--ink-muted)">GOTS Flax · 2.6 kg CO₂e</div></div>
             </div>
@@ -412,9 +412,9 @@
               Scan Sample Garment (+10 pts)
             </button>
             <div class="sample-tags">
-              <button class="sample-tag" onclick="runScan('poly_knit')"><span class="dot" style="background:#E76F51"></span>Knit · 34</button>
-              <button class="sample-tag" onclick="runScan('blend_hoodie')"><span class="dot" style="background:#F4A261"></span>Hoodie · 58</button>
-              <button class="sample-tag" onclick="runScan('linen_skirt')"><span class="dot" style="background:#148F77"></span>Linen · 89</button>
+              <button class="sample-tag" onclick="runScan('poly_knit')"><span class="dot" style="background:#E04F3E"></span>Knit · 34</button>
+              <button class="sample-tag" onclick="runScan('blend_hoodie')"><span class="dot" style="background:#FFB340"></span>Hoodie · 58</button>
+              <button class="sample-tag" onclick="runScan('linen_skirt')"><span class="dot" style="background:#22A06B"></span>Linen · 89</button>
             </div>
           </div>
           <div class="card" style="background:var(--mint-soft)">
@@ -427,9 +427,9 @@
         <section id="score" class="screen">
           <div style="font-size:11px;font-weight:800;color:var(--forest);margin-bottom:6px">Compare Traffic Light States (Red / Yellow / Green):</div>
           <div class="tl-switcher">
-            <button class="tl-btn" id="tlBtnRed" onclick="selectAndView('poly_knit')"><span class="dot" style="background:#E76F51"></span>Red (34)</button>
-            <button class="tl-btn" id="tlBtnYellow" onclick="selectAndView('blend_hoodie')"><span class="dot" style="background:#F4A261"></span>Yellow (58)</button>
-            <button class="tl-btn" id="tlBtnGreen" onclick="selectAndView('linen_skirt')"><span class="dot" style="background:#148F77"></span>Green (89)</button>
+            <button class="tl-btn" id="tlBtnRed" onclick="selectAndView('poly_knit')"><span class="dot" style="background:#E04F3E"></span>Red (34)</button>
+            <button class="tl-btn" id="tlBtnYellow" onclick="selectAndView('blend_hoodie')"><span class="dot" style="background:#FFB340"></span>Yellow (58)</button>
+            <button class="tl-btn" id="tlBtnGreen" onclick="selectAndView('linen_skirt')"><span class="dot" style="background:#22A06B"></span>Green (89)</button>
           </div>
 
           <div class="card">
@@ -439,7 +439,7 @@
             </div>
             <div style="display:flex;align-items:center;gap:12px;">
               <div style="min-width:68px;text-align:center;background:var(--bg-canvas);border-radius:12px;padding:10px 6px;">
-                <div id="scoreNum" style="font-family:'Fraunces',serif;font-size:24px;font-weight:700;color:#E76F51;line-height:1;">34</div>
+                <div id="scoreNum" style="font-family:'Fraunces',serif;font-size:24px;font-weight:700;color:#E04F3E;line-height:1;">34</div>
                 <div style="font-size:10px;font-weight:700;color:var(--ink-muted)">/ 100</div>
               </div>
               <div>
@@ -462,11 +462,11 @@
               <span>Cost-Per-Wear Calculator</span>
               <span id="cpwValue" style="color:var(--forest)">₹124 / wear (12 wears)</span>
             </div>
-            <input type="range" id="cpwSlider" min="5" max="60" value="12" oninput="updateCpw()" style="width:100%;accent-color:#148F77"/>
+            <input type="range" id="cpwSlider" min="5" max="60" value="12" oninput="updateCpw()" style="width:100%;accent-color:#22A06B"/>
           </div>
 
           <button class="cta-primary" onclick="go('alternatives')">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#E9C46A" stroke-width="2.2"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFDE59" stroke-width="2.2"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/></svg>
             See Greener Swap Matches →
           </button>
           <button class="cta-gold" onclick="shareScore()">
@@ -492,7 +492,7 @@
         <section id="greenpoints" class="screen">
           <div class="leaf-banner" style="padding:15px 16px">
             <svg class="thread-decor" width="220" height="44" viewBox="0 0 220 44" fill="none">
-              <path d="M0 36 C55 10, 125 46, 220 12" stroke="#E9C46A" stroke-width="2" stroke-dasharray="5 4"/>
+              <path d="M0 36 C55 10, 125 46, 220 12" stroke="#FFDE59" stroke-width="2" stroke-dasharray="5 4"/>
             </svg>
             <div class="eyebrow" id="gpLevelLabel">Level 3 · Circular Stylist</div>
             <div style="font-family:'Fraunces',serif;font-size:29px;font-weight:700"><span id="gpTotalNum">420</span> Eco-Coins</div>
@@ -569,11 +569,11 @@
       <!-- SUSTAINABILITY ACHIEVEMENT POP-UP + RIBBON, THREADS & ECO-COINS -->
       <div id="celebrationModal" class="celebration-backdrop" onclick="if(event.target===this) closeCelebration()">
         <div class="ribbon-threads-bg" id="particlesLayer">
-          <svg width="390" height="844" viewBox="0 0 390 844" fill="none" style="position:absolute;inset:0">
-            <path d="M-20 120 C110 20, 260 210, 410 90" stroke="#E9C46A" stroke-width="5" stroke-opacity="0.85"/>
-            <path d="M-20 132 C110 32, 260 222, 410 102" stroke="#148F77" stroke-width="2.5" stroke-dasharray="6 5"/>
-            <path d="M-20 710 C130 610, 250 770, 410 660" stroke="#F4A261" stroke-width="4" stroke-opacity="0.8"/>
-            <path d="M-20 722 C130 622, 250 782, 410 672" stroke="#EAF4F0" stroke-width="2" stroke-dasharray="5 5"/>
+          <svg width="100%" height="100%" viewBox="0 0 440 956" preserveAspectRatio="none" fill="none" style="position:absolute;inset:0">
+            <path d="M-20 140 C125 30, 295 235, 460 105" stroke="#FFDE59" stroke-width="5.5" stroke-opacity="0.9"/>
+            <path d="M-20 154 C125 44, 295 249, 460 119" stroke="#22A06B" stroke-width="2.5" stroke-dasharray="6 5"/>
+            <path d="M-20 790 C145 680, 285 855, 460 735" stroke="#FFB340" stroke-width="5" stroke-opacity="0.88"/>
+            <path d="M-20 804 C145 694, 285 869, 460 749" stroke="#F7F3E4" stroke-width="2.2" stroke-dasharray="5 5"/>
           </svg>
         </div>
         <div class="achieve-modal">
@@ -628,8 +628,8 @@
         name: 'Ribbed Polyester Knit', price: 1490, score: 34, tier: 'red',
         tierLabel: 'RED · High Impact (Needs Swap)',
         summary: 'Made with 85% virgin polyester & high dye water waste. Swap for a pre-loved or organic knit.',
-        materials: ['85% Virgin Poly', 22, '#E76F51'], carbon: ['13.9 kg CO₂e', 28, '#E76F51'],
-        water: ['2,400 L', 40, '#F4A261'], labor: ['Unverified', 46, '#F4A261'],
+        materials: ['85% Virgin Poly', 22, '#E04F3E'], carbon: ['13.9 kg CO₂e', 28, '#E04F3E'],
+        water: ['2,400 L', 40, '#FFB340'], labor: ['Unverified', 46, '#FFB340'],
         alts: [
           { id: 'm1', cat: 'Pre-Loved Match', title: 'Vintage Merino Ribbed Knit', score: 94, price: '₹1,250', co2: '-88% CO₂', pts: 20 },
           { id: 'm2', cat: 'Certified Ethical', title: 'Organic Cotton Fisherman Knit', score: 88, price: '₹1,980', co2: '-71% CO₂', pts: 20 },
@@ -640,8 +640,8 @@
         name: 'Cotton-Poly Hoodie', price: 1899, score: 58, tier: 'yellow',
         tierLabel: 'YELLOW · Moderate Impact',
         summary: '60% conventional cotton / 40% polyester. Decent durability, but conventional cotton uses high water.',
-        materials: ['60% Cotton / 40% Poly', 54, '#F4A261'], carbon: ['7.8 kg CO₂e', 60, '#F4A261'],
-        water: ['1,650 L', 50, '#F4A261'], labor: ['Partial Audit', 68, '#148F77'],
+        materials: ['60% Cotton / 40% Poly', 54, '#FFB340'], carbon: ['7.8 kg CO₂e', 60, '#FFB340'],
+        water: ['1,650 L', 50, '#FFB340'], labor: ['Partial Audit', 68, '#22A06B'],
         alts: [
           { id: 'h1', cat: 'Pre-Loved Match', title: 'Pre-Loved Heavyweight Pullover', score: 95, price: '₹890', co2: '-91% CO₂', pts: 25 },
           { id: 'h2', cat: 'Certified Ethical', title: '100% Recycled Cotton Hoodie', score: 89, price: '₹1,950', co2: '-62% CO₂', pts: 20 }
@@ -651,8 +651,8 @@
         name: 'Organic Linen Skirt', price: 1850, score: 89, tier: 'green',
         tierLabel: 'GREEN · Eco-Friendly Choice',
         summary: '100% GOTS rain-fed flax linen with natural botanical dye and Fair Trade certified stitching.',
-        materials: ['100% GOTS Linen', 94, '#148F77'], carbon: ['2.6 kg CO₂e', 88, '#148F77'],
-        water: ['310 L Rain-Fed', 91, '#148F77'], labor: ['Fair Trade', 84, '#148F77'],
+        materials: ['100% GOTS Linen', 94, '#22A06B'], carbon: ['2.6 kg CO₂e', 88, '#22A06B'],
+        water: ['310 L Rain-Fed', 91, '#22A06B'], labor: ['Fair Trade', 84, '#22A06B'],
         alts: [
           { id: 'l1', cat: 'Pre-Loved Match', title: 'Pre-Loved Midi Flax Skirt', score: 96, price: '₹920', co2: '-89% CO₂', pts: 25 }
         ]
@@ -743,7 +743,7 @@
 
     function renderActions() {
       document.getElementById('actionsFeed').innerHTML = actions.slice(0, 5).map(([a, d]) => {
-        const col = d.startsWith('+') || d === 'Badge' ? '#148F77' : '#B8651B';
+        const col = d.startsWith('+') || d === 'Badge' ? '#22A06B' : '#B8651B';
         return `<div class="feed-row"><span>${a}</span><strong style="color:${col}">${d}</strong></div>`;
       }).join('');
     }
@@ -773,7 +773,7 @@
       showToast(`Scanned ${ITEMS[activeItemKey].name} (+10 Eco-Coins)`);
     }
     function renderItem(k) {
-      const it = ITEMS[k], c = { red: '#E76F51', yellow: '#B8651B', green: '#148F77' }[it.tier];
+      const it = ITEMS[k], c = { red: '#E04F3E', yellow: '#B8651B', green: '#22A06B' }[it.tier];
       document.getElementById('tlBtnRed').className = 'tl-btn' + (it.tier === 'red' ? ' active-red' : '');
       document.getElementById('tlBtnYellow').className = 'tl-btn' + (it.tier === 'yellow' ? ' active-yellow' : '');
       document.getElementById('tlBtnGreen').className = 'tl-btn' + (it.tier === 'green' ? ' active-green' : '');
