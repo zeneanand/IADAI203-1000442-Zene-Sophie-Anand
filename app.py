@@ -393,6 +393,15 @@ REWARDS = [
     ("rew_mangrove", "🌱 Plant 2 Mangroves", "Verified coastal restoration contribution", 250, "MANGROVE-2X-2026"),
 ]
 
+REWARD_BADGES = [
+    ("first_scan", "📸", "First Scan", "Scan your first clothing barcode or care label"),
+    ("eco_80", "🌿", "Eco-Shopper 80+", "Scan or inspect an item scoring 80+ / 100"),
+    ("swapper", "♻️", "Circular Swapper", "Choose a pre-loved, ethical, or rental match"),
+    ("rewear", "👕", "Re-Wear Pioneer", "Log a re-wear, repair, or wardrobe wear action"),
+    ("sharer", "📤", "Impact Sharer", "Share a Fashion Nutrition Label score"),
+    ("champ_500", "🏆", "Eco-Champion 500+", "Reach 500 or more GreenPoints"),
+]
+
 # -----------------------------------------------------------------------------
 # Session State Initialization (Matches Canva Home Baseline: 420 pts, 10,600L, 31.8kg)
 # -----------------------------------------------------------------------------
@@ -410,6 +419,18 @@ if "chosen_alts" not in st.session_state:
     st.session_state.chosen_alts = set()
 if "redeemed" not in st.session_state:
     st.session_state.redeemed = {}
+if "scans_count" not in st.session_state:
+    st.session_state.scans_count = 0
+if "high_score_scanned" not in st.session_state:
+    st.session_state.high_score_scanned = False
+if "circular_actions" not in st.session_state:
+    st.session_state.circular_actions = 0
+if "shared_count" not in st.session_state:
+    st.session_state.shared_count = 0
+if "unlocked_badges" not in st.session_state:
+    st.session_state.unlocked_badges = set()
+if "newly_unlocked" not in st.session_state:
+    st.session_state.newly_unlocked = []
 if "actions" not in st.session_state:
     st.session_state.actions = [
         ("Scanned Organic Linen Skirt (89/100)", "+10 pts"),
@@ -423,13 +444,37 @@ if "wardrobe" not in st.session_state:
         {"item": "Ribbed Polyester Knit", "score": 34, "wears": 3, "status": "Swap Suggested"},
     ]
 
+def evaluate_badges():
+    """Automatically unlock reward badges when score or action milestones are met."""
+    conditions = {
+        "first_scan": st.session_state.scans_count >= 1,
+        "eco_80": st.session_state.high_score_scanned,
+        "swapper": len(st.session_state.chosen_alts) >= 1,
+        "rewear": st.session_state.circular_actions >= 1,
+        "sharer": st.session_state.shared_count >= 1,
+        "champ_500": st.session_state.points >= 500,
+    }
+    freshly_earned = []
+    for bid, icon, title, _ in REWARD_BADGES:
+        if conditions.get(bid) and bid not in st.session_state.unlocked_badges:
+            st.session_state.unlocked_badges.add(bid)
+            freshly_earned.append(f"{icon} {title}")
+    if freshly_earned:
+        st.session_state.newly_unlocked = freshly_earned
+        for badge_label in freshly_earned:
+            st.session_state.actions.insert(0, (f"Badge Unlocked: {badge_label}", "Badge"))
+
 def add_points(pts: int, label: str):
     st.session_state.points += pts
     st.session_state.actions.insert(0, (label, f"+{pts} pts"))
+    evaluate_badges()
 
 def navigate(target: str, item_key: str | None = None):
     if item_key:
         st.session_state.active_item = item_key
+        if GARMENTS[item_key]["score"] >= 80:
+            st.session_state.high_score_scanned = True
+            evaluate_badges()
     st.session_state.screen = target
 
 # -----------------------------------------------------------------------------
@@ -441,6 +486,7 @@ with st.sidebar:
     st.divider()
     st.markdown("**Live Impact Wallet**")
     st.metric("GreenPoints", f"{st.session_state.points:,} pts", "Level 3 · Circular Stylist")
+    st.metric("Reward Badges", f"{len(st.session_state.unlocked_badges)} / {len(REWARD_BADGES)} unlocked")
     st.metric("Water Saved", f"{st.session_state.water_saved:,} L")
     st.metric("CO2 Avoided", f"{st.session_state.co2_saved:.1f} kg")
     st.divider()
@@ -474,17 +520,24 @@ for col, tab in zip(nav_cols, NAV_TABS):
 
 st.write("")
 
+if st.session_state.newly_unlocked:
+    earned_txt = " · ".join(st.session_state.newly_unlocked)
+    st.success(f"🎉 New Reward Badge Unlocked: **{earned_txt}** — View all badges in the **Points** tab!")
+    st.session_state.newly_unlocked = []
+
 # -----------------------------------------------------------------------------
 # SCREEN 1: HOME DASHBOARD
 # -----------------------------------------------------------------------------
 if st.session_state.screen == "Home":
-    c1, c2, c3 = st.columns(3)
+    c1, c2, c3, c4 = st.columns(4)
     with c1:
         st.markdown(f'<div class="ss-card"><div class="ss-stat-lbl">Water Saved</div><div class="ss-stat-val">{st.session_state.water_saved:,} L</div></div>', unsafe_allow_html=True)
     with c2:
         st.markdown(f'<div class="ss-card"><div class="ss-stat-lbl">CO2 Avoided</div><div class="ss-stat-val">{st.session_state.co2_saved:.1f} kg</div></div>', unsafe_allow_html=True)
     with c3:
         st.markdown(f'<div class="ss-card"><div class="ss-stat-lbl">GreenPoints</div><div class="ss-stat-val">{st.session_state.points:,} pts</div></div>', unsafe_allow_html=True)
+    with c4:
+        st.markdown(f'<div class="ss-card"><div class="ss-stat-lbl">Reward Badges</div><div class="ss-stat-val">{len(st.session_state.unlocked_badges)} / {len(REWARD_BADGES)}</div></div>', unsafe_allow_html=True)
 
     st.markdown('<div class="ss-tip"><strong>Daily Impact Tip:</strong> One conventional cotton tee requires <strong>2,700 litres of water</strong>. Fast fashion produces 92M tonnes of textile waste/year (&lt;1% recycled).</div>', unsafe_allow_html=True)
 
@@ -542,6 +595,9 @@ elif st.session_state.screen == "Scan":
             index=list(GARMENTS.keys()).index(st.session_state.active_item),
         )
         if st.button("🔍 Try Sample Barcode & Generate Eco-Score (+10 pts)", type="primary", use_container_width=True):
+            st.session_state.scans_count += 1
+            if GARMENTS[sample_choice]["score"] >= 80:
+                st.session_state.high_score_scanned = True
             add_points(10, f"Barcode scanned: {GARMENTS[sample_choice]['name']}")
             navigate("Eco-Score", sample_choice)
             st.rerun()
@@ -571,6 +627,9 @@ elif st.session_state.screen == "Scan":
                 detected = "blend_hoodie"
             else:
                 detected = "poly_knit"
+            st.session_state.scans_count += 1
+            if GARMENTS[detected]["score"] >= 80:
+                st.session_state.high_score_scanned = True
             add_points(10, f"Care-label OCR: {GARMENTS[detected]['name']}")
             navigate("Eco-Score", detected)
             st.rerun()
@@ -594,8 +653,9 @@ elif st.session_state.screen == "Eco-Score":
             st.rerun()
     with col_top2:
         if st.button("📤 Share Eco Impact (+15 pts)", use_container_width=True):
+            st.session_state.shared_count += 1
             add_points(15, f"Shared Eco-Score for {item['name']}")
-            st.toast(f"Shared {item['name']} ({item['score']}/100)! +15 GreenPoints")
+            st.rerun()
 
     st.markdown(f"""
     <div class="ss-card">
@@ -617,20 +677,18 @@ elif st.session_state.screen == "Eco-Score":
     </div>
     """, unsafe_allow_html=True)
 
-    # 4-Metric Split
-    bars_html = '<div class="ss-card"><div style="font-weight:800; font-size:0.95rem; margin-bottom:10px;">4-Metric Eco-Impact Breakdown</div>'
+    # 4-Metric Split (flat HTML without indentation so CommonMark never renders a code block)
+    bars_parts = ['<div class="ss-card"><div style="font-weight:800;font-size:0.95rem;margin-bottom:10px;">4-Metric Eco-Impact Breakdown</div>']
     for label, detail, pct, color in item["metrics"]:
-        bars_html += f"""
-        <div class="metric-bar-wrap">
-          <div class="metric-bar-top">
-            <span>{label}</span>
-            <span style="color:#4A554B; font-weight:600;">{detail} ({pct}/100)</span>
-          </div>
-          <div class="metric-track"><div class="metric-fill" style="width:{pct}%; background:{color};"></div></div>
-        </div>
-        """
-    bars_html += "</div>"
-    st.markdown(bars_html, unsafe_allow_html=True)
+        bars_parts.append(
+            f'<div class="metric-bar-wrap">'
+            f'<div class="metric-bar-top"><span>{label}</span>'
+            f'<span style="color:#4A554B;font-weight:600;">{detail} ({pct}/100)</span></div>'
+            f'<div class="metric-track"><div class="metric-fill" style="width:{pct}%;background:{color};"></div></div>'
+            f'</div>'
+        )
+    bars_parts.append("</div>")
+    st.markdown("".join(bars_parts), unsafe_allow_html=True)
 
     # SCAMPER Modify: Cost-Per-Wear Calculator
     with st.expander("🧮 Cost-Per-Wear & Longevity Calculator (SCAMPER Modify)", expanded=True):
@@ -714,13 +772,37 @@ elif st.session_state.screen == "Points":
     with ca1:
         if st.button("👕 Re-wore Existing Outfit (+15 pts)", use_container_width=True):
             st.session_state.co2_saved = round(st.session_state.co2_saved + 1.8, 1)
+            st.session_state.circular_actions += 1
             add_points(15, "Re-wore an existing outfit instead of buying new")
             st.rerun()
     with ca2:
         if st.button("🪡 Repaired / Donated Item (+30 pts)", use_container_width=True):
             st.session_state.water_saved += 650
+            st.session_state.circular_actions += 1
             add_points(30, "Repaired or donated a garment")
             st.rerun()
+
+    # Reward Badges Section (Automatically unlocked by scores & eco-actions)
+    unlocked_cnt = len(st.session_state.unlocked_badges)
+    st.markdown(f"#### Reward Badges ({unlocked_cnt} / {len(REWARD_BADGES)} Unlocked)")
+    st.caption("Badges automatically unlock as you scan items, achieve 80+ Eco-Scores, swap sustainably, or log circular actions.")
+    for row_start in range(0, len(REWARD_BADGES), 2):
+        b_cols = st.columns(2)
+        for col, (bid, b_icon, b_title, b_desc) in zip(b_cols, REWARD_BADGES[row_start:row_start + 2]):
+            is_unlocked = bid in st.session_state.unlocked_badges
+            bg = "#E6F5EC" if is_unlocked else "#EFE9DC"
+            border = "1px solid rgba(30,122,70,0.35)" if is_unlocked else "1px solid rgba(26,33,27,0.10)"
+            status_badge = "<span style='background:#1E7A46;color:#FFFFFF;padding:2px 8px;border-radius:999px;font-size:0.72rem;font-weight:700;'>Unlocked ✓</span>" if is_unlocked else "<span style='background:#DDD6C5;color:#4A554B;padding:2px 8px;border-radius:999px;font-size:0.72rem;font-weight:700;'>Locked</span>"
+            opacity = "1" if is_unlocked else "0.78"
+            col.markdown(
+                f'<div style="background:{bg};border:{border};border-radius:14px;padding:12px 14px;margin-bottom:10px;opacity:{opacity};">'
+                f'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">'
+                f'<span style="font-size:1.15rem;font-weight:800;">{b_icon} {b_title}</span>{status_badge}'
+                f'</div>'
+                f'<div style="font-size:0.8rem;color:#3D473E;">{b_desc}</div>'
+                f'</div>',
+                unsafe_allow_html=True,
+            )
 
     st.markdown("#### Redeem Tiered Eco-Rewards")
     for rid, rtitle, rsub, rcost, rcode in REWARDS:
@@ -779,5 +861,6 @@ elif st.session_state.screen == "Wardrobe":
             st.write("")
             if st.button("+1 Wear (+15 pts)", key=f"wear_{idx}", use_container_width=True):
                 st.session_state.wardrobe[idx]["wears"] += 1
+                st.session_state.circular_actions += 1
                 add_points(15, f"Logged re-wear: {w['item']}")
                 st.rerun()
