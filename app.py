@@ -1,40 +1,56 @@
-"""SustainStyle — Interactive Mobile Prototype (FA-2)
+"""SustainStyle — Interactive Prototype (FA-2)
 GreenLab Innovations Pvt. Ltd. | Critical and Creative Thinking (IADAI203)
 Author: Zene Sophie Anand (1000442 · 12AI)
 """
 
+from pathlib import Path
 import streamlit as st
+import streamlit.components.v1 as components
 
 st.set_page_config(
     page_title="SustainStyle · Interactive Prototype (FA-2)",
     page_icon="🌿",
-    layout="centered",
+    layout="wide",
     initial_sidebar_state="expanded",
 )
 
 # -----------------------------------------------------------------------------
-# Editorial Botanical Styling (Matches FA-1 Canva Whiteboard)
+# Cohesive Canva + Coolors.co Botanical & Bright Colorway
 # -----------------------------------------------------------------------------
+COOLORS_PALETTE = [
+    ("Deep Forest", "#1B4E39", "Primary Brand & CTAs"),
+    ("Fresh Leaf", "#22A06B", "Eco-Friendly & Badges"),
+    ("Muted Sage", "#DDE0BC", "Botanical Cards"),
+    ("Warm Cream", "#F7F3E4", "Editorial Canvas"),
+    ("Marigold Amber", "#FFB340", "Scanner & Highlights"),
+    ("Sunbeam Yellow", "#FFDE59", "Points & Bright Pills"),
+    ("Warm Peach", "#FFC368", "Tips & Warm Accents"),
+    ("Terracotta Red", "#E04F3E", "High-Impact Alert"),
+]
+COOLORS_URL = "https://coolors.co/1b4e39-22a06b-dde0bc-f7f3e4-ffb340-ffde59-ffc368-e04f3e"
+
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
-    --canvas: #F6F2EA;
-    --card: #FFFCF7;
-    --forest: #1C3B28;
-    --forest-mid: #2C593D;
-    --sage: #4B7458;
-    --sage-soft: #E5EFE8;
-    --ink: #1A211B;
-    --muted: #5A645B;
-    --red: #C0392B;
+    --canvas: #F7F3E4;
+    --card: #FFFFFF;
+    --sage: #DDE0BC;
+    --forest: #1B4E39;
+    --leaf: #22A06B;
+    --amber-bright: #FFB340;
+    --yellow-bright: #FFDE59;
+    --peach-bright: #FFC368;
+    --ink: #141C17;
+    --muted: #4A574D;
+    --red: #E04F3E;
     --red-soft: #FDECEB;
-    --amber: #C88214;
-    --amber-soft: #FEF5E4;
-    --green: #1E7A46;
-    --green-soft: #E6F5EC;
-    --border: rgba(26, 33, 27, 0.10);
+    --amber: #C97A00;
+    --amber-soft: #FFF4D6;
+    --green: #1B7A4B;
+    --green-soft: #E3F6EC;
+    --border: rgba(27, 78, 57, 0.13);
 }
 
 html, body, .stApp {
@@ -48,13 +64,11 @@ html, body, .stApp {
 }
 
 [data-testid="stSidebar"] {
-    background-color: #EFE9DC !important;
+    background-color: #EEF0DC !important;
     color: var(--ink) !important;
+    border-right: 1px solid rgba(27, 78, 57, 0.12);
 }
-
-[data-testid="stSidebar"] * {
-    color: var(--ink) !important;
-}
+[data-testid="stSidebar"] * { color: var(--ink) !important; }
 
 label, label p, .stRadio label, .stRadio p, .stSelectbox label, .stSlider label, .stTextArea label,
 [data-testid="stWidgetLabel"] p, [data-baseweb="radio"] div {
@@ -62,70 +76,87 @@ label, label p, .stRadio label, .stRadio p, .stSelectbox label, .stSlider label,
 }
 
 [data-baseweb="select"] > div {
-    background-color: #FFFCF7 !important;
+    background-color: #FFFFFF !important;
     color: var(--ink) !important;
-    border-color: rgba(28, 59, 40, 0.22) !important;
+    border-color: rgba(27, 78, 57, 0.22) !important;
 }
 
 div.stButton > button[kind="secondary"] {
-    background-color: #FFFCF7 !important;
-    color: #1C3B28 !important;
-    border: 1px solid rgba(28, 59, 40, 0.22) !important;
+    background-color: #FFFFFF !important;
+    color: #1B4E39 !important;
+    border: 1px solid rgba(27, 78, 57, 0.22) !important;
     border-radius: 12px !important;
     font-weight: 700 !important;
 }
-
 div.stButton > button[kind="secondary"]:hover {
-    background-color: #E5EFE8 !important;
-    border-color: #1C3B28 !important;
+    background-color: #DDE0BC !important;
+    border-color: #1B4E39 !important;
 }
-
 div.stButton > button[kind="primary"] {
-    background-color: #1C3B28 !important;
-    color: #F7F5EE !important;
-    border: 1px solid #1C3B28 !important;
+    background-color: #1B4E39 !important;
+    color: #FFFFFF !important;
+    border: 1px solid #1B4E39 !important;
     border-radius: 12px !important;
     font-weight: 700 !important;
 }
-
-div.stButton > button[kind="primary"] p {
-    color: #F7F5EE !important;
-}
-
-div.stButton > button[kind="secondary"] p {
-    color: #1C3B28 !important;
-}
+div.stButton > button[kind="primary"] p { color: #FFFFFF !important; }
+div.stButton > button[kind="secondary"] p { color: #1B4E39 !important; }
 
 #MainMenu, footer { visibility: hidden; }
-.block-container { max-width: 760px !important; padding-top: 1.4rem !important; padding-bottom: 3rem !important; }
+.block-container { max-width: 960px !important; padding-top: 0.9rem !important; padding-bottom: 3rem !important; }
+
+.top-nav-shell {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+    box-shadow: 0 3px 12px rgba(27, 78, 57, 0.06);
+}
 
 .ss-hero {
-    background: linear-gradient(155deg, #173021 0%, #274E36 100%);
-    color: #F7F5EE;
+    background: linear-gradient(135deg, #1B4E39 0%, #24684C 65%, #2D7B5A 100%);
+    color: #FFFFFF;
     border-radius: 20px;
     padding: 20px 24px;
     margin-bottom: 16px;
-    box-shadow: 0 12px 26px -10px rgba(23, 48, 33, 0.35);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 12px 26px -10px rgba(27, 78, 57, 0.35);
+}
+.hero-leaves {
+    position: absolute;
+    right: -10px;
+    top: -12px;
+    opacity: 0.24;
+    pointer-events: none;
+}
+.hero-leaves-left {
+    position: absolute;
+    left: -18px;
+    bottom: -18px;
+    opacity: 0.16;
+    pointer-events: none;
 }
 .ss-kicker {
-    font-size: 0.72rem;
+    font-size: 0.74rem;
     font-weight: 800;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: #9BE7B4;
+    color: #FFDE59;
     margin-bottom: 4px;
 }
 .ss-title {
     font-family: 'Fraunces', Georgia, serif !important;
-    font-size: 1.85rem;
+    font-size: 1.9rem;
     font-weight: 700;
     line-height: 1.15;
     margin: 0 0 6px 0;
     color: #FFFFFF;
 }
 .ss-sub {
-    font-size: 0.9rem;
-    color: rgba(247, 245, 238, 0.86);
+    font-size: 0.92rem;
+    color: rgba(255, 255, 255, 0.9);
     margin: 0;
 }
 
@@ -133,9 +164,9 @@ div.stButton > button[kind="secondary"] p {
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 16px;
-    padding: 16px 18px;
+    padding: 15px 17px;
     margin-bottom: 12px;
-    box-shadow: 0 2px 10px rgba(26, 33, 27, 0.04);
+    box-shadow: 0 2px 10px rgba(27, 78, 57, 0.04);
 }
 .ss-stat-val {
     font-family: 'Fraunces', Georgia, serif !important;
@@ -145,20 +176,20 @@ div.stButton > button[kind="secondary"] p {
     line-height: 1.1;
 }
 .ss-stat-lbl {
-    font-size: 0.75rem;
-    font-weight: 700;
+    font-size: 0.73rem;
+    font-weight: 800;
     color: var(--muted);
     text-transform: uppercase;
     letter-spacing: 0.05em;
     margin-bottom: 4px;
 }
 .ss-tip {
-    background: #EFE9DC;
-    border-left: 4px solid var(--forest);
-    border-radius: 10px;
-    padding: 11px 14px;
-    font-size: 0.88rem;
-    color: #2B332C;
+    background: linear-gradient(135deg, #FFF5DB, #FFE7AE);
+    border-left: 5px solid #FFB340;
+    border-radius: 12px;
+    padding: 12px 15px;
+    font-size: 0.89rem;
+    color: #3B2906;
     margin: 8px 0 14px 0;
 }
 
@@ -179,28 +210,28 @@ div.stButton > button[kind="secondary"] p {
 .metric-bar-top {
     display: flex;
     justify-content: space-between;
-    font-size: 0.84rem;
+    font-size: 0.85rem;
     font-weight: 700;
     margin-bottom: 4px;
 }
 .metric-track {
-    height: 8px;
-    background: #EAE5D9;
+    height: 9px;
+    background: #EAE5D6;
     border-radius: 999px;
     overflow: hidden;
 }
 .metric-fill { height: 100%; border-radius: 999px; }
 
 .scanner-box {
-    background: linear-gradient(160deg, #173021 0%, #234731 100%);
-    color: #F7F5EE;
+    background: linear-gradient(155deg, #173F2E 0%, #1B4E39 100%);
+    color: #FFFFFF;
     border-radius: 18px;
     padding: 18px;
     text-align: center;
     margin-bottom: 12px;
 }
 .scanner-reticle {
-    border: 1.5px dashed rgba(155, 231, 180, 0.55);
+    border: 1.5px dashed rgba(255, 222, 89, 0.65);
     background: rgba(10, 20, 14, 0.45);
     border-radius: 12px;
     padding: 18px 14px;
@@ -210,19 +241,13 @@ div.stButton > button[kind="secondary"] p {
     font-family: 'JetBrains Mono', monospace !important;
     font-size: 0.78rem;
     letter-spacing: 0.14em;
-    color: #9BE7B4;
-}
-
-div.stButton > button {
-    border-radius: 12px !important;
-    font-weight: 700 !important;
-    border: 1px solid rgba(28, 59, 40, 0.18) !important;
+    color: #FFDE59;
 }
 </style>
 """, unsafe_allow_html=True)
 
 # -----------------------------------------------------------------------------
-# Garment & Alternatives Data (Aligned to FA-1 Canva Whiteboard)
+# Garment & Alternatives Data
 # -----------------------------------------------------------------------------
 GARMENTS = {
     "poly_knit": {
@@ -231,14 +256,16 @@ GARMENTS = {
         "price": 1490,
         "score": 34,
         "tier": "red",
-        "tier_label": "High Impact · Harmful (Red)",
-        "summary": "85% virgin polyester & 15% acrylic blend with high microplastic shedding and unverified dye-house wastewater.",
+        "tier_label": "RED · High Impact (Needs Swap)",
+        "verdict_title": "Red Light — High Environmental Impact",
+        "verdict_explain": "Score 34/100 means this garment relies on virgin petroleum polyester with heavy water dye waste and unverified labor. Switching to a pre-loved or organic knit cuts impact by up to 88%.",
+        "summary": "85% virgin polyester & 15% acrylic with high microplastic shedding and dye-house wastewater.",
         "care_ocr": "85% VIRGIN POLYESTER, 15% ACRYLIC · MACHINE WASH COLD · MADE IN TIER-3 FACILITY",
         "metrics": [
-            ("Materials & Fibers", "85% Virgin Polyester / 15% Acrylic", 22, "#C0392B"),
-            ("Carbon Footprint", "13.9 kg CO2e per garment", 28, "#C0392B"),
-            ("Water Usage", "2,400 Liters (synthetic dye wash)", 40, "#C88214"),
-            ("Ethical Labor", "Unverified Supply Chain", 46, "#C88214"),
+            ("Materials & Fibers", "85% Virgin Polyester · High Impact", 22, "#E04F3E"),
+            ("Carbon Footprint", "13.9 kg CO2e · High", 28, "#E04F3E"),
+            ("Water Usage", "2,400 Liters · Moderate-High", 40, "#FFB340"),
+            ("Ethical Labor", "Unverified Supply Chain", 46, "#FFB340"),
         ],
         "alternatives": [
             {
@@ -282,14 +309,16 @@ GARMENTS = {
         "price": 1899,
         "score": 58,
         "tier": "yellow",
-        "tier_label": "Moderate Impact (Yellow)",
-        "summary": "60% conventional cotton / 40% polyester fleece. Durable mid-weight knit, but uses non-organic cotton water footprint.",
+        "tier_label": "YELLOW · Moderate Impact",
+        "verdict_title": "Yellow Light — Moderate Impact",
+        "verdict_explain": "Score 58/100 means mixed materials: decent wear life, but conventional cotton and polyester blend use substantial water and fossil fibers. Consider recycled cotton or thrift options.",
+        "summary": "60% conventional cotton / 40% polyester fleece with moderate water footprint.",
         "care_ocr": "60% CONVENTIONAL COTTON, 40% POLYESTER · TUMBLE DRY LOW",
         "metrics": [
-            ("Materials & Fibers", "60% Cotton / 40% Polyester", 54, "#C88214"),
-            ("Carbon Footprint", "7.8 kg CO2e per garment", 60, "#C88214"),
-            ("Water Usage", "1,650 Liters", 50, "#C88214"),
-            ("Ethical Labor", "Partial Tier-1 Audit", 68, "#1E7A46"),
+            ("Materials & Fibers", "60% Cotton / 40% Polyester · Mixed", 54, "#FFB340"),
+            ("Carbon Footprint", "7.8 kg CO2e · Moderate", 60, "#FFB340"),
+            ("Water Usage", "1,650 Liters · Moderate", 50, "#FFB340"),
+            ("Ethical Labor", "Partial Tier-1 Audit · Good", 68, "#22A06B"),
         ],
         "alternatives": [
             {
@@ -322,14 +351,16 @@ GARMENTS = {
         "price": 2650,
         "score": 82,
         "tier": "green",
-        "tier_label": "Low Impact · Eco-Friendly (Green)",
-        "summary": "80% post-consumer recycled denim & 20% organic cotton with ozone-wash finishing (80% less water).",
+        "tier_label": "GREEN · Eco-Friendly Choice",
+        "verdict_title": "Green Light — Eco-Friendly Choice",
+        "verdict_explain": "Score 82/100 means strong sustainability: 80% recycled denim with ozone finishing saves 80% water compared to conventional denim.",
+        "summary": "80% post-consumer recycled denim & 20% organic cotton with ozone-wash finishing.",
         "care_ocr": "80% RECYCLED DENIM COTTON, 20% GOTS ORGANIC COTTON · LINE DRY",
         "metrics": [
-            ("Materials & Fibers", "80% Recycled / 20% Organic", 86, "#1E7A46"),
-            ("Carbon Footprint", "4.1 kg CO2e per garment", 80, "#1E7A46"),
-            ("Water Usage", "480 Liters (Ozone Finish)", 84, "#1E7A46"),
-            ("Ethical Labor", "SA8000 Certified Factory", 78, "#1E7A46"),
+            ("Materials & Fibers", "80% Recycled / 20% Organic · Great", 86, "#22A06B"),
+            ("Carbon Footprint", "4.1 kg CO2e · Low", 80, "#22A06B"),
+            ("Water Usage", "480 Liters (Ozone) · Low", 84, "#22A06B"),
+            ("Ethical Labor", "SA8000 Certified · Verified", 78, "#22A06B"),
         ],
         "alternatives": [
             {
@@ -362,14 +393,16 @@ GARMENTS = {
         "price": 1850,
         "score": 89,
         "tier": "green",
-        "tier_label": "Low Impact · Eco-Friendly (Green)",
-        "summary": "100% European flax linen dyed with plant-based indigo; biodegradable fibers and Fair Trade certified stitching.",
+        "tier_label": "GREEN · Eco-Friendly Choice",
+        "verdict_title": "Green Light — Eco-Friendly Choice",
+        "verdict_explain": "Score 89/100 means top sustainability: 100% rain-fed GOTS flax linen, plant-based dye, and Fair Trade living-wage certification.",
+        "summary": "100% European flax linen dyed with plant-based indigo; biodegradable fibers and Fair Trade stitching.",
         "care_ocr": "100% GOTS ORGANIC FLAX LINEN · NATURAL BOTANICAL DYE",
         "metrics": [
-            ("Materials & Fibers", "100% GOTS Organic Flax Linen", 94, "#1E7A46"),
-            ("Carbon Footprint", "2.6 kg CO2e per garment", 88, "#1E7A46"),
-            ("Water Usage", "310 Liters (Rain-Fed Flax)", 91, "#1E7A46"),
-            ("Ethical Labor", "Fair Trade Living Wage", 84, "#1E7A46"),
+            ("Materials & Fibers", "100% GOTS Flax Linen · Great", 94, "#22A06B"),
+            ("Carbon Footprint", "2.6 kg CO2e · Very Low", 88, "#22A06B"),
+            ("Water Usage", "310 Liters (Rain-Fed) · Low", 91, "#22A06B"),
+            ("Ethical Labor", "Fair Trade Living Wage · Verified", 84, "#22A06B"),
         ],
         "alternatives": [
             {
@@ -403,46 +436,37 @@ REWARD_BADGES = [
 ]
 
 # -----------------------------------------------------------------------------
-# Session State Initialization (Matches Canva Home Baseline: 420 pts, 10,600L, 31.8kg)
+# Session State Initialization
 # -----------------------------------------------------------------------------
-if "screen" not in st.session_state:
-    st.session_state.screen = "Home"
-if "active_item" not in st.session_state:
-    st.session_state.active_item = "poly_knit"
-if "points" not in st.session_state:
-    st.session_state.points = 420
-if "water_saved" not in st.session_state:
-    st.session_state.water_saved = 10600
-if "co2_saved" not in st.session_state:
-    st.session_state.co2_saved = 31.8
-if "chosen_alts" not in st.session_state:
-    st.session_state.chosen_alts = set()
-if "redeemed" not in st.session_state:
-    st.session_state.redeemed = {}
-if "scans_count" not in st.session_state:
-    st.session_state.scans_count = 0
-if "high_score_scanned" not in st.session_state:
-    st.session_state.high_score_scanned = False
-if "circular_actions" not in st.session_state:
-    st.session_state.circular_actions = 0
-if "shared_count" not in st.session_state:
-    st.session_state.shared_count = 0
-if "unlocked_badges" not in st.session_state:
-    st.session_state.unlocked_badges = set()
-if "newly_unlocked" not in st.session_state:
-    st.session_state.newly_unlocked = []
-if "actions" not in st.session_state:
-    st.session_state.actions = [
+defaults = {
+    "screen": "Home",
+    "active_item": "poly_knit",
+    "points": 420,
+    "water_saved": 10600,
+    "co2_saved": 31.8,
+    "chosen_alts": set(),
+    "redeemed": {},
+    "scans_count": 0,
+    "high_score_scanned": False,
+    "circular_actions": 0,
+    "shared_count": 0,
+    "unlocked_badges": set(),
+    "newly_unlocked": [],
+    "actions": [
         ("Scanned Organic Linen Skirt (89/100)", "+10 pts"),
         ("Swapped to Vintage Merino Knit", "+20 pts"),
         ("Re-wore Recycled Denim Jacket (5x)", "+15 pts"),
-    ]
-if "wardrobe" not in st.session_state:
-    st.session_state.wardrobe = [
+    ],
+    "wardrobe": [
         {"item": "Organic Linen Skirt", "score": 89, "wears": 14, "status": "Eco Verified"},
         {"item": "Recycled Denim Jacket", "score": 82, "wears": 22, "status": "Eco Verified"},
         {"item": "Ribbed Polyester Knit", "score": 34, "wears": 3, "status": "Swap Suggested"},
-    ]
+    ],
+}
+for k, v in defaults.items():
+    if k not in st.session_state:
+        st.session_state[k] = v
+
 
 def evaluate_badges():
     """Automatically unlock reward badges when score or action milestones are met."""
@@ -464,10 +488,12 @@ def evaluate_badges():
         for badge_label in freshly_earned:
             st.session_state.actions.insert(0, (f"Badge Unlocked: {badge_label}", "Badge"))
 
+
 def add_points(pts: int, label: str):
     st.session_state.points += pts
     st.session_state.actions.insert(0, (label, f"+{pts} pts"))
     evaluate_badges()
+
 
 def navigate(target: str, item_key: str | None = None):
     if item_key:
@@ -477,48 +503,104 @@ def navigate(target: str, item_key: str | None = None):
             evaluate_badges()
     st.session_state.screen = target
 
+
+def render_coolors_strip():
+    swatches = []
+    for name, hx, role in COOLORS_PALETTE:
+        swatches.append(
+            f'<div style="background:#FFFFFF;border:1px solid rgba(27,78,57,0.14);border-radius:10px;overflow:hidden;">'
+            f'<div style="height:26px;background:{hx};"></div>'
+            f'<div style="padding:5px 7px;">'
+            f'<div style="font-size:0.74rem;font-weight:800;color:#141C17;">{name}</div>'
+            f'<div style="font-family:JetBrains Mono,monospace;font-size:0.68rem;color:#4A574D;">{hx}</div>'
+            f'<div style="font-size:0.66rem;color:#6C786E;">{role}</div>'
+            f'</div></div>'
+        )
+    grid_html = (
+        '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px;">'
+        + "".join(swatches)
+        + "</div>"
+    )
+    st.markdown(grid_html, unsafe_allow_html=True)
+    st.markdown(f"**Open in Coolors.co:** [{COOLORS_URL}]({COOLORS_URL})")
+
+
+def render_mobile_preview(height: int = 875):
+    proto_path = Path(__file__).parent / "prototype" / "index.html"
+    if proto_path.exists():
+        html_src = proto_path.read_text(encoding="utf-8")
+        # Force embed mode when rendered inside Streamlit iframe
+        html_src = html_src.replace("<body>", '<body class="embed-mode">')
+        components.html(html_src, height=height, scrolling=False)
+    else:
+        st.info("Mobile prototype file (`prototype/index.html`) not found.")
+
+
 # -----------------------------------------------------------------------------
-# Sidebar Context (Student Info + Quick Demo Controls)
+# Sidebar: Clean Gist + Live Impact Wallet (No cluttered colored item buttons)
 # -----------------------------------------------------------------------------
 with st.sidebar:
-    st.markdown("### 🌿 SustainStyle FA-2")
-    st.caption("**GreenLab Innovations Pvt. Ltd.**\nZene Sophie Anand · `1000442` · `12AI`\nCourse: `IADAI203`")
+    st.markdown("### 🌿 SustainStyle · Gist")
+    st.markdown(
+        '<div style="background:#FFFFFF;border:1px solid rgba(27,78,57,0.15);border-radius:12px;padding:11px 13px;font-size:0.84rem;line-height:1.45;margin-bottom:10px;">'
+        '<strong>What SustainStyle Does:</strong><br>'
+        'Helps shoppers scan clothing tags, read an instant <strong>Traffic-Light Eco-Score</strong>, switch to greener or pre-loved alternatives, and earn <strong>GreenPoints &amp; Badges</strong>.'
+        '</div>',
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        '<div style="background:#FFFFFF;border:1px solid rgba(27,78,57,0.15);border-radius:12px;padding:10px 13px;font-size:0.82rem;line-height:1.55;margin-bottom:10px;">'
+        '<strong>Traffic-Light Guide:</strong><br>'
+        '🟢 <strong>75–100:</strong> Eco-Friendly<br>'
+        '🟡 <strong>45–74:</strong> Moderate Impact<br>'
+        '🔴 <strong>0–44:</strong> High Impact (Swap)'
+        '</div>',
+        unsafe_allow_html=True,
+    )
     st.divider()
     st.markdown("**Live Impact Wallet**")
     st.metric("GreenPoints", f"{st.session_state.points:,} pts", "Level 3 · Circular Stylist")
     st.metric("Reward Badges", f"{len(st.session_state.unlocked_badges)} / {len(REWARD_BADGES)} unlocked")
     st.metric("Water Saved", f"{st.session_state.water_saved:,} L")
-    st.metric("CO2 Avoided", f"{st.session_state.co2_saved:.1f} kg")
     st.divider()
-    st.markdown("**Quick Garment Jump**")
-    for k, g in GARMENTS.items():
-        dot = {"red": "🔴", "yellow": "🟡", "green": "🟢"}[g["tier"]]
-        if st.button(f"{dot} {g['name']} ({g['score']})", key=f"sb_{k}", use_container_width=True):
-            navigate("Eco-Score", k)
-            st.rerun()
+    st.caption(f"Zene Sophie Anand · `1000442` · `12AI`\n[Coolors.co Palette]({COOLORS_URL})")
 
 # -----------------------------------------------------------------------------
-# Top Hero Banner & Persistent Navigation Bar
+# TOPMOST NAVIGATION POINTERS ABOVE EVERYTHING (Home, Scan, Eco-Score, Swap, Points, Wardrobe, Mobile)
 # -----------------------------------------------------------------------------
-st.markdown(f"""
-<div class="ss-hero">
-  <div class="ss-kicker">GreenLab Innovations · SustainStyle Mobile Prototype (FA-2)</div>
-  <h1 class="ss-title">Good style. Better planet.</h1>
-  <p class="ss-sub">Scan tags, inspect Fashion Nutrition Labels, discover pre-loved &amp; ethical swaps, and earn GreenPoints ({st.session_state.points:,} pts).</p>
-</div>
-""", unsafe_allow_html=True)
-
-NAV_TABS = ["Home", "Scan", "Eco-Score", "Swap", "Points", "Wardrobe"]
+NAV_TABS = ["Home", "Scan", "Eco-Score", "Swap", "Points", "Wardrobe", "Mobile View"]
+ICONS = {
+    "Home": "🏠",
+    "Scan": "📷",
+    "Eco-Score": "🚦",
+    "Swap": "♻️",
+    "Points": "🌿",
+    "Wardrobe": "🧥",
+    "Mobile View": "📱",
+}
 nav_cols = st.columns(len(NAV_TABS))
-ICONS = {"Home": "🏠", "Scan": "📷", "Eco-Score": "🚦", "Swap": "♻️", "Points": "🌿", "Wardrobe": "🧥"}
 for col, tab in zip(nav_cols, NAV_TABS):
     is_active = st.session_state.screen == tab
-    label = f"{ICONS[tab]} {tab}"
-    if col.button(label, key=f"nav_{tab}", type="primary" if is_active else "secondary", use_container_width=True):
+    if col.button(f"{ICONS[tab]} {tab}", key=f"nav_{tab}", type="primary" if is_active else "secondary", use_container_width=True):
         navigate(tab)
         st.rerun()
 
-st.write("")
+# Hero Banner (Below Topmost Navigation, with Subtle Botanical Leaves)
+st.markdown(f"""
+<div class="ss-hero">
+  <svg class="hero-leaves" width="170" height="170" viewBox="0 0 120 120" fill="none">
+    <path d="M104 14C64 14 34 44 34 84C74 84 104 54 104 14Z" fill="#DDE0BC"/>
+    <path d="M34 84C56 62 80 38 104 14" stroke="#FFDE59" stroke-width="3" stroke-linecap="round"/>
+    <path d="M98 78C76 74 58 84 52 104C74 106 94 96 98 78Z" fill="#FFB340"/>
+  </svg>
+  <svg class="hero-leaves-left" width="110" height="110" viewBox="0 0 100 100" fill="none">
+    <path d="M12 86C42 86 64 64 64 34C34 34 12 56 12 86Z" fill="#22A06B"/>
+  </svg>
+  <div class="ss-kicker">GreenLab Innovations · SustainStyle FA-2 · Wear Better, Live Greener</div>
+  <h1 class="ss-title">Good style. Better planet.</h1>
+  <p class="ss-sub">Scan clothing tags, understand Red / Yellow / Green eco-scores at a glance, swap sustainably, and earn GreenPoints ({st.session_state.points:,} pts).</p>
+</div>
+""", unsafe_allow_html=True)
 
 if st.session_state.newly_unlocked:
     earned_txt = " · ".join(st.session_state.newly_unlocked)
@@ -526,67 +608,81 @@ if st.session_state.newly_unlocked:
     st.session_state.newly_unlocked = []
 
 # -----------------------------------------------------------------------------
-# SCREEN 1: HOME DASHBOARD
+# SCREEN 1: HOME DASHBOARD + EMBEDDED MOBILE FORMAT PREVIEW
 # -----------------------------------------------------------------------------
 if st.session_state.screen == "Home":
     c1, c2, c3, c4 = st.columns(4)
     with c1:
-        st.markdown(f'<div class="ss-card"><div class="ss-stat-lbl">Water Saved</div><div class="ss-stat-val">{st.session_state.water_saved:,} L</div></div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="ss-card" style="background:#E3F3F8;"><div class="ss-stat-lbl" style="color:#176682;">Water Saved</div><div class="ss-stat-val">{st.session_state.water_saved:,} L</div></div>', unsafe_allow_html=True)
     with c2:
-        st.markdown(f'<div class="ss-card"><div class="ss-stat-lbl">CO2 Avoided</div><div class="ss-stat-val">{st.session_state.co2_saved:.1f} kg</div></div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="ss-card" style="background:#EEF0D8;"><div class="ss-stat-lbl">CO2 Avoided</div><div class="ss-stat-val">{st.session_state.co2_saved:.1f} kg</div></div>', unsafe_allow_html=True)
     with c3:
-        st.markdown(f'<div class="ss-card"><div class="ss-stat-lbl">GreenPoints</div><div class="ss-stat-val">{st.session_state.points:,} pts</div></div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="ss-card" style="background:#FFF6D6;"><div class="ss-stat-lbl" style="color:#8F5B00;">GreenPoints</div><div class="ss-stat-val">{st.session_state.points:,} pts</div></div>', unsafe_allow_html=True)
     with c4:
-        st.markdown(f'<div class="ss-card"><div class="ss-stat-lbl">Reward Badges</div><div class="ss-stat-val">{len(st.session_state.unlocked_badges)} / {len(REWARD_BADGES)}</div></div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="ss-card" style="background:#E3F6EC;"><div class="ss-stat-lbl" style="color:#1B7A4B;">Reward Badges</div><div class="ss-stat-val">{len(st.session_state.unlocked_badges)} / {len(REWARD_BADGES)}</div></div>', unsafe_allow_html=True)
 
-    st.markdown('<div class="ss-tip"><strong>Daily Impact Tip:</strong> One conventional cotton tee requires <strong>2,700 litres of water</strong>. Fast fashion produces 92M tonnes of textile waste/year (&lt;1% recycled).</div>', unsafe_allow_html=True)
+    st.markdown('<div class="ss-tip"><strong>🌱 Daily Impact Tip:</strong> One conventional cotton tee requires <strong>2,700 litres of water</strong>. Fast fashion produces 92M tonnes of textile waste/year (&lt;1% recycled).</div>', unsafe_allow_html=True)
 
-    if st.button("📷 Scan a Clothing Barcode or Care Label Now", type="primary", use_container_width=True):
-        navigate("Scan")
-        st.rerun()
+    hc1, hc2 = st.columns(2)
+    with hc1:
+        if st.button("📷 Open Barcode & OCR Scanner", type="primary", use_container_width=True):
+            navigate("Scan")
+            st.rerun()
+    with hc2:
+        if st.button("🚦 Explore Red / Yellow / Green Eco-Scores", use_container_width=True):
+            navigate("Eco-Score")
+            st.rerun()
 
     st.markdown("#### Recent Garment Scans")
-    for key in ["linen_skirt", "poly_knit", "denim_jacket", "blend_hoodie"]:
+    for key in ["poly_knit", "blend_hoodie", "linen_skirt", "denim_jacket"]:
         item = GARMENTS[key]
         pill_cls = f"tp-{item['tier']}"
         col_a, col_b = st.columns([3.2, 1.3])
         with col_a:
-            st.markdown(f"""
-            <div class="ss-card" style="margin-bottom:8px; padding:12px 15px;">
-              <div style="display:flex; justify-content:space-between; align-items:center;">
-                <div>
-                  <div style="font-weight:800; font-size:0.95rem;">{item['name']}</div>
-                  <div style="font-size:0.8rem; color:#5A645B;">{item['brand']}</div>
-                </div>
-                <span class="traffic-pill {pill_cls}">{item['score']}/100</span>
-              </div>
-            </div>
-            """, unsafe_allow_html=True)
+            st.markdown(
+                f'<div class="ss-card" style="margin-bottom:8px;padding:12px 15px;">'
+                f'<div style="display:flex;justify-content:space-between;align-items:center;">'
+                f'<div><div style="font-weight:800;font-size:0.95rem;">{item["name"]}</div>'
+                f'<div style="font-size:0.8rem;color:#4A574D;">{item["brand"]}</div></div>'
+                f'<span class="traffic-pill {pill_cls}">{item["score"]}/100</span>'
+                f'</div></div>',
+                unsafe_allow_html=True,
+            )
         with col_b:
             st.write("")
             if st.button("View Score →", key=f"home_open_{key}", use_container_width=True):
                 navigate("Eco-Score", key)
                 st.rerun()
 
+    with st.expander("🎨 Cohesive Colorway & Coolors.co Color Codes", expanded=False):
+        st.caption("Inspired by the Canva botanical leaf aesthetic paired with bright marigold, sunbeam yellow, and fresh leaf accents.")
+        render_coolors_strip()
+
+    st.divider()
+    st.markdown("### 📱 Interactive Mobile Format Preview")
+    st.caption("Experience the complete SustainStyle mobile interface directly below (or open the **📱 Mobile View** tab above).")
+    render_mobile_preview(height=875)
+
 # -----------------------------------------------------------------------------
 # SCREEN 2: HYBRID BARCODE + CARE-LABEL OCR SCANNER
 # -----------------------------------------------------------------------------
 elif st.session_state.screen == "Scan":
     st.markdown("### Meet your next piece.")
-    st.caption("Morphological Chart MVP: Hybrid Barcode + Care-Label OCR Scanner (1-tap guest scan, no login required).")
+    st.caption("Hybrid Barcode + Care-Label OCR Scanner (1-tap guest scan, zero login wall).")
 
     scan_mode = st.radio("Select Scan Input Mode", ["Barcode Scan", "Fabric Tag OCR"], horizontal=True)
 
     if scan_mode == "Barcode Scan":
-        st.markdown("""
-        <div class="scanner-box">
-          <div class="scanner-reticle">
-            <div style="font-size:1.8rem; letter-spacing:2px;">||| || |||| ||| ||</div>
-            <div class="mono-code">ALIGN HANGTAG BARCODE · READY</div>
-          </div>
-          <div style="font-size:0.84rem; opacity:0.88;">Select a sample garment hangtag below to simulate scanning (+10 GreenPoints)</div>
-        </div>
-        """, unsafe_allow_html=True)
+        st.markdown(
+            '<div class="scanner-box">'
+            '<div class="scanner-reticle">'
+            '<div style="font-size:1.8rem;letter-spacing:2px;">||| || |||| ||| ||</div>'
+            '<div class="mono-code">ALIGN HANGTAG BARCODE · READY</div>'
+            '</div>'
+            '<div style="font-size:0.84rem;opacity:0.9;">Select any Red, Yellow, or Green sample garment hangtag below (+10 GreenPoints)</div>'
+            '</div>',
+            unsafe_allow_html=True,
+        )
 
         sample_choice = st.selectbox(
             "Sample Hangtag Barcode",
@@ -601,17 +697,17 @@ elif st.session_state.screen == "Scan":
             add_points(10, f"Barcode scanned: {GARMENTS[sample_choice]['name']}")
             navigate("Eco-Score", sample_choice)
             st.rerun()
-
     else:
-        st.markdown("""
-        <div class="scanner-box">
-          <div class="scanner-reticle">
-            <div style="font-size:0.95rem; font-weight:700;">CARE-LABEL OCR ACTIVE</div>
-            <div class="mono-code" style="margin-top:6px;">DETECTING FIBER % &amp; DYE CERTIFICATION</div>
-          </div>
-          <div style="font-size:0.84rem; opacity:0.88;">Inspect extracted care-label text or paste custom fiber composition</div>
-        </div>
-        """, unsafe_allow_html=True)
+        st.markdown(
+            '<div class="scanner-box">'
+            '<div class="scanner-reticle">'
+            '<div style="font-size:0.95rem;font-weight:700;">CARE-LABEL OCR ACTIVE</div>'
+            '<div class="mono-code" style="margin-top:6px;">DETECTING FIBER % &amp; DYE CERTIFICATION</div>'
+            '</div>'
+            '<div style="font-size:0.84rem;opacity:0.9;">Inspect extracted care-label text or paste custom fiber composition</div>'
+            '</div>',
+            unsafe_allow_html=True,
+        )
 
         preset_ocr = st.selectbox(
             "Load Sample Care Label",
@@ -635,72 +731,69 @@ elif st.session_state.screen == "Scan":
             st.rerun()
 
 # -----------------------------------------------------------------------------
-# SCREEN 3: ECO-SCORE RESULT ("FASHION NUTRITION LABEL")
+# SCREEN 3: SIMPLE TRAFFIC-LIGHT ECO-SCORE (Red / Yellow / Green Switcher)
 # -----------------------------------------------------------------------------
 elif st.session_state.screen == "Eco-Score":
+    st.markdown("### Traffic-Light Eco-Score")
+    st.caption("Compare **Red (High Impact)**, **Yellow (Moderate)**, and **Green (Eco-Friendly)** garment ratings clearly:")
+
+    tl_cols = st.columns(4)
+    for col, key, lbl in [
+        (tl_cols[0], "poly_knit", "🔴 Red · Knit (34)"),
+        (tl_cols[1], "blend_hoodie", "🟡 Yellow · Hoodie (58)"),
+        (tl_cols[2], "denim_jacket", "🟢 Green · Denim (82)"),
+        (tl_cols[3], "linen_skirt", "🟢 Green · Linen (89)"),
+    ]:
+        is_sel = st.session_state.active_item == key
+        if col.button(lbl, key=f"tl_pick_{key}", type="primary" if is_sel else "secondary", use_container_width=True):
+            navigate("Eco-Score", key)
+            st.rerun()
+
     item = GARMENTS[st.session_state.active_item]
     tp_cls = f"tp-{item['tier']}"
-    dots = {
-        "red": "🔴 ⚪ ⚪",
-        "yellow": "⚪ 🟡 ⚪",
-        "green": "⚪ ⚪ 🟢",
-    }[item["tier"]]
+    banner_bg = {"red": "#FDECEB", "yellow": "#FFF4D6", "green": "#E3F6EC"}[item["tier"]]
+    banner_border = {"red": "#E04F3E", "yellow": "#FFB340", "green": "#22A06B"}[item["tier"]]
+    dots = {"red": "🔴 ⚪ ⚪", "yellow": "⚪ 🟡 ⚪", "green": "⚪ ⚪ 🟢"}[item["tier"]]
 
-    col_top1, col_top2 = st.columns([1, 1])
-    with col_top1:
-        if st.button("← Scan Another Item"):
-            navigate("Scan")
-            st.rerun()
-    with col_top2:
-        if st.button("📤 Share Eco Impact (+15 pts)", use_container_width=True):
-            st.session_state.shared_count += 1
-            add_points(15, f"Shared Eco-Score for {item['name']}")
-            st.rerun()
+    st.markdown(
+        f'<div class="ss-card" style="background:{banner_bg};border:1.5px solid {banner_border};">'
+        f'<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">'
+        f'<span class="traffic-pill {tp_cls}">{dots} &nbsp; {item["verdict_title"]}</span>'
+        f'<strong style="font-family:Fraunces,serif;font-size:1.45rem;color:{banner_border};">{item["score"]} / 100</strong>'
+        f'</div>'
+        f'<div style="font-size:1.1rem;font-weight:800;color:#141C17;margin-bottom:4px;">{item["name"]} <span style="font-size:0.8rem;font-weight:600;color:#4A574D;">({item["brand"]})</span></div>'
+        f'<div style="font-size:0.88rem;color:#273329;line-height:1.45;">{item["verdict_explain"]}</div>'
+        f'</div>',
+        unsafe_allow_html=True,
+    )
 
-    st.markdown(f"""
-    <div class="ss-card">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-        <span class="traffic-pill {tp_cls}">{dots} &nbsp; {item['tier_label']}</span>
-        <span style="font-size:0.78rem; font-weight:700; color:#4B7458;">FASHION NUTRITION LABEL</span>
-      </div>
-      <div style="display:flex; align-items:center; gap:18px;">
-        <div style="min-width:86px; text-align:center; background:#F6F2EA; border-radius:14px; padding:12px 10px;">
-          <div style="font-family:'Fraunces',serif; font-size:2rem; font-weight:700; line-height:1;">{item['score']}</div>
-          <div style="font-size:0.75rem; font-weight:700; color:#5A645B;">/ 100</div>
-        </div>
-        <div>
-          <div style="font-size:0.74rem; font-weight:700; color:#4B7458; text-transform:uppercase;">{item['brand']}</div>
-          <div style="font-size:1.18rem; font-weight:800; margin:2px 0 4px 0;">{item['name']}</div>
-          <div style="font-size:0.86rem; color:#4A554B;">{item['summary']}</div>
-        </div>
-      </div>
-    </div>
-    """, unsafe_allow_html=True)
-
-    # 4-Metric Split (flat HTML without indentation so CommonMark never renders a code block)
-    bars_parts = ['<div class="ss-card"><div style="font-weight:800;font-size:0.95rem;margin-bottom:10px;">4-Metric Eco-Impact Breakdown</div>']
+    bars_parts = ['<div class="ss-card"><div style="font-weight:800;font-size:0.95rem;margin-bottom:10px;">Simple 4-Factor Breakdown</div>']
     for label, detail, pct, color in item["metrics"]:
         bars_parts.append(
             f'<div class="metric-bar-wrap">'
             f'<div class="metric-bar-top"><span>{label}</span>'
-            f'<span style="color:#4A554B;font-weight:600;">{detail} ({pct}/100)</span></div>'
+            f'<span style="color:#4A574D;font-weight:600;">{detail} ({pct}/100)</span></div>'
             f'<div class="metric-track"><div class="metric-fill" style="width:{pct}%;background:{color};"></div></div>'
             f'</div>'
         )
     bars_parts.append("</div>")
     st.markdown("".join(bars_parts), unsafe_allow_html=True)
 
-    # SCAMPER Modify: Cost-Per-Wear Calculator
-    with st.expander("🧮 Cost-Per-Wear & Longevity Calculator (SCAMPER Modify)", expanded=True):
+    with st.expander("🧮 Cost-Per-Wear & Longevity Calculator", expanded=True):
         wears = st.slider("Expected number of wears", min_value=3, max_value=80, value=12 if item["tier"] == "red" else 40, key="cpw_slider")
         cpw = item["price"] / wears
         st.write(f"**Retail Price:** ₹{item['price']:,}  |  **Cost-Per-Wear:** `₹{cpw:.0f} / wear` over {wears} wears")
-        if item["tier"] == "red" and wears < 20:
-            st.caption("Tip: Fast-fashion synthetics average ~7–12 wears before pilling. Switching to natural or pre-loved fibers lowers cost-per-wear and cuts CO2 by up to 88%.")
 
-    if st.button(f"♻️ Find Your Greener Match ({len(item['alternatives'])} Options) →", type="primary", use_container_width=True):
-        navigate("Swap")
-        st.rerun()
+    act_c1, act_c2 = st.columns([2, 1])
+    with act_c1:
+        if st.button(f"♻️ Find Your Greener Match ({len(item['alternatives'])} Options) →", type="primary", use_container_width=True):
+            navigate("Swap")
+            st.rerun()
+    with act_c2:
+        if st.button("📤 Share Score (+15 pts)", use_container_width=True):
+            st.session_state.shared_count += 1
+            add_points(15, f"Shared Eco-Score for {item['name']}")
+            st.rerun()
 
 # -----------------------------------------------------------------------------
 # SCREEN 4: AI GREENER ALTERNATIVES & STYLE SWAP
@@ -722,23 +815,20 @@ elif st.session_state.screen == "Swap":
 
     for alt in alts:
         chosen = alt["id"] in st.session_state.chosen_alts
-        st.markdown(f"""
-        <div class="ss-card">
-          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
-            <div>
-              <div style="font-size:0.74rem; font-weight:800; color:#4B7458; text-transform:uppercase; letter-spacing:0.06em;">{alt['category']}</div>
-              <div style="font-size:1.05rem; font-weight:800; margin:2px 0;">{alt['title']}</div>
-              <div style="font-size:0.84rem; color:#4A554B; margin-bottom:8px;">{alt['note']}</div>
-            </div>
-            <span class="traffic-pill tp-green">{alt['score']}/100</span>
-          </div>
-          <div style="display:flex; gap:10px; flex-wrap:wrap; font-size:0.8rem; font-weight:700; color:#1C3B28;">
-            <span style="background:#EFE9DC; padding:4px 9px; border-radius:8px;">🌿 {alt['co2']}</span>
-            <span style="background:#EFE9DC; padding:4px 9px; border-radius:8px;">💧 {alt['water']}</span>
-            <span style="background:#EFE9DC; padding:4px 9px; border-radius:8px;">💳 {alt['price']}</span>
-          </div>
-        </div>
-        """, unsafe_allow_html=True)
+        st.markdown(
+            f'<div class="ss-card">'
+            f'<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">'
+            f'<div><div style="font-size:0.74rem;font-weight:800;color:#1B4E39;text-transform:uppercase;letter-spacing:0.06em;">{alt["category"]}</div>'
+            f'<div style="font-size:1.05rem;font-weight:800;margin:2px 0;">{alt["title"]}</div>'
+            f'<div style="font-size:0.84rem;color:#4A574D;margin-bottom:8px;">{alt["note"]}</div></div>'
+            f'<span class="traffic-pill tp-green">{alt["score"]}/100</span></div>'
+            f'<div style="display:flex;gap:10px;flex-wrap:wrap;font-size:0.8rem;font-weight:700;color:#1B4E39;">'
+            f'<span style="background:#EEF0D8;padding:4px 9px;border-radius:8px;">🌿 {alt["co2"]}</span>'
+            f'<span style="background:#E3F3F8;padding:4px 9px;border-radius:8px;">💧 {alt["water"]}</span>'
+            f'<span style="background:#FFF4D6;padding:4px 9px;border-radius:8px;">💳 {alt["price"]}</span>'
+            f'</div></div>',
+            unsafe_allow_html=True,
+        )
 
         btn_txt = f"✓ Chosen (+{alt['pts']} pts logged)" if chosen else f"Choose & Earn +{alt['pts']} GreenPoints"
         if st.button(btn_txt, key=f"choose_{alt['id']}", disabled=chosen, use_container_width=True):
@@ -749,7 +839,7 @@ elif st.session_state.screen == "Swap":
             st.rerun()
 
 # -----------------------------------------------------------------------------
-# SCREEN 5: GREENPOINTS DASHBOARD & REWARDS
+# SCREEN 5: GREENPOINTS, REWARD BADGES & TIERED REWARDS
 # -----------------------------------------------------------------------------
 elif st.session_state.screen == "Points":
     pts = st.session_state.points
@@ -757,16 +847,16 @@ elif st.session_state.screen == "Points":
     lvl_name = "Level 3 · Circular Stylist" if pts < 600 else "Level 4 · Eco-Champion"
     pct = min(100, int((pts / next_lvl) * 100))
 
-    st.markdown(f"""
-    <div class="ss-hero" style="margin-bottom:14px;">
-      <div class="ss-kicker">{lvl_name}</div>
-      <div class="ss-title" style="font-size:2.1rem;">{pts:,} GreenPoints</div>
-      <p class="ss-sub">{max(0, next_lvl - pts)} pts away from next tier ({pct}% complete)</p>
-    </div>
-    """, unsafe_allow_html=True)
+    st.markdown(
+        f'<div class="ss-hero" style="margin-bottom:14px;">'
+        f'<div class="ss-kicker">{lvl_name}</div>'
+        f'<div class="ss-title" style="font-size:2.1rem;">{pts:,} GreenPoints</div>'
+        f'<p class="ss-sub">{max(0, next_lvl - pts)} pts away from next tier ({pct}% complete)</p>'
+        f'</div>',
+        unsafe_allow_html=True,
+    )
     st.progress(pct / 100)
 
-    # SCAMPER Reverse: Reward NOT buying new
     st.markdown("#### Log Circular Actions (No New Purchase)")
     ca1, ca2 = st.columns(2)
     with ca1:
@@ -782,22 +872,24 @@ elif st.session_state.screen == "Points":
             add_points(30, "Repaired or donated a garment")
             st.rerun()
 
-    # Reward Badges Section (Automatically unlocked by scores & eco-actions)
     unlocked_cnt = len(st.session_state.unlocked_badges)
     st.markdown(f"#### Reward Badges ({unlocked_cnt} / {len(REWARD_BADGES)} Unlocked)")
-    st.caption("Badges automatically unlock as you scan items, achieve 80+ Eco-Scores, swap sustainably, or log circular actions.")
+    st.caption("Badges automatically unlock when you scan garments, achieve 80+ Eco-Scores, swap sustainably, or log circular actions.")
     for row_start in range(0, len(REWARD_BADGES), 2):
         b_cols = st.columns(2)
         for col, (bid, b_icon, b_title, b_desc) in zip(b_cols, REWARD_BADGES[row_start:row_start + 2]):
             is_unlocked = bid in st.session_state.unlocked_badges
-            bg = "#E6F5EC" if is_unlocked else "#EFE9DC"
-            border = "1px solid rgba(30,122,70,0.35)" if is_unlocked else "1px solid rgba(26,33,27,0.10)"
-            status_badge = "<span style='background:#1E7A46;color:#FFFFFF;padding:2px 8px;border-radius:999px;font-size:0.72rem;font-weight:700;'>Unlocked ✓</span>" if is_unlocked else "<span style='background:#DDD6C5;color:#4A554B;padding:2px 8px;border-radius:999px;font-size:0.72rem;font-weight:700;'>Locked</span>"
-            opacity = "1" if is_unlocked else "0.78"
+            bg = "#E3F6EC" if is_unlocked else "#EFECE0"
+            border = "1.5px solid #22A06B" if is_unlocked else "1px solid rgba(27,78,57,0.12)"
+            status_badge = (
+                "<span style='background:#22A06B;color:#FFFFFF;padding:2px 8px;border-radius:999px;font-size:0.72rem;font-weight:700;'>Unlocked ✓</span>"
+                if is_unlocked
+                else "<span style='background:#DDE0BC;color:#1B4E39;padding:2px 8px;border-radius:999px;font-size:0.72rem;font-weight:700;'>Locked</span>"
+            )
             col.markdown(
-                f'<div style="background:{bg};border:{border};border-radius:14px;padding:12px 14px;margin-bottom:10px;opacity:{opacity};">'
+                f'<div style="background:{bg};border:{border};border-radius:14px;padding:12px 14px;margin-bottom:10px;">'
                 f'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">'
-                f'<span style="font-size:1.15rem;font-weight:800;">{b_icon} {b_title}</span>{status_badge}'
+                f'<span style="font-size:1.1rem;font-weight:800;">{b_icon} {b_title}</span>{status_badge}'
                 f'</div>'
                 f'<div style="font-size:0.8rem;color:#3D473E;">{b_desc}</div>'
                 f'</div>',
@@ -809,13 +901,14 @@ elif st.session_state.screen == "Points":
         c_left, c_right = st.columns([3, 1.2])
         with c_left:
             unlocked = st.session_state.redeemed.get(rid)
-            extra = f"<br><span style='color:#1E7A46; font-weight:700;'>Voucher Unlocked: {unlocked}</span>" if unlocked else ""
-            st.markdown(f"""
-            <div class="ss-card" style="padding:12px 14px; margin-bottom:8px;">
-              <div style="font-weight:800; font-size:0.93rem;">{rtitle}</div>
-              <div style="font-size:0.8rem; color:#5A645B;">{rsub} · <strong>{rcost} pts</strong>{extra}</div>
-            </div>
-            """, unsafe_allow_html=True)
+            extra = f"<br><span style='color:#1B7A4B;font-weight:700;'>Voucher Unlocked: {unlocked}</span>" if unlocked else ""
+            st.markdown(
+                f'<div class="ss-card" style="padding:12px 14px;margin-bottom:8px;">'
+                f'<div style="font-weight:800;font-size:0.93rem;">{rtitle}</div>'
+                f'<div style="font-size:0.8rem;color:#4A574D;">{rsub} · <strong>{rcost} pts</strong>{extra}</div>'
+                f'</div>',
+                unsafe_allow_html=True,
+            )
         with c_right:
             st.write("")
             if rid in st.session_state.redeemed:
@@ -831,32 +924,33 @@ elif st.session_state.screen == "Points":
                         st.warning(f"Need {rcost - st.session_state.points} more GreenPoints.")
 
     st.markdown("#### Recent Circular Actions")
-    feed_html = '<div class="ss-card">'
+    feed_html = ['<div class="ss-card">']
     for act, delta in st.session_state.actions[:6]:
-        color = "#1E7A46" if delta.startswith("+") else "#A87C2E"
-        feed_html += f'<div style="display:flex; justify-content:space-between; padding:7px 0; border-bottom:1px solid rgba(26,33,27,0.07); font-size:0.86rem;"><span>{act}</span><strong style="color:{color};">{delta}</strong></div>'
-    feed_html += "</div>"
-    st.markdown(feed_html, unsafe_allow_html=True)
+        color = "#1B7A4B" if delta.startswith("+") or delta == "Badge" else "#C97A00"
+        feed_html.append(f'<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(27,78,57,0.08);font-size:0.86rem;"><span>{act}</span><strong style="color:{color};">{delta}</strong></div>')
+    feed_html.append("</div>")
+    st.markdown("".join(feed_html), unsafe_allow_html=True)
 
 # -----------------------------------------------------------------------------
-# SCREEN 6: DIGITAL WARDROBE AUDITOR (SCAMPER Put to Other Use)
+# SCREEN 6: DIGITAL WARDROBE AUDITOR
 # -----------------------------------------------------------------------------
 elif st.session_state.screen == "Wardrobe":
     st.markdown("### Digital Wardrobe Auditor")
-    st.caption("SCAMPER (Put to Other Use): Audit garments you already own, track wears, and earn GreenPoints for extending garment lifespan.")
+    st.caption("Audit garments you already own, track wears, and earn GreenPoints for extending garment lifespan.")
 
     avg_score = sum(w["score"] for w in st.session_state.wardrobe) / len(st.session_state.wardrobe)
-    st.markdown(f'<div class="ss-card"><div class="ss-stat-lbl">Wardrobe Eco Average</div><div class="ss-stat-val">{avg_score:.0f} / 100</div><div style="font-size:0.83rem; color:#5A645B;">{len(st.session_state.wardrobe)} audited garments tracked</div></div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="ss-card"><div class="ss-stat-lbl">Wardrobe Eco Average</div><div class="ss-stat-val">{avg_score:.0f} / 100</div><div style="font-size:0.83rem;color:#4A574D;">{len(st.session_state.wardrobe)} audited garments tracked</div></div>', unsafe_allow_html=True)
 
     for idx, w in enumerate(st.session_state.wardrobe):
         wc1, wc2 = st.columns([3, 1.3])
         with wc1:
-            st.markdown(f"""
-            <div class="ss-card" style="padding:12px 14px; margin-bottom:8px;">
-              <div style="font-weight:800;">{w['item']} <span style="color:#4B7458; font-size:0.82rem;">({w['score']}/100)</span></div>
-              <div style="font-size:0.8rem; color:#5A645B;">Total Wears: <strong>{w['wears']}x</strong> · Status: {w['status']}</div>
-            </div>
-            """, unsafe_allow_html=True)
+            st.markdown(
+                f'<div class="ss-card" style="padding:12px 14px;margin-bottom:8px;">'
+                f'<div style="font-weight:800;">{w["item"]} <span style="color:#1B4E39;font-size:0.82rem;">({w["score"]}/100)</span></div>'
+                f'<div style="font-size:0.8rem;color:#4A574D;">Total Wears: <strong>{w["wears"]}x</strong> · Status: {w["status"]}</div>'
+                f'</div>',
+                unsafe_allow_html=True,
+            )
         with wc2:
             st.write("")
             if st.button("+1 Wear (+15 pts)", key=f"wear_{idx}", use_container_width=True):
@@ -864,3 +958,30 @@ elif st.session_state.screen == "Wardrobe":
                 st.session_state.circular_actions += 1
                 add_points(15, f"Logged re-wear: {w['item']}")
                 st.rerun()
+
+# -----------------------------------------------------------------------------
+# SCREEN 7: DEDICATED MOBILE FORMAT VIEW + COOLORS PALETTE
+# -----------------------------------------------------------------------------
+elif st.session_state.screen == "Mobile View":
+    mv_left, mv_right = st.columns([1.15, 1.0])
+    with mv_left:
+        st.markdown("### 📱 Interactive Mobile Format")
+        st.caption("Full SustainStyle experience inside a 390×844 mobile device frame—tap tabs inside the phone to test every flow.")
+        render_mobile_preview(height=875)
+    with mv_right:
+        st.markdown("### 🎨 Cohesive Colorway & Coolors.co Codes")
+        st.caption("Warm botanical leaf colorway with bright marigold, sunbeam yellow, and emerald accents.")
+        render_coolors_strip()
+        st.divider()
+        st.markdown(
+            '<div class="ss-card" style="background:#EEF0D8;">'
+            '<strong>Included in Mobile Format:</strong>'
+            '<ul style="margin:6px 0 0 18px;font-size:0.86rem;line-height:1.55;">'
+            '<li>Topmost Home, Scan, Eco-Score, Swap &amp; Points tabs</li>'
+            '<li>Hybrid Barcode + Fabric Tag OCR scanner</li>'
+            '<li>Red / Yellow / Green Traffic-Light Eco-Score switcher</li>'
+            '<li>Pre-Loved, Ethical &amp; Rental swap matching</li>'
+            '<li>6 Automatic Reward Badges + Redeemable Eco-Rewards</li>'
+            '</ul></div>',
+            unsafe_allow_html=True,
+        )
