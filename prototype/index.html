@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SustainStyle — Interactive Mobile Prototype (Zene Sophie Anand · 1000442)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-studio: #EFECE3;
+      --bg-canvas: #F6F2EA;
+      --bg-card: #FFFCF7;
+      --bg-subtle: #EDE7DA;
+      --ink-primary: #1A211B;
+      --ink-secondary: #515B52;
+      --ink-muted: #7B857C;
+      --forest: #1C3B28;
+      --forest-mid: #2C593D;
+      --sage: #4B7458;
+      --sage-soft: #E5EFE8;
+      --gold: #A87C2E;
+      --gold-soft: #FBF4E4;
+      --red: #C0392B;
+      --red-soft: #FDECEB;
+      --amber: #C88214;
+      --amber-soft: #FEF5E4;
+      --green: #1E7A46;
+      --green-soft: #E6F5EC;
+      --border-hairline: rgba(26, 33, 27, 0.09);
+      --shadow-card: 0 1px 2px rgba(20, 30, 22, 0.04), 0 6px 16px -4px rgba(20, 30, 22, 0.06);
+      --spring: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-studio);
+      color: var(--ink-primary);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    body.capture-mode {
+      padding: 0; margin: 0; background: var(--bg-canvas); display: block;
+      min-height: 844px; width: 390px; overflow: hidden;
+    }
+    .studio-layout {
+      display: flex; align-items: flex-start; gap: 40px;
+      max-width: 1060px; width: 100%; justify-content: center;
+    }
+    body.capture-mode .studio-layout { display: block; max-width: none; }
+    .device-bezel {
+      width: 414px; padding: 12px; border-radius: 48px;
+      background: linear-gradient(145deg, #272E28, #141915);
+      box-shadow: 0 28px 60px -15px rgba(18, 28, 20, 0.36), inset 0 1px 1px rgba(255,255,255,0.16);
+      flex-shrink: 0;
+    }
+    body.capture-mode .device-bezel { width: 390px; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+    .app-shell {
+      width: 390px; height: 844px; background: var(--bg-canvas);
+      border-radius: 38px; overflow: hidden; position: relative;
+      display: flex; flex-direction: column;
+    }
+    body.capture-mode .app-shell { border-radius: 0; width: 390px !important; height: 844px !important; }
+    .status-bar {
+      height: 44px; padding: 14px 24px 0; display: flex;
+      justify-content: space-between; align-items: center;
+      font-size: 12px; font-weight: 700; background: var(--bg-canvas); position: relative; flex-shrink: 0;
+    }
+    .dynamic-island {
+      width: 94px; height: 24px; background: #141915; border-radius: 999px;
+      position: absolute; left: 50%; top: 10px; transform: translateX(-50%);
+    }
+    .app-topbar {
+      padding: 10px 20px 12px; display: flex; align-items: center; justify-content: space-between;
+      background: var(--bg-canvas); border-bottom: 1px solid var(--border-hairline); flex-shrink: 0;
+    }
+    .brand-lockup { display: flex; align-items: center; gap: 9px; }
+    .brand-mark {
+      width: 30px; height: 30px; border-radius: 10px; background: var(--forest);
+      display: grid; place-items: center; color: #F7F5EE;
+    }
+    .brand-name { font-family: 'Fraunces', Georgia, serif; font-size: 19px; font-weight: 700; color: var(--forest); }
+    .points-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--sage-soft); border: 1px solid rgba(28, 59, 40, 0.12);
+      color: var(--forest); padding: 6px 11px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .screens-viewport { flex: 1; overflow-y: auto; padding: 16px 18px 94px; scrollbar-width: none; }
+    .screens-viewport::-webkit-scrollbar { display: none; }
+    .screen { display: none; animation: screenIn 260ms var(--spring) both; }
+    .screen.active { display: block; }
+    @keyframes screenIn { from { opacity: 0; transform: translate3d(0, 8px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+    .eyebrow { font-size: 10.5px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--sage); margin-bottom: 4px; }
+    .serif-title { font-family: 'Fraunces', Georgia, serif; font-size: 22px; line-height: 1.18; font-weight: 700; color: var(--ink-primary); }
+    .section-head { display: flex; justify-content: space-between; align-items: baseline; margin: 16px 0 9px; }
+    .section-title { font-size: 14px; font-weight: 700; color: var(--ink-primary); }
+    .section-link { font-size: 12px; font-weight: 600; color: var(--forest); background: none; border: none; cursor: pointer; }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border-hairline);
+      border-radius: 18px; padding: 15px; box-shadow: var(--shadow-card); margin-bottom: 12px;
+    }
+    .scanner-hero {
+      background: linear-gradient(160deg, #173021 0%, #234731 100%);
+      color: #F7F5EE; border-radius: 22px; padding: 15px; margin-top: 10px;
+      box-shadow: 0 12px 28px -8px rgba(23, 48, 33, 0.35);
+    }
+    .mode-switch {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      background: rgba(255,255,255,0.1); padding: 4px; border-radius: 11px; margin-bottom: 11px;
+    }
+    .mode-btn {
+      border: none; background: transparent; color: rgba(247,245,238,0.8);
+      font-size: 11.5px; font-weight: 700; padding: 6px; border-radius: 8px; cursor: pointer;
+    }
+    .mode-btn.active { background: #EAF5EE; color: var(--forest); }
+    .viewfinder {
+      height: 124px; border-radius: 14px; background: rgba(11, 22, 15, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.14); position: relative;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; margin-bottom: 12px; overflow: hidden;
+    }
+    .corner { position: absolute; width: 16px; height: 16px; border-color: #8CE0A8; border-style: solid; }
+    .c-tl { top: 10px; left: 10px; border-width: 2.5px 0 0 2.5px; }
+    .c-tr { top: 10px; right: 10px; border-width: 2.5px 2.5px 0 0; }
+    .c-bl { bottom: 10px; left: 10px; border-width: 0 0 2.5px 2.5px; }
+    .c-br { bottom: 10px; right: 10px; border-width: 0 2.5px 2.5px 0; }
+    .scan-laser {
+      position: absolute; left: 18px; right: 18px; height: 2px;
+      background: linear-gradient(90deg, transparent, #8CE0A8, #E2FFE9, #8CE0A8, transparent);
+      top: 22px; animation: laserSweep 2.4s ease-in-out infinite;
+    }
+    @keyframes laserSweep { 0%, 100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(0,76px,0); } }
+    .barcode-bars { display: flex; align-items: center; gap: 2.5px; height: 38px; opacity: 0.9; }
+    .barcode-bars span { display: block; height: 100%; background: rgba(247, 245, 238, 0.88); }
+    .barcode-digits { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; color: rgba(247,245,238,0.75); margin-top: 7px; }
+    .btn-scan-primary {
+      width: 100%; background: #EAF5EE; color: var(--forest); border: none; border-radius: 13px;
+      padding: 12px 14px; font-size: 13.5px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer;
+    }
+    .sample-label { font-size: 11px; font-weight: 600; color: rgba(247,245,238,0.78); margin: 11px 0 6px; display: flex; justify-content: space-between; }
+    .sample-tags { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .sample-tag {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 10px; padding: 7px 5px; color: #F7F5EE; font-size: 10.5px; font-weight: 600; text-align: center; cursor: pointer;
+    }
+    .sample-tag .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 4px; }
+    .impact-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 11px; }
+    .impact-mini { background: var(--bg-card); border: 1px solid var(--border-hairline); border-radius: 15px; padding: 11px 13px; box-shadow: var(--shadow-card); }
+    .impact-mini .val { font-size: 17px; font-weight: 800; color: var(--forest); margin-top: 2px; }
+    .impact-mini .lbl { font-size: 11px; color: var(--ink-muted); font-weight: 600; }
+    .tip-bar { background: #EDE7DA; border-left: 3.5px solid var(--forest); border-radius: 10px; padding: 9px 11px; font-size: 11.5px; color: #2D362E; margin-top: 10px; }
+    .scan-item-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 12px; background: var(--bg-card); border: 1px solid var(--border-hairline);
+      border-radius: 15px; margin-bottom: 8px; cursor: pointer;
+    }
+    .scan-item-left { display: flex; align-items: center; gap: 10px; }
+    .garment-thumb { width: 36px; height: 36px; border-radius: 10px; background: var(--bg-subtle); display: grid; place-items: center; font-size: 17px; }
+    .scan-item-name { font-size: 13px; font-weight: 700; }
+    .scan-item-meta { font-size: 11px; color: var(--ink-muted); }
+    .score-chip { padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; flex-shrink: 0; }
+    .chip-red { background: var(--red-soft); color: var(--red); }
+    .chip-yellow { background: var(--amber-soft); color: var(--amber); }
+    .chip-green { background: var(--green-soft); color: var(--green); }
+    .sub-nav-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .back-pill, .share-pill {
+      display: inline-flex; align-items: center; gap: 5px; border-radius: 999px;
+      padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .back-pill { background: var(--bg-card); border: 1px solid var(--border-hairline); color: var(--ink-primary); }
+    .share-pill { background: var(--gold-soft); border: 1px solid rgba(168,124,46,0.25); color: #825D1A; }
+    .traffic-banner { display: flex; align-items: center; justify-content: space-between; padding: 9px 12px; border-radius: 12px; margin-bottom: 14px; }
+    .traffic-banner.red { background: var(--red-soft); color: var(--red); }
+    .traffic-banner.yellow { background: var(--amber-soft); color: var(--amber); }
+    .traffic-banner.green { background: var(--green-soft); color: var(--green); }
+    .traffic-lights { display: flex; align-items: center; gap: 5px; background: rgba(255,255,255,0.75); padding: 4px 8px; border-radius: 999px; }
+    .t-dot { width: 9px; height: 9px; border-radius: 50%; opacity: 0.24; }
+    .t-dot.r { background: #D63B2F; } .t-dot.y { background: #D99316; } .t-dot.g { background: #1F8A4C; }
+    .t-dot.lit { opacity: 1; }
+    .score-main-flex { display: flex; align-items: center; gap: 15px; }
+    .gauge-wrap { position: relative; width: 82px; height: 82px; flex-shrink: 0; }
+    .gauge-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .gauge-num { font-size: 23px; font-weight: 800; line-height: 1; }
+    .gauge-den { font-size: 10px; font-weight: 600; color: var(--ink-muted); }
+    .metric-row { margin-bottom: 12px; }
+    .metric-row:last-child { margin-bottom: 0; }
+    .metric-top { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 5px; }
+    .metric-name { font-weight: 700; }
+    .metric-val { font-weight: 600; color: var(--ink-secondary); }
+    .bar-track { height: 7px; background: var(--bg-subtle); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; }
+    .cta-primary {
+      width: 100%; background: var(--forest); color: #F7F5EE; border: none; border-radius: 14px;
+      padding: 13px 16px; font-size: 13.5px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer;
+    }
+    .filter-row { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; margin: 10px 0 12px; scrollbar-width: none; }
+    .filter-chip {
+      border: 1px solid var(--border-hairline); background: var(--bg-card); color: var(--ink-secondary);
+      border-radius: 999px; padding: 6px 11px; font-size: 11px; font-weight: 700; white-space: nowrap; cursor: pointer;
+    }
+    .filter-chip.active { background: var(--forest); color: #F7F5EE; border-color: var(--forest); }
+    .alt-card { background: var(--bg-card); border: 1px solid var(--border-hairline); border-radius: 18px; padding: 14px; box-shadow: var(--shadow-card); margin-bottom: 11px; }
+    .alt-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .alt-brand { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--sage); }
+    .alt-title { font-size: 14.5px; font-weight: 700; margin: 2px 0 4px; }
+    .alt-savings { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0 10px; }
+    .saving-pill { background: var(--bg-subtle); color: var(--ink-secondary); font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 8px; }
+    .alt-bottom { display: flex; align-items: center; justify-content: space-between; padding-top: 9px; border-top: 1px solid var(--border-hairline); }
+    .alt-price { font-size: 14px; font-weight: 800; }
+    .btn-choose { background: var(--sage-soft); color: var(--forest); border: 1px solid rgba(28,59,40,0.16); border-radius: 10px; padding: 7px 11px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+    .btn-choose.chosen { background: var(--green); color: #fff; }
+    .gp-hero { background: linear-gradient(155deg, #1C3B28 0%, #2C593D 100%); color: #F7F5EE; border-radius: 22px; padding: 17px; margin-bottom: 12px; }
+    .gp-total { font-family: 'Fraunces', Georgia, serif; font-size: 34px; font-weight: 700; line-height: 1.05; margin: 4px 0 8px; }
+    .gp-progress-track { height: 8px; background: rgba(255,255,255,0.18); border-radius: 999px; overflow: hidden; margin: 8px 0 6px; }
+    .gp-progress-fill { height: 100%; background: #9BE7B4; border-radius: 999px; }
+    .reward-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border-hairline); gap: 8px; }
+    .reward-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .reward-title { font-size: 12.5px; font-weight: 700; }
+    .reward-sub { font-size: 11px; color: var(--ink-muted); margin-top: 2px; }
+    .btn-redeem { background: var(--forest); color: #F7F5EE; border: none; border-radius: 9px; padding: 7px 10px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .btn-redeem.redeemed { background: var(--sage-soft); color: var(--forest); }
+    .badges-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+    .badge-tile { background: var(--bg-subtle); border: 1px solid var(--border-hairline); border-radius: 13px; padding: 10px; display: flex; align-items: center; gap: 8px; }
+    .badge-tile.earned { background: var(--green-soft); border-color: rgba(30,122,70,0.18); }
+    .badge-name { font-size: 11.5px; font-weight: 700; }
+    .badge-state { font-size: 10px; color: var(--ink-muted); }
+    .feed-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border-hairline); font-size: 12px; }
+    .feed-row:last-child { border-bottom: none; }
+    .toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border-hairline); }
+    .toggle-row:last-child { border-bottom: none; }
+    .switch { width: 42px; height: 24px; background: #D5D2C7; border-radius: 999px; position: relative; cursor: pointer; border: none; }
+    .switch.on { background: var(--forest); }
+    .switch::after { content: ""; position: absolute; width: 18px; height: 18px; border-radius: 50%; background: #fff; top: 3px; left: 3px; transition: transform 180ms var(--spring); }
+    .switch.on::after { transform: translateX(18px); }
+    .bottom-nav {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 76px;
+      background: rgba(255,252,247,0.95); border-top: 1px solid var(--border-hairline);
+      display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 6px 14px; z-index: 20;
+    }
+    .nav-btn { border: none; background: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 10.5px; font-weight: 600; color: var(--ink-muted); cursor: pointer; }
+    .nav-btn.active { color: var(--forest); font-weight: 700; }
+    .nav-pill-bg { padding: 4px 12px; border-radius: 999px; display: grid; place-items: center; }
+    .nav-btn.active .nav-pill-bg { background: var(--sage-soft); }
+    .toast {
+      position: absolute; left: 16px; right: 16px; bottom: 86px; background: #1A241C; color: #F7F5EE;
+      padding: 10px 14px; border-radius: 13px; font-size: 12px; font-weight: 600;
+      display: flex; justify-content: space-between; align-items: center; opacity: 0; pointer-events: none; transition: all 220ms var(--spring); z-index: 50;
+    }
+    .toast.show { opacity: 1; pointer-events: auto; }
+    .companion-panel {
+      flex: 1; max-width: 480px; background: rgba(255,252,247,0.85);
+      border: 1px solid var(--border-hairline); border-radius: 24px; padding: 24px; box-shadow: var(--shadow-card);
+    }
+    body.capture-mode .companion-panel { display: none; }
+    @media (max-width: 900px) {
+      .companion-panel { display: none; }
+      body { padding: 0; background: var(--bg-canvas); }
+      .device-bezel { width: 100%; padding: 0; background: none; box-shadow: none; }
+      .app-shell { width: 100%; height: 100vh; border-radius: 0; }
+    }
+    .companion-chip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0 16px; }
+    .companion-btn { background: #FFFFFF; border: 1px solid var(--border-hairline); border-radius: 12px; padding: 10px 12px; text-align: left; cursor: pointer; font-size: 12px; font-weight: 600; }
+    .companion-btn small { display: block; color: var(--ink-muted); font-weight: 500; margin-top: 2px; }
+  </style>
+</head>
+<body>
+  <div class="studio-layout">
+    <div class="device-bezel">
+      <div class="app-shell">
+        <div class="status-bar"><span>9:41</span><div class="dynamic-island"></div><span>5G · 94%</span></div>
+        <header class="app-topbar">
+          <div class="brand-lockup">
+            <div class="brand-mark">🌿</div>
+            <span class="brand-name">SustainStyle</span>
+          </div>
+          <button class="points-pill" onclick="go('greenpoints')">🌿 <span id="headerPoints">420</span> pts</button>
+        </header>
+
+        <main class="screens-viewport" id="viewport">
+          <!-- SCREEN 1: HOME & HYBRID SCANNER -->
+          <section id="home" class="screen active">
+            <div class="eyebrow">GreenLab · Zene Sophie Anand (1000442)</div>
+            <h1 class="serif-title">Good style. Better planet.</h1>
+
+            <div class="scanner-hero">
+              <div class="mode-switch">
+                <button class="mode-btn active" id="modeBarcode" onclick="setScanMode('barcode')">Barcode Scan</button>
+                <button class="mode-btn" id="modeOcr" onclick="setScanMode('ocr')">Fabric Tag OCR</button>
+              </div>
+              <div class="viewfinder">
+                <span class="corner c-tl"></span><span class="corner c-tr"></span>
+                <span class="corner c-bl"></span><span class="corner c-br"></span>
+                <div class="scan-laser"></div>
+                <div class="barcode-bars"><span style="width:2px"></span><span style="width:4px"></span><span style="width:1px"></span><span style="width:3px"></span><span style="width:2px"></span><span style="width:5px"></span><span style="width:2px"></span><span style="width:3px"></span><span style="width:4px"></span><span style="width:2px"></span><span style="width:3px"></span><span style="width:4px"></span></div>
+                <div class="barcode-digits" id="scanStatusText">ALIGN TAG BARCODE · READY</div>
+              </div>
+              <button class="btn-scan-primary" onclick="runScan(activeItemKey)">📷 Try Sample Barcode (+10 pts)</button>
+              <div class="sample-label"><span>Quick-test garment hangtags:</span><span>+10 pts / scan</span></div>
+              <div class="sample-tags">
+                <button class="sample-tag" onclick="runScan('poly_knit')"><span class="dot" style="background:#F26B5B"></span>Knit · 34</button>
+                <button class="sample-tag" onclick="runScan('blend_hoodie')"><span class="dot" style="background:#F3B643"></span>Hoodie · 58</button>
+                <button class="sample-tag" onclick="runScan('linen_skirt')"><span class="dot" style="background:#56D38A"></span>Linen · 89</button>
+              </div>
+            </div>
+
+            <div class="impact-strip">
+              <div class="impact-mini"><div class="lbl">Water Saved</div><div class="val" id="homeWaterSaved">10,600 L</div></div>
+              <div class="impact-mini"><div class="lbl">CO₂ Avoided</div><div class="val" id="homeCo2Saved">31.8 kg</div></div>
+            </div>
+
+            <div class="tip-bar"><strong>Daily Tip:</strong> One tee. 2,700 litres of water. Re-wearing &amp; thrifting cut waste.</div>
+
+            <div class="section-head">
+              <span class="section-title">Recent Garment Scans</span>
+              <button class="section-link" onclick="go('profile')">Wardrobe →</button>
+            </div>
+            <div class="scan-item-row" onclick="selectAndView('poly_knit')">
+              <div class="scan-item-left"><div class="garment-thumb">🧶</div><div><div class="scan-item-name">Ribbed Polyester Knit</div><div class="scan-item-meta">85% Virgin Poly · 13.9 kg CO₂e</div></div></div>
+              <span class="score-chip chip-red">34 · High</span>
+            </div>
+            <div class="scan-item-row" onclick="selectAndView('linen_skirt')">
+              <div class="scan-item-left"><div class="garment-thumb">🌿</div><div><div class="scan-item-name">Organic Linen Skirt</div><div class="scan-item-meta">100% GOTS Flax · 2.6 kg CO₂e</div></div></div>
+              <span class="score-chip chip-green">89 · Low</span>
+            </div>
+          </section>
+
+          <!-- SCREEN 2: ECO-SCORE RESULT -->
+          <section id="score" class="screen">
+            <div class="sub-nav-row">
+              <button class="back-pill" onclick="go('home')">← Scan Another</button>
+              <button class="share-pill" onclick="addPoints(15, 'Shared Fashion Nutrition Label')">📤 Share (+15 pts)</button>
+            </div>
+            <div class="card">
+              <div id="trafficBanner" class="traffic-banner red">
+                <div><div style="font-size:10px;font-weight:800;text-transform:uppercase">Fashion Nutrition Label</div><div id="trafficLabel" style="font-size:13.5px;font-weight:800">High Impact · Harmful</div></div>
+                <div class="traffic-lights"><span id="tlRed" class="t-dot r lit"></span><span id="tlYellow" class="t-dot y"></span><span id="tlGreen" class="t-dot g"></span></div>
+              </div>
+              <div class="score-main-flex">
+                <div class="gauge-wrap">
+                  <svg width="82" height="82" viewBox="0 0 84 84">
+                    <circle cx="42" cy="42" r="35" fill="none" stroke="#ECE6D9" stroke-width="8"/>
+                    <circle id="gaugeRing" cx="42" cy="42" r="35" fill="none" stroke="#C0392B" stroke-width="8" stroke-linecap="round" stroke-dasharray="220" stroke-dashoffset="145" transform="rotate(-90 42 42)"/>
+                  </svg>
+                  <div class="gauge-text"><span id="scoreNum" class="gauge-num" style="color:#C0392B">34</span><span class="gauge-den">/ 100</span></div>
+                </div>
+                <div>
+                  <div id="scoreBrand" class="eyebrow">Fast-Fashion Retail · #890412004512</div>
+                  <div id="scoreItemName" style="font-size:16.5px;font-weight:800">Ribbed Polyester Knit</div>
+                  <p id="scoreSummary" style="font-size:11.5px;color:var(--ink-secondary);margin-top:4px;line-height:1.4">85% virgin polyester &amp; 15% acrylic with high microplastic runoff.</p>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="section-title" style="margin-bottom:10px">4-Metric Eco Breakdown</div>
+              <div class="metric-row"><div class="metric-top"><span class="metric-name">Materials &amp; Fibers</span><span id="mMatVal" class="metric-val">85% Virgin Poly (22/100)</span></div><div class="bar-track"><div id="mMatBar" class="bar-fill" style="width:22%;background:#C0392B"></div></div></div>
+              <div class="metric-row"><div class="metric-top"><span class="metric-name">Carbon Footprint</span><span id="mCarbVal" class="metric-val">13.9 kg CO₂e (28/100)</span></div><div class="bar-track"><div id="mCarbBar" class="bar-fill" style="width:28%;background:#C0392B"></div></div></div>
+              <div class="metric-row"><div class="metric-top"><span class="metric-name">Water Usage</span><span id="mWatVal" class="metric-val">2,400 Liters (40/100)</span></div><div class="bar-track"><div id="mWatBar" class="bar-fill" style="width:40%;background:#C88214"></div></div></div>
+              <div class="metric-row"><div class="metric-top"><span class="metric-name">Ethical Labor</span><span id="mLabVal" class="metric-val">Unverified Tier-3 (46/100)</span></div><div class="bar-track"><div id="mLabBar" class="bar-fill" style="width:46%;background:#C88214"></div></div></div>
+            </div>
+            <button class="cta-primary" onclick="go('alternatives')">Find Your Greener Match (3) →</button>
+          </section>
+
+          <!-- SCREEN 3: AI GREENER ALTERNATIVES -->
+          <section id="alternatives" class="screen">
+            <div class="sub-nav-row">
+              <button class="back-pill" onclick="go('score')">← Eco-Score</button>
+              <span style="font-size:11px;font-weight:700;color:var(--sage)">AI VISUAL MATCH</span>
+            </div>
+            <h2 class="serif-title" style="font-size:20px">Find your greener match.</h2>
+            <p id="altContext" style="font-size:12px;color:var(--ink-secondary);margin-top:4px">Pre-loved, ethical &amp; rental matches for <strong>Ribbed Polyester Knit</strong></p>
+            <div class="filter-row">
+              <button class="filter-chip active" onclick="setAltFilter('all', this)">All Matches</button>
+              <button class="filter-chip" onclick="setAltFilter('Pre-Loved Match', this)">Pre-Loved</button>
+              <button class="filter-chip" onclick="setAltFilter('Certified Ethical', this)">Certified Ethical</button>
+              <button class="filter-chip" onclick="setAltFilter('Local Rental', this)">Local Rental</button>
+            </div>
+            <div id="alternativesList"></div>
+          </section>
+
+          <!-- SCREEN 4: GREENPOINTS DASHBOARD -->
+          <section id="greenpoints" class="screen">
+            <div class="gp-hero">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <span style="font-size:11px;font-weight:700;text-transform:uppercase;opacity:0.85">Your GreenPoints</span>
+                <span style="background:rgba(255,255,255,0.16);padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700">Level 3 · Circular Stylist</span>
+              </div>
+              <div class="gp-total"><span id="gpTotalNum">420</span> <span style="font-size:15px;font-weight:500">pts</span></div>
+              <div class="gp-progress-track"><div id="gpLevelBar" class="gp-progress-fill" style="width:70%"></div></div>
+              <div style="display:flex;justify-content:space-between;font-size:11px;opacity:0.86"><span id="gpNextText">180 pts to Level 4: Eco-Champion</span><span id="gpLevelPct">70%</span></div>
+            </div>
+
+            <div class="card">
+              <div class="section-title" style="margin-bottom:6px">Redeem Tiered Rewards</div>
+              <div class="reward-row">
+                <div><div class="reward-title">🪡 ₹200 Tailor &amp; Repair Voucher</div><div class="reward-sub">Mend instead of buying new · 400 pts</div></div>
+                <button class="btn-redeem" id="rew1" onclick="redeemReward('rew1', 400, '₹200 Tailor Voucher')">Redeem 400</button>
+              </div>
+              <div class="reward-row">
+                <div><div class="reward-title">🏷️ 15% Off Verified Thrift Credit</div><div class="reward-sub">Partner pre-loved stores · 350 pts</div></div>
+                <button class="btn-redeem" id="rew2" onclick="redeemReward('rew2', 350, '15% Thrift Credit')">Redeem 350</button>
+              </div>
+              <div class="reward-row">
+                <div><div class="reward-title">🌱 Plant 2 Mangroves</div><div class="reward-sub">Coastal restoration partner · 250 pts</div></div>
+                <button class="btn-redeem" id="rew3" onclick="redeemReward('rew3', 250, 'Plant 2 Mangroves')">Redeem 250</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="section-title" style="margin-bottom:8px">Circular Badges</div>
+              <div class="badges-4">
+                <div class="badge-tile earned"><span>📸</span><div><div class="badge-name">First Scan</div><div class="badge-state">Unlocked</div></div></div>
+                <div class="badge-tile earned"><span>🧶</span><div><div class="badge-name">Circular Stylist</div><div class="badge-state">Level 3</div></div></div>
+                <div class="badge-tile earned"><span>💧</span><div><div class="badge-name">10k Liters Saved</div><div class="badge-state">Unlocked</div></div></div>
+                <div class="badge-tile"><span>♻️</span><div><div class="badge-name">Eco-Champion</div><div class="badge-state">180 pts left</div></div></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="section-title" style="margin-bottom:6px">Recent Circular Actions</div>
+              <div id="actionsFeed"></div>
+            </div>
+          </section>
+
+          <!-- SCREEN 5: DIGITAL WARDROBE & PROFILE -->
+          <section id="profile" class="screen">
+            <div class="card" style="display:flex;align-items:center;gap:12px">
+              <div style="width:48px;height:48px;border-radius:50%;background:var(--forest);color:#F7F5EE;display:grid;place-items:center;font-family:'Fraunces',serif;font-size:18px;font-weight:700">ZA</div>
+              <div>
+                <div style="font-size:15.5px;font-weight:800">Zene Sophie Anand</div>
+                <div style="font-size:11.5px;color:var(--ink-secondary)">ID: 1000442 · 12AI · Circular Stylist</div>
+                <div style="font-size:11px;color:var(--green);font-weight:700;margin-top:2px">1-Tap Guest Scan Active · No Login Wall</div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="section-title" style="margin-bottom:6px">Digital Wardrobe Preferences</div>
+              <div class="toggle-row"><div><div style="font-size:12.5px;font-weight:700">Prioritize Pre-Loved &amp; Rentals</div><div style="font-size:11px;color:var(--ink-muted)">Rank circular matches first</div></div><button class="switch on" onclick="this.classList.toggle('on')"></button></div>
+              <div class="toggle-row"><div><div style="font-size:12.5px;font-weight:700">Show Cost-Per-Wear Warnings</div><div style="font-size:11px;color:var(--ink-muted)">Flag short-lifespan synthetics</div></div><button class="switch on" onclick="this.classList.toggle('on')"></button></div>
+            </div>
+            <div class="card">
+              <div class="section-title" style="margin-bottom:6px">Audited Wardrobe Log</div>
+              <div class="feed-row"><span>Organic Linen Skirt (89/100)</span><span style="color:var(--green);font-weight:700">14 wears</span></div>
+              <div class="feed-row"><span>Recycled Denim Jacket (82/100)</span><span style="color:var(--green);font-weight:700">22 wears</span></div>
+              <div class="feed-row"><span>Ribbed Polyester Knit (34/100)</span><span style="color:var(--red);font-weight:700">Swap Ready</span></div>
+            </div>
+          </section>
+        </main>
+
+        <div id="toast" class="toast"><span id="toastMsg">Done</span><button onclick="go('greenpoints')" style="background:none;border:none;color:#9BE7B4;font-weight:700;font-size:11.5px">View Pts</button></div>
+
+        <nav class="bottom-nav">
+          <button class="nav-btn active" data-tab="home" onclick="go('home')"><div class="nav-pill-bg">🏠</div><span>Home</span></button>
+          <button class="nav-btn" data-tab="score" onclick="go('score')"><div class="nav-pill-bg">🚦</div><span>Score</span></button>
+          <button class="nav-btn" data-tab="alternatives" onclick="go('alternatives')"><div class="nav-pill-bg">♻️</div><span>Swap</span></button>
+          <button class="nav-btn" data-tab="greenpoints" onclick="go('greenpoints')"><div class="nav-pill-bg">🌿</div><span>Points</span></button>
+          <button class="nav-btn" data-tab="profile" onclick="go('profile')"><div class="nav-pill-bg">🧥</div><span>Closet</span></button>
+        </nav>
+      </div>
+    </div>
+
+    <aside class="companion-panel">
+      <div class="eyebrow">IADAI203 · Zene Sophie Anand (1000442 · 12AI)</div>
+      <h2 class="serif-title" style="font-size:24px;margin-bottom:8px">SustainStyle FA-2 Prototype</h2>
+      <p style="font-size:13px;color:var(--ink-secondary);line-height:1.55">
+        Interactive mobile prototype built directly from the FA-1 Canva Whiteboard (GreenLab Innovations Pvt. Ltd.).
+      </p>
+      <div class="companion-chip-grid">
+        <button class="companion-btn" onclick="runScan('poly_knit')">🔴 Ribbed Polyester Knit<small>Score 34/100 · High Impact</small></button>
+        <button class="companion-btn" onclick="runScan('blend_hoodie')">🟡 Cotton-Poly Hoodie<small>Score 58/100 · Moderate</small></button>
+        <button class="companion-btn" onclick="runScan('linen_skirt')">🟢 Organic Linen Skirt<small>Score 89/100 · Low Impact</small></button>
+        <button class="companion-btn" onclick="go('greenpoints')">🌿 GreenPoints (420 pts)<small>Redeem Tailor / Thrift / Mangrove</small></button>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const ITEMS = {
+      poly_knit: {
+        name: 'Ribbed Polyester Knit', brand: 'Fast-Fashion Retail · #890412004512', score: 34, tier: 'red', tierLabel: 'High Impact · Harmful',
+        summary: '85% virgin polyester & 15% acrylic with high microplastic runoff.',
+        materials: ['85% Virgin Poly (22/100)', 22, '#C0392B'], carbon: ['13.9 kg CO₂e (28/100)', 28, '#C0392B'],
+        water: ['2,400 Liters (40/100)', 40, '#C88214'], labor: ['Unverified Tier-3 (46/100)', 46, '#C88214'],
+        alts: [
+          { id: 'm1', cat: 'Pre-Loved Match', title: 'Vintage Merino Ribbed Knit', score: 94, price: '₹1,250', co2: '-88% CO₂', water: '-2,400 L', pts: 20 },
+          { id: 'm2', cat: 'Certified Ethical', title: 'Organic Cotton Fisherman Knit', score: 88, price: '₹1,980', co2: '-71% CO₂', water: '-1,750 L', pts: 20 },
+          { id: 'm3', cat: 'Local Rental', title: 'Weekend Capsule Knit Rental', score: 91, price: '₹450/wk', co2: '-82% CO₂', water: '-2,100 L', pts: 25 }
+        ]
+      },
+      blend_hoodie: {
+        name: 'Cotton-Poly Everyday Hoodie', brand: 'Mainstream Streetwear · #890412006120', score: 58, tier: 'yellow', tierLabel: 'Moderate · Mixed Impact',
+        summary: '60% conventional cotton / 40% polyester fleece with moderate water footprint.',
+        materials: ['60% Cotton / 40% Poly (54/100)', 54, '#C88214'], carbon: ['7.8 kg CO₂e (60/100)', 60, '#C88214'],
+        water: ['1,650 Liters (50/100)', 50, '#C88214'], labor: ['Partial Audit (68/100)', 68, '#1E7A46'],
+        alts: [
+          { id: 'h1', cat: 'Pre-Loved Match', title: 'Pre-Loved Heavyweight Pullover', score: 95, price: '₹890', co2: '-91% CO₂', water: '-1,650 L', pts: 25 },
+          { id: 'h2', cat: 'Certified Ethical', title: '100% Recycled Cotton Hoodie', score: 89, price: '₹1,950', co2: '-62% CO₂', water: '-1,420 L', pts: 20 }
+        ]
+      },
+      linen_skirt: {
+        name: 'Organic Linen Skirt', brand: 'EarthLoom Studio · #890412009104', score: 89, tier: 'green', tierLabel: 'Low Impact · Eco-Friendly',
+        summary: '100% GOTS European flax linen dyed with plant-based indigo and Fair Trade stitching.',
+        materials: ['100% GOTS Flax Linen (94/100)', 94, '#1E7A46'], carbon: ['2.6 kg CO₂e (88/100)', 88, '#1E7A46'],
+        water: ['310 Liters Rain-Fed (91/100)', 91, '#1E7A46'], labor: ['Fair Trade Wage (84/100)', 84, '#1E7A46'],
+        alts: [
+          { id: 'l1', cat: 'Pre-Loved Match', title: 'Pre-Loved Midi Flax Skirt', score: 96, price: '₹920', co2: '-89% CO₂', water: '-310 L', pts: 25 }
+        ]
+      }
+    };
+
+    let activeItemKey = 'poly_knit', currentFilter = 'all', points = 420, waterSaved = 10600, co2Saved = 31.8;
+    const chosen = new Set(), redeemed = new Set();
+    const actions = [
+      { label: 'Scanned Organic Linen Skirt (89/100)', pts: '+10 pts', color: 'var(--green)' },
+      { label: 'Swapped to Vintage Merino Knit', pts: '+20 pts', color: 'var(--green)' },
+      { label: 'Re-wore Recycled Denim Jacket (5x)', pts: '+15 pts', color: 'var(--green)' }
+    ];
+
+    function setScanMode(m) {
+      document.getElementById('modeBarcode').classList.toggle('active', m === 'barcode');
+      document.getElementById('modeOcr').classList.toggle('active', m === 'ocr');
+      document.getElementById('scanStatusText').textContent = m === 'ocr' ? 'CARE-LABEL OCR · READY' : 'ALIGN TAG BARCODE · READY';
+    }
+    function go(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
+      document.getElementById('viewport').scrollTop = 0;
+    }
+    function selectAndView(k) { activeItemKey = k; renderItem(k); go('score'); }
+    function runScan(k) { activeItemKey = k || 'poly_knit'; addPoints(10, `Scanned ${ITEMS[activeItemKey].name}`); renderItem(activeItemKey); go('score'); }
+
+    function renderItem(k) {
+      const it = ITEMS[k], c = { red: '#C0392B', yellow: '#C88214', green: '#1E7A46' }[it.tier];
+      document.getElementById('trafficBanner').className = `traffic-banner ${it.tier}`;
+      document.getElementById('trafficLabel').textContent = it.tierLabel;
+      document.getElementById('tlRed').classList.toggle('lit', it.tier === 'red');
+      document.getElementById('tlYellow').classList.toggle('lit', it.tier === 'yellow');
+      document.getElementById('tlGreen').classList.toggle('lit', it.tier === 'green');
+      const ring = document.getElementById('gaugeRing');
+      ring.style.stroke = c; ring.style.strokeDashoffset = 220 - (220 * it.score) / 100;
+      const num = document.getElementById('scoreNum'); num.textContent = it.score; num.style.color = c;
+      document.getElementById('scoreBrand').textContent = it.brand;
+      document.getElementById('scoreItemName').textContent = it.name;
+      document.getElementById('scoreSummary').textContent = it.summary;
+      [['mMat', it.materials], ['mCarb', it.carbon], ['mWat', it.water], ['mLab', it.labor]].forEach(([p, d]) => {
+        document.getElementById(p + 'Val').textContent = d[0];
+        document.getElementById(p + 'Bar').style.width = d[1] + '%';
+        document.getElementById(p + 'Bar').style.background = d[2];
+      });
+      renderAlts();
+    }
+
+    function setAltFilter(f, btn) {
+      currentFilter = f;
+      document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      renderAlts();
+    }
+    function renderAlts() {
+      const it = ITEMS[activeItemKey];
+      document.getElementById('altContext').innerHTML = `Matches for <strong>${it.name}</strong>`;
+      const list = it.alts.filter(a => currentFilter === 'all' || a.cat === currentFilter);
+      document.getElementById('alternativesList').innerHTML = list.map(a => `
+        <div class="alt-card">
+          <div class="alt-top"><div><div class="alt-brand">${a.cat}</div><div class="alt-title">${a.title}</div></div><span class="score-chip chip-green">${a.score}/100</span></div>
+          <div class="alt-savings"><span class="saving-pill">🌿 ${a.co2}</span><span class="saving-pill">💧 ${a.water}</span></div>
+          <div class="alt-bottom"><span class="alt-price">${a.price}</span>
+            <button class="btn-choose ${chosen.has(a.id) ? 'chosen' : ''}" onclick="chooseAlt('${a.id}','${a.title}',${a.pts})">${chosen.has(a.id) ? '✓ Chosen' : `Choose (+${a.pts} pts)`}</button>
+          </div>
+        </div>
+      `).join('');
+    }
+    function chooseAlt(id, title, pts) {
+      if (chosen.has(id)) return;
+      chosen.add(id); waterSaved += 1800; co2Saved = +(co2Saved + 9.4).toFixed(1);
+      document.getElementById('homeWaterSaved').textContent = `${waterSaved.toLocaleString()} L`;
+      document.getElementById('homeCo2Saved').textContent = `${co2Saved} kg`;
+      addPoints(pts, `Chose ${title}`); renderAlts();
+    }
+    function redeemReward(id, cost, lbl) {
+      if (redeemed.has(id) || points < cost) return;
+      redeemed.add(id); points -= cost;
+      actions.unshift({ label: `Redeemed: ${lbl}`, pts: `-${cost} pts`, color: 'var(--gold)' });
+      const b = document.getElementById(id); b.classList.add('redeemed'); b.textContent = 'Unlocked ✓';
+      updatePts(); showToast(`Unlocked ${lbl}!`);
+    }
+    function addPoints(d, lbl) {
+      points += d; actions.unshift({ label: lbl, pts: `+${d} pts`, color: 'var(--green)' });
+      updatePts(); showToast(`${lbl} (+${d} pts)`);
+    }
+    function updatePts() {
+      document.getElementById('headerPoints').textContent = points.toLocaleString();
+      document.getElementById('gpTotalNum').textContent = points.toLocaleString();
+      const pct = Math.min(100, Math.round((points / 600) * 100));
+      document.getElementById('gpLevelBar').style.width = pct + '%';
+      document.getElementById('gpLevelPct').textContent = pct + '%';
+      document.getElementById('gpNextText').textContent = points >= 600 ? 'Level 4 Unlocked: Eco-Champion!' : `${600 - points} pts to Level 4: Eco-Champion`;
+      document.getElementById('actionsFeed').innerHTML = actions.slice(0, 5).map(a => `<div class="feed-row"><span>${a.label}</span><strong style="color:${a.color}">${a.pts}</strong></div>`).join('');
+    }
+    let tt;
+    function showToast(m) {
+      const t = document.getElementById('toast'); document.getElementById('toastMsg').textContent = m;
+      t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('capture') === '1') document.body.classList.add('capture-mode');
+    if (params.get('item') && ITEMS[params.get('item')]) activeItemKey = params.get('item');
+    renderItem(activeItemKey); updatePts();
+    if (params.get('screen')) go(params.get('screen'));
+  </script>
+</body>
+</html>

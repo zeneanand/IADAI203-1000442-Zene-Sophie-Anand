@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SustainStyle v1.0 Baseline (Zene Sophie Anand · 1000442)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f4f3ee;
+      color: #232823;
+      width: 390px;
+      min-height: 844px;
+      margin: 0 auto;
+    }
+    .app-shell {
+      width: 390px;
+      height: 844px;
+      background: #faf9f5;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid #e2dfd5;
+    }
+    .status-bar {
+      height: 40px;
+      padding: 12px 22px 0;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: #3a403a;
+    }
+    .header {
+      padding: 12px 20px 14px;
+      border-bottom: 1px solid #e7e4da;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { font-size: 18px; font-weight: 700; color: #2f5233; letter-spacing: -0.02em; }
+    .version-pill {
+      font-size: 10px;
+      background: #e9e6dc;
+      color: #5c6158;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .screen { display: none; flex: 1; overflow-y: auto; padding: 18px 20px 92px; }
+    .screen.active { display: block; }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e4e0d5;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .muted { color: #676d65; font-size: 13px; line-height: 1.5; }
+    .h2 { font-size: 18px; font-weight: 700; margin-bottom: 6px; color: #1f241f; }
+    .h3 { font-size: 14px; font-weight: 600; margin-bottom: 6px; color: #2b312b; }
+    .small-scan-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #3a6b40;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 12px;
+    }
+    .flat-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid #efece4;
+      font-size: 13px;
+    }
+    .flat-row:last-child { border-bottom: none; }
+    .big-score { font-size: 40px; font-weight: 700; color: #232823; margin: 8px 0 4px; }
+    .badge-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .badge-box {
+      background: #f2f0e8;
+      border: 1px solid #e0dcd0;
+      border-radius: 10px;
+      padding: 14px 12px;
+      text-align: center;
+      font-size: 12px;
+      color: #4f554d;
+    }
+    .bottom-nav {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 68px;
+      background: #ffffff;
+      border-top: 1px solid #e4e0d5;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding-bottom: 8px;
+    }
+    .nav-btn {
+      border: none; background: none;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-size: 11px; color: #777d75; font-weight: 500;
+    }
+    .nav-btn.active { color: #2f5233; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="status-bar"><span>9:41</span><span>5G · 88%</span></div>
+    <div class="header">
+      <div class="brand">SustainStyle</div>
+      <span class="version-pill">v1.0 Draft</span>
+    </div>
+
+    <section id="home" class="screen active">
+      <div class="card">
+        <div class="h2">Good style. Better planet.</div>
+        <p class="muted">
+          Fast fashion produces 92M tonnes of textile waste annually and 2,700 litres of water per cotton tee. Scan clothing items to inspect sustainability scores.
+        </p>
+      </div>
+      <div class="card">
+        <div class="h3">About Fashion Nutrition Labels</div>
+        <p class="muted">
+          Scores are calculated from fiber sourcing, manufacturing carbon footprint, water usage, and ethical labor standards.
+        </p>
+      </div>
+      <div class="card">
+        <div class="h3">Label &amp; Barcode Check</div>
+        <p class="muted">Point your phone camera at a clothing tag barcode to check sustainability impact.</p>
+        <button class="small-scan-btn" onclick="go('score')">Camera Scan</button>
+      </div>
+      <div class="card">
+        <div class="h3">Recent Scans</div>
+        <div class="flat-row"><span>Ribbed Polyester Knit</span><span>34 / 100</span></div>
+        <div class="flat-row"><span>Recycled Denim Jacket</span><span>82 / 100</span></div>
+      </div>
+    </section>
+
+    <section id="score" class="screen">
+      <div class="card">
+        <div class="muted">Scanned Item</div>
+        <div class="h2">Ribbed Polyester Knit</div>
+        <div class="big-score">34/100</div>
+        <p class="muted">Status: Low sustainability score based on synthetic materials and high emissions.</p>
+      </div>
+      <div class="card">
+        <div class="h3">Score Details</div>
+        <div class="flat-row"><span>Materials</span><span>85% Virgin Polyester</span></div>
+        <div class="flat-row"><span>Carbon Footprint</span><span>13.9 kg CO2e</span></div>
+        <div class="flat-row"><span>Water Usage</span><span>2,400 Liters</span></div>
+        <div class="flat-row"><span>Ethical Labor</span><span>Unverified Supply Chain</span></div>
+      </div>
+      <div class="card">
+        <div class="h3">Next Step</div>
+        <p class="muted">Open the Swap tab at the bottom to explore pre-loved or ethical knit options.</p>
+      </div>
+    </section>
+
+    <section id="alternatives" class="screen">
+      <div class="card">
+        <div class="h2">Greener Matches</div>
+        <div class="flat-row"><span>Vintage Merino Ribbed Knit</span><span>94 / 100</span></div>
+        <div class="flat-row"><span>Organic Cotton Fisherman Knit</span><span>88 / 100</span></div>
+      </div>
+    </section>
+
+    <section id="greenpoints" class="screen">
+      <div class="card">
+        <div class="muted">Points Balance</div>
+        <div class="big-score">420 pts</div>
+        <p class="muted">Earn GreenPoints when you scan tags, thrift, or re-wear existing clothes.</p>
+      </div>
+      <div class="card">
+        <div class="h3">Badges</div>
+        <div class="badge-grid">
+          <div class="badge-box">First Scan<br/><small>Badge</small></div>
+          <div class="badge-box">Circular Stylist<br/><small>Badge</small></div>
+          <div class="badge-box">Thrift Explorer<br/><small>Badge</small></div>
+          <div class="badge-box">Zero-Waste<br/><small>Badge</small></div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="bottom-nav">
+      <button class="nav-btn active" onclick="go('home')">Home</button>
+      <button class="nav-btn" onclick="go('score')">Score</button>
+      <button class="nav-btn" onclick="go('alternatives')">Swap</button>
+      <button class="nav-btn" onclick="go('greenpoints')">Points</button>
+    </nav>
+  </div>
+  <script>
+    function go(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      const tabs = ['home', 'score', 'alternatives', 'greenpoints'];
+      document.querySelectorAll('.nav-btn').forEach((b, i) => b.classList.toggle('active', tabs[i] === id));
+    }
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('screen')) go(params.get('screen'));
+  </script>
+</body>
+</html>
