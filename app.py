@@ -43,6 +43,59 @@ html, body, .stApp {
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
 }
 
+[data-testid="stHeader"] {
+    background-color: var(--canvas) !important;
+}
+
+[data-testid="stSidebar"] {
+    background-color: #EFE9DC !important;
+    color: var(--ink) !important;
+}
+
+[data-testid="stSidebar"] * {
+    color: var(--ink) !important;
+}
+
+label, label p, .stRadio label, .stRadio p, .stSelectbox label, .stSlider label, .stTextArea label,
+[data-testid="stWidgetLabel"] p, [data-baseweb="radio"] div {
+    color: var(--ink) !important;
+}
+
+[data-baseweb="select"] > div {
+    background-color: #FFFCF7 !important;
+    color: var(--ink) !important;
+    border-color: rgba(28, 59, 40, 0.22) !important;
+}
+
+div.stButton > button[kind="secondary"] {
+    background-color: #FFFCF7 !important;
+    color: #1C3B28 !important;
+    border: 1px solid rgba(28, 59, 40, 0.22) !important;
+    border-radius: 12px !important;
+    font-weight: 700 !important;
+}
+
+div.stButton > button[kind="secondary"]:hover {
+    background-color: #E5EFE8 !important;
+    border-color: #1C3B28 !important;
+}
+
+div.stButton > button[kind="primary"] {
+    background-color: #1C3B28 !important;
+    color: #F7F5EE !important;
+    border: 1px solid #1C3B28 !important;
+    border-radius: 12px !important;
+    font-weight: 700 !important;
+}
+
+div.stButton > button[kind="primary"] p {
+    color: #F7F5EE !important;
+}
+
+div.stButton > button[kind="secondary"] p {
+    color: #1C3B28 !important;
+}
+
 #MainMenu, footer { visibility: hidden; }
 .block-container { max-width: 760px !important; padding-top: 1.4rem !important; padding-bottom: 3rem !important; }
 
