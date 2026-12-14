@@ -103,7 +103,7 @@ div.stButton > button[kind="primary"] p { color: #FFFFFF !important; }
 div.stButton > button[kind="secondary"] p { color: #1B4E39 !important; }
 
 #MainMenu, footer { visibility: hidden; }
-.block-container { max-width: 960px !important; padding-top: 0.9rem !important; padding-bottom: 3rem !important; }
+.block-container { max-width: 980px !important; padding-top: 2.8rem !important; padding-bottom: 3rem !important; }
 
 .top-nav-shell {
     background: #FFFFFF;
