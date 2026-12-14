@@ -1,110 +1,273 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844">
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="956" viewBox="0 0 440 956">
+<defs>
+  <pattern id="canvaDots" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="0.9" fill="#1B4E39" fill-opacity="0.075"/>
+  </pattern>
+  <linearGradient id="forestGrad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#1B4E39"/>
+    <stop offset="100%" stop-color="#27694D"/>
+  </linearGradient>
+  <linearGradient id="coinGrad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#FFDE59"/>
+    <stop offset="100%" stop-color="#FFB340"/>
+  </linearGradient>
+  <linearGradient id="sageGrad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#DDE0BC"/>
+    <stop offset="100%" stop-color="#EBF0D9"/>
+  </linearGradient>
+  <linearGradient id="ribbonGold" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#FFDE59"/>
+    <stop offset="50%" stop-color="#FFB340"/>
+    <stop offset="100%" stop-color="#FFC368"/>
+  </linearGradient>
+  <clipPath id="heroClip"><rect x="18" y="114" width="404" height="148" rx="22"/></clipPath>
+  <clipPath id="ptsHeroClip"><rect x="18" y="114" width="404" height="106" rx="22"/></clipPath>
+</defs>
+<g id="Canvas_Backdrop">
+  <rect x="0" y="0" width="440" height="956" fill="#F7F3E4"/>
+  <rect x="0" y="0" width="440" height="956" fill="url(#canvaDots)"/>
+  <g transform="translate(412,122) rotate(210) scale(1.15)" opacity="0.45">
+  <path d="M0 0 C12 -20 34 -26 52 -16 C42 4 22 14 0 0Z" fill="#DDE0BC"/>
+  <path d="M4 -2 C20 -8 34 -13 48 -15" stroke="#1B4E39" stroke-width="1.3" fill="none" opacity="0.5"/>
+  <path d="M8 -18 C14 -36 30 -44 44 -38 C38 -20 24 -12 8 -18Z" fill="#DDE0BC"/>
+  <path d="M-8 6 C-22 -8 -20 -28 -6 -38 C6 -24 6 -6 -8 6Z" fill="#DDE0BC" opacity="0.8"/>
+</g>
+  <g transform="translate(22,845) rotate(25) scale(1.1)" opacity="0.16">
+  <path d="M0 0 C12 -20 34 -26 52 -16 C42 4 22 14 0 0Z" fill="#22A06B"/>
+  <path d="M4 -2 C20 -8 34 -13 48 -15" stroke="#1B4E39" stroke-width="1.3" fill="none" opacity="0.5"/>
+  <path d="M8 -18 C14 -36 30 -44 44 -38 C38 -20 24 -12 8 -18Z" fill="#DDE0BC"/>
+  <path d="M-8 6 C-22 -8 -20 -28 -6 -38 C6 -24 6 -6 -8 6Z" fill="#22A06B" opacity="0.8"/>
+</g>
+</g>
 <g id="StatusBar_Header">
-  <rect x="0" y="0" width="390" height="844" fill="#FAF7F2"/>
-  <text x="22" y="26" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E2328">9:41</text>
-  <rect x="149" y="10" width="92" height="22" rx="11" fill="#0B1E17"/>
-  <text x="368" y="26" text-anchor="end" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E2328">5G · 94%</text>
-  <rect x="0" y="42" width="390" height="54" fill="#FAF7F2"/>
-  <line x1="0" y1="96" x2="390" y2="96" stroke="#0F3D2E" stroke-opacity="0.12"/>
+  <text x="24" y="29" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#162920">9:41</text>
+  <rect x="168" y="12" width="104" height="24" rx="12" fill="#0E291E"/>
+  <text x="416" y="29" text-anchor="end" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#162920">5G · 94%</text>
+  <rect x="0" y="44" width="440" height="58" fill="#F7F3E4" fill-opacity="0.96"/>
+  <line x1="0" y1="102" x2="440" y2="102" stroke="#1B4E39" stroke-opacity="0.14"/>
+  <!-- Custom Canva Hanger + Leaf SustainStyle Logo -->
   <a href="01_Home.svg"><g id="Brand_Logo">
-    <rect x="18" y="52" width="34" height="34" rx="10" fill="#0F3D2E"/>
-    <circle cx="35" cy="69" r="12" fill="none" stroke="#E9C46A" stroke-width="1.3" stroke-dasharray="3 2.5"/>
-    <path d="M43 60C33 60 27 66 27 76C37 76 43 70 43 60Z" fill="#EAF4F0"/>
-    <text x="60" y="68" font-family="Fraunces, Georgia, serif" font-size="19" font-weight="700" fill="#0F3D2E">SustainStyle</text>
-    <text x="61" y="81" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="800" letter-spacing="1" fill="#148F77">ECO FASHION ASSISTANT</text>
+    <rect x="18" y="53" width="38" height="38" rx="12" fill="url(#forestGrad)"/>
+    <circle cx="37" cy="72" r="14.5" fill="none" stroke="#FFDE59" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+    <!-- Coat Hanger hook + shoulders -->
+    <path d="M37 61 C37 58.8 40.5 58.8 40.5 61 C40.5 62.5 37 63.2 37 64.8 L26 73.5 C24.8 74.4 25.5 76 27 76 L47 76 C48.5 76 49.2 74.4 48 73.5 L37 64.8" fill="none" stroke="#F7F3E4" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Fresh Botanical Leaf inside hanger -->
+    <path d="M43 69 C36.5 69 33 72.5 33 78.5 C39.5 78.5 43 75 43 69Z" fill="#FFB340"/>
+    <text x="66" y="70" font-family="Fraunces, Georgia, serif" font-size="21" font-weight="700" fill="#1B4E39">SustainStyle</text>
+    <text x="67" y="85" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="800" letter-spacing="1.1" fill="#22A06B">WEAR BETTER · LIVE GREENER</text>
   </g></a>
-  <a href="05_Points_Badges.svg"><g id="Header_Coins_Pill"><rect x="284" y="55" width="90" height="28" rx="14" fill="#E9C46A" stroke="#0F3D2E" stroke-opacity="0.18"/><g transform="translate(292,61)" fill="none" stroke="#0F3D2E" stroke-width="1.8"><circle cx="8" cy="8" r="6"/><path d="M9.5 6a2 2 0 1 0 0 4"/></g><text x="341" y="73" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="800" fill="#0F3D2E">420 pts</text></g></a>
+  <!-- Eco-Coins Pill -->
+  <a href="05_Points_Badges.svg"><g id="Header_Points">
+    <rect x="318" y="57" width="104" height="30" rx="15" fill="url(#coinGrad)" stroke="#1B4E39" stroke-opacity="0.18"/>
+    <circle cx="335" cy="72" r="7.5" fill="#1B4E39"/>
+    <text x="335" y="75.5" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="9" font-weight="800" fill="#FFDE59">★</text>
+    <text x="348" y="76.5" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="800" fill="#1B4E39">450 pts</text>
+  </g></a>
 </g>
 <g id="Points_Hero">
-  <rect x="16" y="110" width="358" height="98" rx="18" fill="#0F3D2E"/>
-  <path d="M16 196 C100 174, 210 214, 374 176" stroke="#E9C46A" stroke-width="2" stroke-dasharray="5 4" fill="none" stroke-opacity="0.65"/>
-  <text x="32" y="132" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10" font-weight="800" fill="#E9C46A">LEVEL 3 · CIRCULAR STYLIST</text>
-  <text x="32" y="164" font-family="Fraunces, Georgia, serif" font-size="27" font-weight="700" fill="#FFFFFF">420 Eco-Coins</text>
-  <rect x="32" y="176" width="326" height="7" rx="3.5" fill="#FFFFFF" fill-opacity="0.22"/>
-  <rect x="32" y="176" width="248" height="7" rx="3.5" fill="#E9C46A"/>
-  <text x="32" y="196" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.5" fill="#FFFFFF" fill-opacity="0.9">80 pts to Eco-Champion Milestone (500)</text>
+  <rect x="18" y="114" width="404" height="106" rx="22" fill="url(#forestGrad)"/>
+  <g clip-path="url(#ptsHeroClip)">
+    <g transform="translate(388,146) rotate(200) scale(1.0)" opacity="0.32">
+  <path d="M0 0 C12 -20 34 -26 52 -16 C42 4 22 14 0 0Z" fill="#DDE0BC"/>
+  <path d="M4 -2 C20 -8 34 -13 48 -15" stroke="#1B4E39" stroke-width="1.3" fill="none" opacity="0.5"/>
+  <path d="M8 -18 C14 -36 30 -44 44 -38 C38 -20 24 -12 8 -18Z" fill="#DDE0BC"/>
+  <path d="M-8 6 C-22 -8 -20 -28 -6 -38 C6 -24 6 -6 -8 6Z" fill="#DDE0BC" opacity="0.8"/>
 </g>
-<g id="Circular_Actions">
-  <a href="06_Achievement_Popup.svg"><g><rect x="16" y="218" width="174" height="36" rx="10" fill="#E9C46A"/><g transform="translate(28,227)" fill="none" stroke="#0F3D2E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l3.5 2.2-1.5 3-1.5-.8V15H5.5V6.9L4 7.7l-1.5-3L6 2.5a3.2 3.2 0 0 0 6 0z"/></g><text x="112" y="240" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="800" fill="#0F3D2E">Re-Wear (+15 pts)</text></g></a>
-  <a href="06_Achievement_Popup.svg"><g><rect x="200" y="218" width="174" height="36" rx="10" fill="#F4A261"/><g transform="translate(212,228)" fill="none" stroke="#0F3D2E" stroke-width="1.8" stroke-linecap="round"><path d="M13 2C7 2 3 6 3 12c6 0 10-4 10-10z"/><path d="M3 12l4-4"/></g><text x="296" y="240" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="800" fill="#0F3D2E">Repair (+30 pts)</text></g></a>
+    <path d="M18 206 Q160 190 422 204" stroke="#FFDE59" stroke-width="1.8" stroke-dasharray="4 4" fill="none" opacity="0.65"/>
+  </g>
+  <text x="36" y="138" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="800" letter-spacing="1.2" fill="#FFDE59">LEVEL 3 · CIRCULAR STYLIST</text>
+  <text x="36" y="176" font-family="Fraunces, Georgia, serif" font-size="30" font-weight="700" fill="#F7F3E4">450 Eco-Coins</text>
+  <rect x="36" y="190" width="368" height="8" rx="4" fill="#102C20"/>
+  <rect x="36" y="190" width="310" height="8" rx="4" fill="url(#ribbonGold)"/>
 </g>
-<g id="Reward_Badges_Section">
-  <rect x="16" y="264" width="358" height="236" rx="16" fill="#FFFFFF" stroke="#0F3D2E" stroke-opacity="0.14"/>
-  <g transform="translate(28,273)" fill="none" stroke="#148F77" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 2.5h9v4a4.5 4.5 0 0 1-9 0v-4z"/><path d="M4.5 4H2.5a1.5 1.5 0 0 0 0 3h2"/><path d="M13.5 4h2a1.5 1.5 0 0 1 0 3h-2"/><path d="M9 11v3.5"/><path d="M6 14.5h6"/></g>
-  <text x="50" y="286" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="800" fill="#1E2328">Reward Badges (Auto-Unlock)</text>
-  <rect x="30" y="298" width="160" height="54" rx="11" fill="#E3F6F1" stroke="#148F77"/>
-  <g transform="translate(38,306)" fill="none" stroke="#148F77" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4h2L7 2.2h4L12.5 4h2A1.5 1.5 0 0 1 16 5.5v7A1.5 1.5 0 0 1 14.5 14h-11A1.5 1.5 0 0 1 2 12.5v-7z"/><circle cx="9" cy="8.8" r="2.4"/></g><text x="60" y="318" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="800" fill="#0F3D2E">First Scan</text>
-  <text x="60" y="336" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#148F77">Unlocked ✓</text>
-
-  <rect x="200" y="298" width="160" height="54" rx="11" fill="#E3F6F1" stroke="#148F77"/>
-  <g transform="translate(208,306)" fill="none" stroke="#148F77" stroke-width="1.8" stroke-linecap="round"><path d="M13 2C7 2 3 6 3 12c6 0 10-4 10-10z"/><path d="M3 12l4-4"/></g><text x="230" y="318" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="800" fill="#0F3D2E">Eco 80+</text>
-  <text x="230" y="336" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#148F77">Unlocked ✓</text>
-
-  <rect x="30" y="360" width="160" height="54" rx="11" fill="#F5F2EC" stroke="#0F3D2E" stroke-opacity="0.14"/>
-  <g transform="translate(38,368)" fill="none" stroke="#707D84" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L5 11"/><path d="M13 3H8.5"/><path d="M13 3v4.5"/><path d="M4 7.5a5 5 0 0 0 7.5 6.5"/></g><text x="60" y="380" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="800" fill="#1E2328">Swapper</text>
-  <text x="60" y="398" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10" fill="#707D84">Pick 1 swap · Locked</text>
-
-  <rect x="200" y="360" width="160" height="54" rx="11" fill="#F5F2EC" stroke="#0F3D2E" stroke-opacity="0.14"/>
-  <g transform="translate(208,368)" fill="none" stroke="#707D84" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l3.5 2.2-1.5 3-1.5-.8V15H5.5V6.9L4 7.7l-1.5-3L6 2.5a3.2 3.2 0 0 0 6 0z"/></g><text x="230" y="380" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="800" fill="#1E2328">Re-Wear</text>
-  <text x="230" y="398" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10" fill="#707D84">Log 1 wear · Locked</text>
-
-  <rect x="30" y="422" width="160" height="54" rx="11" fill="#F5F2EC" stroke="#0F3D2E" stroke-opacity="0.14"/>
-  <g transform="translate(38,430)" fill="none" stroke="#707D84" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="3.5" r="2"/><circle cx="4" cy="8.5" r="2"/><circle cx="13" cy="13.5" r="2"/><line x1="5.8" y1="9.5" x2="11.2" y2="12.5"/><line x1="11.2" y1="4.5" x2="5.8" y2="7.5"/></g><text x="60" y="442" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="800" fill="#1E2328">Sharer</text>
-  <text x="60" y="460" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10" fill="#707D84">Share 1 score · Locked</text>
-
-  <rect x="200" y="422" width="160" height="54" rx="11" fill="#F5F2EC" stroke="#0F3D2E" stroke-opacity="0.14"/>
-  <g transform="translate(208,430)" fill="none" stroke="#707D84" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 2.5h9v4a4.5 4.5 0 0 1-9 0v-4z"/><path d="M4.5 4H2.5a1.5 1.5 0 0 0 0 3h2"/><path d="M13.5 4h2a1.5 1.5 0 0 1 0 3h-2"/><path d="M9 11v3.5"/><path d="M6 14.5h6"/></g><text x="230" y="442" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="800" fill="#1E2328">500+ Pts</text>
-  <text x="230" y="460" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10" fill="#707D84">Reach 500 pts · Locked</text>
+<g id="Points_Actions">
+  <a href="06_Achievement_Popup.svg"><g>
+    <rect x="18" y="232" width="196" height="44" rx="14" fill="url(#coinGrad)"/>
+    <text x="116" y="259" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="800" fill="#1B4E39">+ Re-Wear Outfit (+15)</text>
+  </g></a>
+  <a href="06_Achievement_Popup.svg"><g>
+    <rect x="226" y="232" width="196" height="44" rx="14" fill="#DDE0BC" stroke="#1B4E39" stroke-opacity="0.2"/>
+    <text x="324" y="259" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="800" fill="#1B4E39">✦ Unlock Milestone Pop-Up</text>
+  </g></a>
 </g>
-<g id="Redeem_Rewards_Card">
-  <rect x="16" y="512" width="358" height="224" rx="16" fill="#FFFFFF" stroke="#0F3D2E" stroke-opacity="0.14"/>
-  <text x="30" y="536" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="800" fill="#1E2328">Redeem Tiered Eco-Rewards</text>
-  <a href="06_Achievement_Popup.svg"><g><text x="30" y="566" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E2328">₹200 Tailor &amp; Repair Voucher</text><text x="30" y="582" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.5" fill="#707D84">400 pts · Mend instead of buying</text><rect x="282" y="554" width="76" height="26" rx="8" fill="#0F3D2E"/><text x="320" y="571" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">Redeem</text></g></a>
-  <line x1="30" y1="598" x2="360" y2="598" stroke="#0F3D2E" stroke-opacity="0.08"/>
-  <a href="06_Achievement_Popup.svg"><g><text x="30" y="624" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E2328">15% Off Verified Thrift Credit</text><text x="30" y="640" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.5" fill="#707D84">350 pts · Partner pre-loved stores</text><rect x="282" y="612" width="76" height="26" rx="8" fill="#0F3D2E"/><text x="320" y="629" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">Redeem</text></g></a>
-  <line x1="30" y1="656" x2="360" y2="656" stroke="#0F3D2E" stroke-opacity="0.08"/>
-  <a href="06_Achievement_Popup.svg"><g><text x="30" y="682" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E2328">Plant 2 Mangroves</text><text x="30" y="698" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.5" fill="#707D84">250 pts · Coastal restoration</text><rect x="282" y="670" width="76" height="26" rx="8" fill="#0F3D2E"/><text x="320" y="687" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">Redeem</text></g></a>
+<text x="18" y="308" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="800" fill="#1B4E39">Reward Badges (Auto-Unlock · 3 / 6)</text>
+<a href="06_Achievement_Popup.svg"><g>
+  <rect x="18" y="326" width="128" height="92" rx="16" fill="#DDE0BC" stroke="#22A06B" stroke-width="1.6"/>
+  <circle cx="82" cy="358" r="18" fill="#22A06B" fill-opacity="0.2"/>
+  <text x="82" y="363" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="800" fill="#22A06B">★</text>
+  <text x="82" y="392" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="800" fill="#1B4E39">First Scan</text>
+  <text x="82" y="408" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#22A06B">Unlocked ✓</text>
+</g></a>
+<a href="06_Achievement_Popup.svg"><g>
+  <rect x="156" y="326" width="128" height="92" rx="16" fill="#FFECC9" stroke="#FFB340" stroke-width="1.6"/>
+  <circle cx="220" cy="358" r="18" fill="#FFB340" fill-opacity="0.2"/>
+  <text x="220" y="363" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="800" fill="#FFB340">★</text>
+  <text x="220" y="392" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="800" fill="#1B4E39">Eco 80+</text>
+  <text x="220" y="408" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#FFB340">Unlocked ✓</text>
+</g></a>
+<a href="06_Achievement_Popup.svg"><g>
+  <rect x="294" y="326" width="128" height="92" rx="16" fill="#DDE0BC" stroke="#1B4E39" stroke-width="1.6"/>
+  <circle cx="358" cy="358" r="18" fill="#1B4E39" fill-opacity="0.2"/>
+  <text x="358" y="363" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="800" fill="#1B4E39">★</text>
+  <text x="358" y="392" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="800" fill="#1B4E39">Re-Wear</text>
+  <text x="358" y="408" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1B4E39">Unlocked ✓</text>
+</g></a>
+<a href="06_Achievement_Popup.svg"><g>
+  <rect x="18" y="428" width="128" height="92" rx="16" fill="#FFFDF8" stroke="#DDE0BC" stroke-width="1"/>
+  <circle cx="82" cy="460" r="18" fill="#4B6257" fill-opacity="0.12"/>
+  <text x="82" y="465" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="800" fill="#4B6257">○</text>
+  <text x="82" y="494" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="800" fill="#1B4E39">Swapper</text>
+  <text x="82" y="510" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#4B6257">1 Swap left</text>
+</g></a>
+<a href="06_Achievement_Popup.svg"><g>
+  <rect x="156" y="428" width="128" height="92" rx="16" fill="#FFFDF8" stroke="#DDE0BC" stroke-width="1"/>
+  <circle cx="220" cy="460" r="18" fill="#4B6257" fill-opacity="0.12"/>
+  <text x="220" y="465" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="800" fill="#4B6257">○</text>
+  <text x="220" y="494" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="800" fill="#1B4E39">Sharer</text>
+  <text x="220" y="510" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#4B6257">Share 1x</text>
+</g></a>
+<a href="06_Achievement_Popup.svg"><g>
+  <rect x="294" y="428" width="128" height="92" rx="16" fill="#FFFDF8" stroke="#DDE0BC" stroke-width="1"/>
+  <circle cx="358" cy="460" r="18" fill="#4B6257" fill-opacity="0.12"/>
+  <text x="358" y="465" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="800" fill="#4B6257">○</text>
+  <text x="358" y="494" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="800" fill="#1B4E39">Champion</text>
+  <text x="358" y="510" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#4B6257">500 pts</text>
+</g></a>
+<rect x="18" y="534" width="404" height="232" rx="20" fill="#FFFDF8" stroke="#1B4E39" stroke-opacity="0.16"/>
+<text x="34" y="556" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="800" fill="#1B4E39">Redeem Tiered Rewards (From Canva Blueprint)</text>
+<a href="06_Achievement_Popup.svg"><g>
+  <rect x="30" y="566" width="380" height="54" rx="14" fill="#F7F3E4" stroke="#DDE0BC"/>
+  <circle cx="54" cy="593" r="12" fill="#1B4E39" fill-opacity="0.18"/>
+  <text x="54" y="597" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="800" fill="#1B4E39">✦</text>
+  <text x="76" y="589" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="800" fill="#1B4E39">₹200 Tailor &amp; Repair Voucher</text>
+  <text x="76" y="607" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" fill="#4B6257">Mend &amp; extend life · 400 pts</text>
+  <rect x="316" y="578" width="82" height="30" rx="15" fill="#1B4E39"/>
+  <text x="357" y="597" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="800" fill="#FFFDF8">Redeem</text>
+</g></a>
+<a href="06_Achievement_Popup.svg"><g>
+  <rect x="30" y="630" width="380" height="54" rx="14" fill="#F7F3E4" stroke="#DDE0BC"/>
+  <circle cx="54" cy="657" r="12" fill="#FFB340" fill-opacity="0.18"/>
+  <text x="54" y="661" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="800" fill="#FFB340">✦</text>
+  <text x="76" y="653" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="800" fill="#1B4E39">15% Off Verified Thrift Credit</text>
+  <text x="76" y="671" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" fill="#4B6257">Pre-loved stores · 350 pts</text>
+  <rect x="316" y="642" width="82" height="30" rx="15" fill="#FFB340"/>
+  <text x="357" y="661" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="800" fill="#FFFDF8">Redeem</text>
+</g></a>
+<a href="06_Achievement_Popup.svg"><g>
+  <rect x="30" y="694" width="380" height="54" rx="14" fill="#F7F3E4" stroke="#DDE0BC"/>
+  <circle cx="54" cy="721" r="12" fill="#22A06B" fill-opacity="0.18"/>
+  <text x="54" y="725" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="800" fill="#22A06B">✦</text>
+  <text x="76" y="717" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="800" fill="#1B4E39">Plant 2 Mangroves</text>
+  <text x="76" y="735" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" fill="#4B6257">Coastal restoration · 250 pts</text>
+  <rect x="316" y="706" width="82" height="30" rx="15" fill="#22A06B"/>
+  <text x="357" y="725" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="800" fill="#FFFDF8">Redeem</text>
+</g></a>
+<rect x="18" y="778" width="404" height="78" rx="16" fill="#FFECC9" stroke="#FFB340"/>
+<g transform="translate(396,842) rotate(215) scale(0.7)" opacity="0.22">
+  <path d="M0 0 C12 -20 34 -26 52 -16 C42 4 22 14 0 0Z" fill="#22A06B"/>
+  <path d="M4 -2 C20 -8 34 -13 48 -15" stroke="#1B4E39" stroke-width="1.3" fill="none" opacity="0.5"/>
+  <path d="M8 -18 C14 -36 30 -44 44 -38 C38 -20 24 -12 8 -18Z" fill="#DDE0BC"/>
+  <path d="M-8 6 C-22 -8 -20 -28 -6 -38 C6 -24 6 -6 -8 6Z" fill="#22A06B" opacity="0.8"/>
 </g>
-<g id="Bottom_Navigation">
-  <rect x="0" y="770" width="390" height="74" fill="#FFFFFF"/>
-  <line x1="0" y1="770" x2="390" y2="770" stroke="#0F3D2E" stroke-opacity="0.12"/>
-  <a href="01_Home.svg"><g id="Nav_home"><g transform="translate(30,784)" fill="none" stroke="#707D84" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.5L9 2l7 6.5V16a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 2 16V8.5z"/><path d="M6.5 17.5V11h5v6.5"/></g><text x="39" y="824" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#707D84">Home</text></g></a>
-  <a href="02_Scan.svg"><g id="Nav_scan"><g transform="translate(108,784)" fill="none" stroke="#707D84" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6a1.5 1.5 0 0 1 1.5-1.5h2L7 2.5h4l1.5 2h2A1.5 1.5 0 0 1 16 6v8.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 2 14.5V6z"/><circle cx="9" cy="10.2" r="2.8"/></g><text x="117" y="824" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#707D84">Scan</text></g></a>
-  <a href="03a_EcoScore_Red.svg"><g id="Nav_score"><g transform="translate(186,784)" fill="none" stroke="#707D84" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="7"/><path d="M9 5.5V9l2.6 1.6"/></g><text x="195" y="824" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#707D84">Score</text></g></a>
-  <a href="04_Swap.svg"><g id="Nav_swap"><g transform="translate(264,784)" fill="none" stroke="#707D84" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 2.5H16V6"/><path d="M3 15.5L16 2.5"/><path d="M16 12v3.5h-3.5"/><path d="M11.5 11l4.5 4.5"/><path d="M3 3l4 4"/></g><text x="273" y="824" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#707D84">Swap</text></g></a>
-  <a href="05_Points_Badges.svg"><g id="Nav_points"><rect x="323" y="780" width="56" height="26" rx="13" fill="#EAF4F0"/><g transform="translate(342,784)" fill="none" stroke="#148F77" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="9 1.8 11.3 6.4 16.4 7.1 12.7 10.7 13.6 15.8 9 13.4 4.4 15.8 5.3 10.7 1.6 7.1 6.7 6.4 9 1.8"/></g><text x="351" y="824" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#0F3D2E">Points</text></g></a>
-</g>
-<g id="Celebration_Overlay">
-  <rect x="0" y="0" width="390" height="844" fill="#0B1E17" fill-opacity="0.68"/>
-  <!-- Flowing Sustainability Ribbons & Stitched Threads -->
-  <path d="M-20 140 C110 30, 260 220, 410 100" stroke="#E9C46A" stroke-width="6" fill="none"/>
-  <path d="M-20 154 C110 44, 260 234, 410 114" stroke="#148F77" stroke-width="2.5" stroke-dasharray="6 5" fill="none"/>
-  <path d="M-20 690 C130 590, 250 750, 410 640" stroke="#F4A261" stroke-width="5" fill="none"/>
-  <path d="M-20 704 C130 604, 250 764, 410 654" stroke="#EAF4F0" stroke-width="2" stroke-dasharray="5 5" fill="none"/>
-  <!-- Falling Eco-Coins & Jade Leaves -->
-  <circle cx="48" cy="96" r="12" fill="#E9C46A" stroke="#0F3D2E" stroke-width="1.5"/>
-  <circle cx="332" cy="148" r="13" fill="#E9C46A" stroke="#0F3D2E" stroke-width="1.5"/>
-  <circle cx="72" cy="656" r="11" fill="#E9C46A" stroke="#0F3D2E" stroke-width="1.5"/>
-  <circle cx="318" cy="634" r="12" fill="#E9C46A" stroke="#0F3D2E" stroke-width="1.5"/>
-  <path d="M108 74C92 74 84 82 84 98C100 98 108 90 108 74Z" fill="#148F77"/>
-  <path d="M294 86C278 86 270 94 270 110C286 110 294 102 294 86Z" fill="#148F77"/>
-  <!-- Achievement Pop-Up Modal -->
-  <rect x="24" y="236" width="342" height="354" rx="24" fill="#FFFFFF" stroke="#E9C46A" stroke-width="2.5"/>
-  <rect x="24" y="236" width="342" height="148" rx="24" fill="#0F3D2E"/>
-  <rect x="24" y="340" width="342" height="44" fill="#0F3D2E"/>
-  <circle cx="195" cy="292" r="32" fill="#E9C46A" stroke="#FFFFFF" stroke-width="3"/>
-  <g transform="translate(186,283)" fill="none" stroke="#0F3D2E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 2.5h9v4a4.5 4.5 0 0 1-9 0v-4z"/><path d="M4.5 4H2.5a1.5 1.5 0 0 0 0 3h2"/><path d="M13.5 4h2a1.5 1.5 0 0 1 0 3h-2"/><path d="M9 11v3.5"/><path d="M6 14.5h6"/></g>
-  <text x="195" y="344" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10" font-weight="800" fill="#E9C46A" letter-spacing="1.2">SUSTAINABLE MILESTONE REACHED</text>
-  <text x="195" y="370" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="21" font-weight="700" fill="#FFFFFF">Achievement Unlocked!</text>
-  <text x="195" y="424" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#1E2328">Eco-Champion Milestone Reached</text>
-  <text x="195" y="446" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" fill="#4D585E">Every sustainable thread &amp; circular choice</text>
-  <text x="195" y="463" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" fill="#4D585E">cuts fast-fashion waste and water pollution.</text>
-  <rect x="95" y="484" width="200" height="30" rx="15" fill="#EAF4F0"/>
-  <text x="195" y="503" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="800" fill="#0F3D2E">+20 Eco-Coins · 450 Total</text>
-  <a href="05_Points_Badges.svg"><g id="CTA_Continue">
-    <rect x="44" y="528" width="302" height="42" rx="13" fill="#148F77"/>
-    <text x="195" y="554" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Awesome, Continue →</text>
+<text x="36" y="805" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="800" fill="#1B4E39">50 pts away from Level 4: Eco-Champion!</text>
+<text x="36" y="826" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" fill="#162920">Tap any Reward Badge or Redeem button to celebrate</text>
+<text x="36" y="843" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" fill="#162920">with stitched sustainability ribbons &amp; bonus Eco-Coins.</text>
+<g id="Bottom_Nav_Only">
+  <rect x="0" y="872" width="440" height="84" fill="#FFFDF8"/>
+  <line x1="0" y1="872" x2="440" y2="872" stroke="#1B4E39" stroke-opacity="0.14"/>
+  <a href="01_Home.svg"><g>
+    
+    <g transform="translate(33, 885)" fill="none" stroke="#4B6257" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L11 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-4V14h-5v6.5h-4A1.5 1.5 0 0 1 3 19z"/></g>
+    <text x="44" y="932" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#4B6257">Home</text>
+  </g></a>
+  <a href="02_Scan.svg"><g>
+    
+    <g transform="translate(121, 885)" fill="none" stroke="#4B6257" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5a2 2 0 0 1 2-2h2M14 3h2a2 2 0 0 1 2 2v2M4 17v2a2 2 0 0 0 2 2h2M14 21h2a2 2 0 0 0 2-2v-2"/><rect x="7.5" y="8" width="1.6" height="8"/><rect x="10.8" y="8" width="2.4" height="8"/><rect x="14.5" y="8" width="1.4" height="8"/></g>
+    <text x="132" y="932" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#4B6257">Scan</text>
+  </g></a>
+  <a href="03a_EcoScore_Red.svg"><g>
+    
+    <g transform="translate(209, 885)" fill="none" stroke="#4B6257" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="12" r="8"/><path d="M11 8v4l2.8 1.8"/></g>
+    <text x="220" y="932" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#4B6257">Score</text>
+  </g></a>
+  <a href="04_Swap.svg"><g>
+    
+    <g transform="translate(297, 885)" fill="none" stroke="#4B6257" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4l3 3-3 3M5 7h14M8 20l-3-3 3-3M19 17H5"/></g>
+    <text x="308" y="932" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#4B6257">Swap</text>
+  </g></a>
+  <a href="05_Points_Badges.svg"><g>
+    <rect x="362" y="881" width="68" height="32" rx="16" fill="#DDE0BC"/>
+    <g transform="translate(385, 885)" fill="none" stroke="#1B4E39" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3l2.6 5.3 5.8.8-4.2 4.1 1 5.8L11 16.2 5.8 19l1-5.8-4.2-4.1 5.8-.8z"/></g>
+    <text x="396" y="932" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="800" fill="#1B4E39">Points</text>
   </g></a>
 </g>
 
+<g id="Achievement_Popup_Overlay">
+  <rect x="0" y="0" width="440" height="956" fill="#0B1E17" fill-opacity="0.72"/>
+  <!-- Flowing Sustainability Ribbons &amp; Stitched Thread Arcs across screen -->
+  <path d="M-20 198 Q115 110 225 186 T465 148" fill="none" stroke="url(#ribbonGold)" stroke-width="7" stroke-linecap="round"/>
+  <path d="M-20 214 Q115 126 225 202 T465 164" fill="none" stroke="#22A06B" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round"/>
+  <path d="M-20 742 Q125 680 235 748 T465 706" fill="none" stroke="#FFC368" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M-20 756 Q125 694 235 762 T465 720" fill="none" stroke="#F7F3E4" stroke-width="2.2" stroke-dasharray="5 5" stroke-linecap="round"/>
+  <!-- Botanical leaves &amp; falling Eco-Coins -->
+  <g transform="translate(58,178) rotate(24) scale(1.15)" opacity="0.95">
+  <path d="M0 0 C12 -20 34 -26 52 -16 C42 4 22 14 0 0Z" fill="#22A06B"/>
+  <path d="M4 -2 C20 -8 34 -13 48 -15" stroke="#1B4E39" stroke-width="1.3" fill="none" opacity="0.5"/>
+  <path d="M8 -18 C14 -36 30 -44 44 -38 C38 -20 24 -12 8 -18Z" fill="#DDE0BC"/>
+  <path d="M-8 6 C-22 -8 -20 -28 -6 -38 C6 -24 6 -6 -8 6Z" fill="#22A06B" opacity="0.8"/>
+</g>
+  <g transform="translate(376,172) rotate(200) scale(1.15)" opacity="0.95">
+  <path d="M0 0 C12 -20 34 -26 52 -16 C42 4 22 14 0 0Z" fill="#DDE0BC"/>
+  <path d="M4 -2 C20 -8 34 -13 48 -15" stroke="#1B4E39" stroke-width="1.3" fill="none" opacity="0.5"/>
+  <path d="M8 -18 C14 -36 30 -44 44 -38 C38 -20 24 -12 8 -18Z" fill="#DDE0BC"/>
+  <path d="M-8 6 C-22 -8 -20 -28 -6 -38 C6 -24 6 -6 -8 6Z" fill="#DDE0BC" opacity="0.8"/>
+</g>
+  <g transform="translate(364,718) rotate(225) scale(1.0)" opacity="0.9">
+  <path d="M0 0 C12 -20 34 -26 52 -16 C42 4 22 14 0 0Z" fill="#22A06B"/>
+  <path d="M4 -2 C20 -8 34 -13 48 -15" stroke="#1B4E39" stroke-width="1.3" fill="none" opacity="0.5"/>
+  <path d="M8 -18 C14 -36 30 -44 44 -38 C38 -20 24 -12 8 -18Z" fill="#DDE0BC"/>
+  <path d="M-8 6 C-22 -8 -20 -28 -6 -38 C6 -24 6 -6 -8 6Z" fill="#22A06B" opacity="0.8"/>
+</g>
+  <circle cx="94" cy="140" r="16" fill="url(#coinGrad)" stroke="#1B4E39" stroke-width="2"/>
+  <text x="94" y="145" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="800" fill="#1B4E39">★</text>
+  <circle cx="348" cy="196" r="14" fill="url(#coinGrad)" stroke="#1B4E39" stroke-width="2"/>
+  <text x="348" y="201" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="800" fill="#1B4E39">★</text>
+  <circle cx="88" cy="726" r="15" fill="url(#coinGrad)" stroke="#1B4E39" stroke-width="2"/>
+  <text x="88" y="731" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="800" fill="#1B4E39">★</text>
+  <circle cx="356" cy="744" r="17" fill="url(#coinGrad)" stroke="#1B4E39" stroke-width="2"/>
+  <text x="356" y="749" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="800" fill="#1B4E39">★</text>
+
+  <!-- Central Pop-up Modal -->
+  <rect x="30" y="250" width="380" height="436" rx="28" fill="#F7F3E4" stroke="#FFDE59" stroke-width="2.5"/>
+  <path d="M30 278 Q30 250 58 250 H382 Q410 250 410 278 V414 H30 Z" fill="url(#forestGrad)"/>
+  <g transform="translate(376,304) rotate(205) scale(1.0)" opacity="0.35">
+  <path d="M0 0 C12 -20 34 -26 52 -16 C42 4 22 14 0 0Z" fill="#DDE0BC"/>
+  <path d="M4 -2 C20 -8 34 -13 48 -15" stroke="#1B4E39" stroke-width="1.3" fill="none" opacity="0.5"/>
+  <path d="M8 -18 C14 -36 30 -44 44 -38 C38 -20 24 -12 8 -18Z" fill="#DDE0BC"/>
+  <path d="M-8 6 C-22 -8 -20 -28 -6 -38 C6 -24 6 -6 -8 6Z" fill="#DDE0BC" opacity="0.8"/>
+</g>
+  <g transform="translate(66,398) rotate(-18) scale(0.85)" opacity="0.35">
+  <path d="M0 0 C12 -20 34 -26 52 -16 C42 4 22 14 0 0Z" fill="#22A06B"/>
+  <path d="M4 -2 C20 -8 34 -13 48 -15" stroke="#1B4E39" stroke-width="1.3" fill="none" opacity="0.5"/>
+  <path d="M8 -18 C14 -36 30 -44 44 -38 C38 -20 24 -12 8 -18Z" fill="#DDE0BC"/>
+  <path d="M-8 6 C-22 -8 -20 -28 -6 -38 C6 -24 6 -6 -8 6Z" fill="#22A06B" opacity="0.8"/>
+</g>
+  <circle cx="220" cy="316" r="38" fill="url(#coinGrad)" stroke="#F7F3E4" stroke-width="3.5"/>
+  <path d="M210 307 H230 V315 C230 322 225.5 326 220 326 C214.5 326 210 322 210 315 Z M210 309 H205 C205 315 207 318 210 318 M230 309 H235 C235 315 233 318 230 318 M220 326 V333 M213 333 H227" fill="none" stroke="#1B4E39" stroke-width="2.4" stroke-linecap="round"/>
+  <text x="220" y="376" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="800" letter-spacing="1.4" fill="#FFDE59">SUSTAINABLE MILESTONE UNLOCKED</text>
+  <text x="220" y="403" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="25" font-weight="700" fill="#F7F3E4">Eco-Champion Ribbon!</text>
+
+  <rect x="52" y="434" width="336" height="62" rx="16" fill="#DDE0BC" stroke="#1B4E39" stroke-opacity="0.16"/>
+  <text x="220" y="460" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="800" fill="#1B4E39">Reward Badge: Circular Champion ★</text>
+  <text x="220" y="481" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" fill="#162920">Every sustainable thread cuts textile waste &amp; dye water.</text>
+
+  <rect x="92" y="514" width="256" height="38" rx="19" fill="#FFECC9" stroke="#FFB340"/>
+  <text x="220" y="538" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="800" fill="#1B4E39">+50 Eco-Coins · 500 Total ★</text>
+
+  <a href="05_Points_Badges.svg"><g>
+    <rect x="52" y="576" width="336" height="52" rx="16" fill="#1B4E39"/>
+    <text x="220" y="607" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="800" fill="#FFDE59">Claim +50 Eco-Coins &amp; Continue →</text>
+  </g></a>
+  <text x="220" y="656" text-anchor="middle" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#4B6257">Tap button above or outside popup to return</text>
+</g>
 </svg>
