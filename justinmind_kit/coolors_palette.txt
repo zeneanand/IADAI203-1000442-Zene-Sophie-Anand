@@ -1,12 +1,11 @@
-SustainStyle Cohesive Palette (Coolors.co)
-URL: https://coolors.co/1b4e39-22a06b-dde0bc-f7f3e4-ffb340-ffde59-ffc368-e04f3e
+SustainStyle Cohesive Jewel-Botanical Palette (Coolors.co)
+URL: https://coolors.co/0f3d2e-148f77-e9c46a-f4a261-e76f51-faf7f2
 
-- Deep Forest (Primary Brand / CTAs): #1B4E39
-- Fresh Leaf (Eco-Friendly / Unlocked Badges): #22A06B
-- Muted Sage (Botanical Cards): #DDE0BC
-- Warm Cream (App Canvas): #F7F3E4
-- Marigold Amber (Scanner CTA / Yellow Dot): #FFB340
-- Sunbeam Yellow (Points Pill / Bright Accents): #FFDE59
-- Warm Peach (Daily Tip Highlight): #FFC368
-- Terracotta Red (High-Impact Alert): #E04F3E
-- Espresso Ink (Primary Text): #141C17
+- Deep Emerald Forest (Primary Brand / Headers): #0F3D2E
+- Vibrant Jade Teal (Eco-Friendly / Leaves / Unlocked): #148F77
+- Solar Gold (Eco-Coins / Points / Trophy / Ribbons): #E9C46A
+- Warm Marigold Amber (Moderate Yellow / Scanner CTA): #F4A261
+- Terracotta Coral (High-Impact Red / Vibrant Accent): #E76F51
+- Warm Alabaster (App Canvas): #FAF7F2
+- Soft Mist Mint (Subtle Card Tint): #EAF4F0
+- Deep Slate Ink (Primary Text): #1E2328

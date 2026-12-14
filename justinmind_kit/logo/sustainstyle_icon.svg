@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F3D2E"/>
+      <stop offset="100%" stop-color="#148F77"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="112" height="112" rx="30" fill="url(#bgGrad)"/>
+  <!-- Stitched circular thread loop -->
+  <circle cx="60" cy="60" r="42" fill="none" stroke="#E9C46A" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <!-- Botanical leaf + garment stitch -->
+  <path d="M84 32C54 32 34 52 34 82C64 82 84 62 84 32Z" fill="#EAF4F0"/>
+  <path d="M34 82C51 65 67 49 84 32" stroke="#0F3D2E" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="78" cy="78" r="9" fill="#F4A261"/>
+</svg>

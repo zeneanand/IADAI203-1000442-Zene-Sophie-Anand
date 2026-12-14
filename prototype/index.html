@@ -9,34 +9,29 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-studio: #EFECE3;
-      --bg-canvas: #F7F3E4;
+      --bg-studio: #E7ECE9;
+      --bg-canvas: #FAF7F2;
       --bg-card: #FFFFFF;
-      --bg-sage: #DDE0BC;
-      --forest: #1B4E39;
-      --leaf: #22A06B;
-      --amber-bright: #FFB340;
-      --yellow-bright: #FFDE59;
-      --peach-bright: #FFC368;
-      --red: #E04F3E;
-      --red-soft: #FDECEB;
-      --amber: #C97A00;
-      --amber-soft: #FFF4D6;
-      --green: #1B7A4B;
-      --green-soft: #E3F6EC;
-      --sky-soft: #E3F3F8;
-      --sky-ink: #176682;
-      --ink-primary: #141C17;
-      --ink-secondary: #48544B;
-      --ink-muted: #6C786E;
-      --border-hairline: rgba(27, 78, 57, 0.13);
-      --shadow-card: 0 2px 6px rgba(27, 78, 57, 0.06), 0 8px 18px -6px rgba(27, 78, 57, 0.08);
+      --mint-soft: #EAF4F0;
+      --forest: #0F3D2E;
+      --teal: #148F77;
+      --gold: #E9C46A;
+      --amber: #F4A261;
+      --coral: #E76F51;
+      --red-soft: #FDECE8;
+      --amber-soft: #FEF2E4;
+      --green-soft: #E3F6F1;
+      --ink-primary: #1E2328;
+      --ink-secondary: #4D585E;
+      --ink-muted: #707D84;
+      --border-hairline: rgba(15, 61, 46, 0.12);
+      --shadow-card: 0 2px 8px rgba(15, 61, 46, 0.06), 0 10px 24px -8px rgba(15, 61, 46, 0.10);
       --spring: cubic-bezier(0.16, 1, 0.3, 1);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg-studio);
+      background: linear-gradient(135deg, #E2EFEA 0%, #FAF7F2 55%, #FBECE4 100%);
       color: var(--ink-primary);
       min-height: 100vh;
       display: flex;
@@ -44,12 +39,11 @@
       justify-content: center;
       padding: 16px;
     }
-    body.embed-mode { padding: 0; margin: 0; background: transparent; min-height: 850px; }
     body.capture-mode { padding: 0; margin: 0; background: var(--bg-canvas); display: block; min-height: 844px; width: 390px; overflow: hidden; }
     .device-bezel {
       width: 414px; padding: 12px; border-radius: 48px;
-      background: linear-gradient(145deg, #1F342A, #101B16);
-      box-shadow: 0 24px 54px -14px rgba(17, 36, 27, 0.36), inset 0 1px 1px rgba(255,255,255,0.18);
+      background: linear-gradient(145deg, #16362B, #0B1E17);
+      box-shadow: 0 26px 60px -14px rgba(15, 61, 46, 0.38), inset 0 1px 1px rgba(255,255,255,0.2);
       flex-shrink: 0;
     }
     body.capture-mode .device-bezel { width: 390px; padding: 0; border-radius: 0; background: none; box-shadow: none; }
@@ -59,38 +53,37 @@
       display: flex; flex-direction: column;
     }
     body.capture-mode .app-shell { border-radius: 0; width: 390px !important; height: 844px !important; }
+
     .status-bar {
       height: 42px; padding: 12px 22px 0; display: flex;
       justify-content: space-between; align-items: center;
       font-size: 12px; font-weight: 700; background: var(--bg-canvas); position: relative; flex-shrink: 0;
     }
     .dynamic-island {
-      width: 92px; height: 22px; background: #101B16; border-radius: 999px;
+      width: 92px; height: 22px; background: #0B1E17; border-radius: 999px;
       position: absolute; left: 50%; top: 10px; transform: translateX(-50%);
     }
     .app-topbar {
-      padding: 8px 18px 10px; display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 18px 12px; display: flex; align-items: center; justify-content: space-between;
       background: var(--bg-canvas); border-bottom: 1px solid var(--border-hairline); flex-shrink: 0;
     }
-    .brand-lockup { display: flex; align-items: center; gap: 8px; cursor: pointer; }
-    .brand-mark { width: 30px; height: 30px; border-radius: 10px; background: var(--forest); display: grid; place-items: center; }
-    .brand-name { font-family: 'Fraunces', Georgia, serif; font-size: 19px; font-weight: 700; color: var(--forest); }
+    .brand-lockup { display: flex; align-items: center; gap: 9px; cursor: pointer; }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 11px;
+      background: linear-gradient(135deg, var(--forest), var(--teal));
+      display: grid; place-items: center; box-shadow: 0 3px 10px rgba(20, 143, 119, 0.25);
+    }
+    .brand-name { font-family: 'Fraunces', Georgia, serif; font-size: 19px; font-weight: 700; color: var(--forest); line-height: 1; }
+    .brand-sub { font-size: 8.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); margin-top: 2px; }
+
     .points-pill {
-      display: inline-flex; align-items: center; gap: 5px;
-      background: var(--yellow-bright); border: 1px solid rgba(27, 78, 57, 0.18);
-      color: var(--forest); padding: 5px 11px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 6px;
+      background: linear-gradient(135deg, var(--gold), var(--amber));
+      border: 1px solid rgba(15, 61, 46, 0.16);
+      color: var(--forest); padding: 6px 12px; border-radius: 999px;
       font-size: 12px; font-weight: 800; cursor: pointer;
+      box-shadow: 0 3px 10px rgba(244, 162, 97, 0.30);
     }
-    .mobile-top-tabs {
-      display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px;
-      padding: 8px 10px; background: #FFFFFF; border-bottom: 1px solid var(--border-hairline); flex-shrink: 0;
-    }
-    .top-tab {
-      border: none; background: #F7F3E4; color: var(--ink-secondary);
-      border-radius: 9px; padding: 6px 2px; font-size: 10px; font-weight: 700;
-      cursor: pointer; text-align: center; transition: all 140ms ease;
-    }
-    .top-tab.active { background: var(--forest); color: #FFFFFF; }
 
     .screens-viewport { flex: 1; overflow-y: auto; padding: 14px 16px 86px; scrollbar-width: none; position: relative; }
     .screens-viewport::-webkit-scrollbar { display: none; }
@@ -99,137 +92,196 @@
     @keyframes screenIn { from { opacity: 0; transform: translate3d(0, 6px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
 
     .leaf-banner {
-      background: linear-gradient(135deg, #1B4E39 0%, #24684C 100%);
-      color: #FFFFFF; border-radius: 18px; padding: 15px 16px; position: relative; overflow: hidden;
-      margin-bottom: 11px; box-shadow: 0 10px 22px -8px rgba(27, 78, 57, 0.34);
+      background: linear-gradient(135deg, #0F3D2E 0%, #148F77 100%);
+      color: #FFFFFF; border-radius: 20px; padding: 16px; position: relative; overflow: hidden;
+      margin-bottom: 12px; box-shadow: 0 12px 26px -8px rgba(15, 61, 46, 0.36);
     }
-    .leaf-decor { position: absolute; right: -8px; top: -8px; opacity: 0.25; pointer-events: none; }
-    .eyebrow { font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--yellow-bright); margin-bottom: 3px; }
-    .serif-title { font-family: 'Fraunces', Georgia, serif; font-size: 20px; line-height: 1.15; font-weight: 700; }
+    .leaf-decor { position: absolute; right: -8px; top: -10px; opacity: 0.26; pointer-events: none; }
+    .thread-decor { position: absolute; left: 0; bottom: 0; opacity: 0.3; pointer-events: none; }
+    .eyebrow { font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+    .serif-title { font-family: 'Fraunces', Georgia, serif; font-size: 21px; line-height: 1.15; font-weight: 700; }
 
     .card {
       background: var(--bg-card); border: 1px solid var(--border-hairline);
-      border-radius: 16px; padding: 13px 14px; box-shadow: var(--shadow-card); margin-bottom: 10px;
+      border-radius: 17px; padding: 13px 14px; box-shadow: var(--shadow-card); margin-bottom: 11px;
     }
-    .card-amber { background: linear-gradient(135deg, #FFF5DB, #FFE8B5); border: 1px solid rgba(255, 179, 64, 0.55); border-left: 5px solid var(--amber-bright); }
+    .card-coral {
+      background: linear-gradient(135deg, #FFF3EB 0%, #FFE4D4 100%);
+      border: 1px solid rgba(231, 111, 81, 0.42);
+      border-left: 5px solid var(--coral);
+    }
 
-    .stat-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
-    .stat-box { border-radius: 14px; padding: 10px 12px; border: 1px solid var(--border-hairline); cursor: pointer; }
-    .stat-lbl { font-size: 10px; font-weight: 800; text-transform: uppercase; color: var(--ink-secondary); display: flex; align-items: center; gap: 5px; }
-    .stat-val { font-family: 'Fraunces', serif; font-size: 18px; font-weight: 700; color: var(--forest); margin-top: 2px; }
+    .stat-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 11px; }
+    .stat-box { border-radius: 15px; padding: 11px 12px; border: 1px solid var(--border-hairline); cursor: pointer; transition: transform 140ms var(--spring); }
+    .stat-box:active { transform: scale(0.97); }
+    .stat-lbl { font-size: 10px; font-weight: 800; text-transform: uppercase; display: flex; align-items: center; gap: 5px; }
+    .stat-val { font-family: 'Fraunces', serif; font-size: 19px; font-weight: 700; color: var(--forest); margin-top: 2px; }
 
     .scanner-hero {
-      background: linear-gradient(155deg, #173F2E 0%, #1B4E39 100%);
-      color: #FFFFFF; border-radius: 18px; padding: 14px; margin-bottom: 11px;
+      background: linear-gradient(155deg, #0F3D2E 0%, #146E5B 100%);
+      color: #FFFFFF; border-radius: 20px; padding: 15px; margin-bottom: 11px;
     }
-    .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: rgba(255,255,255,0.12); padding: 4px; border-radius: 10px; margin-bottom: 10px; }
-    .mode-btn { border: none; background: transparent; color: rgba(255,255,255,0.84); font-size: 11px; font-weight: 700; padding: 6px; border-radius: 8px; cursor: pointer; }
-    .mode-btn.active { background: var(--yellow-bright); color: var(--forest); }
+    .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: rgba(255,255,255,0.14); padding: 4px; border-radius: 11px; margin-bottom: 11px; }
+    .mode-btn { border: none; background: transparent; color: rgba(255,255,255,0.85); font-size: 11px; font-weight: 700; padding: 6px; border-radius: 8px; cursor: pointer; }
+    .mode-btn.active { background: var(--gold); color: var(--forest); }
     .viewfinder {
-      height: 112px; border-radius: 12px; background: rgba(10, 22, 16, 0.5);
-      border: 1.5px dashed rgba(255, 222, 89, 0.6); position: relative;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; margin-bottom: 10px; overflow: hidden;
+      height: 116px; border-radius: 13px; background: rgba(8, 22, 17, 0.54);
+      border: 1.5px dashed rgba(233, 196, 106, 0.72); position: relative;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; margin-bottom: 11px; overflow: hidden;
     }
     .scan-laser {
       position: absolute; left: 14px; right: 14px; height: 2px;
-      background: linear-gradient(90deg, transparent, #FFDE59, #FFFFFF, #FFDE59, transparent);
+      background: linear-gradient(90deg, transparent, #E9C46A, #FFFFFF, #E9C46A, transparent);
       top: 18px; animation: laserSweep 2.2s ease-in-out infinite;
     }
-    @keyframes laserSweep { 0%, 100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(0,72px,0); } }
-    .barcode-bars { display: flex; align-items: center; gap: 2.5px; height: 34px; }
-    .barcode-bars span { display: block; height: 100%; background: rgba(255, 255, 255, 0.9); }
-    .barcode-digits { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.14em; color: var(--yellow-bright); margin-top: 6px; }
+    @keyframes laserSweep { 0%, 100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(0,74px,0); } }
+    .barcode-bars { display: flex; align-items: center; gap: 2.5px; height: 36px; }
+    .barcode-bars span { display: block; height: 100%; background: rgba(255, 255, 255, 0.92); }
+    .barcode-digits { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: 0.14em; color: var(--gold); margin-top: 6px; }
     .btn-scan-primary {
-      width: 100%; background: var(--amber-bright); color: var(--ink-primary); border: none; border-radius: 11px;
-      padding: 11px 12px; font-size: 12.5px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 7px;
+      width: 100%; background: linear-gradient(135deg, var(--gold), var(--amber));
+      color: var(--forest); border: none; border-radius: 12px;
+      padding: 11px 12px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 7px;
     }
-    .sample-tags { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+    .sample-tags { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 9px; }
     .sample-tag {
-      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
-      border-radius: 9px; padding: 7px 4px; color: #FFFFFF; font-size: 10px; font-weight: 700; text-align: center; cursor: pointer;
+      background: rgba(255,255,255,0.13); border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 9px; padding: 7px 4px; color: #FFFFFF; font-size: 10px; font-weight: 700; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center; gap: 4px;
     }
     .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
 
     .scan-item-row {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 9px 11px; background: #FFFFFF; border: 1px solid var(--border-hairline);
-      border-radius: 13px; margin-bottom: 7px; cursor: pointer;
+      padding: 10px 12px; background: #FFFFFF; border: 1px solid var(--border-hairline);
+      border-radius: 14px; margin-bottom: 8px; cursor: pointer; transition: transform 140ms var(--spring);
     }
-    .row-left { display: flex; align-items: center; gap: 9px; }
-    .row-icon { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; flex-shrink: 0; }
-    .score-chip { padding: 3px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 800; white-space: nowrap; }
-    .chip-red { background: var(--red-soft); color: var(--red); }
-    .chip-yellow { background: var(--amber-soft); color: var(--amber); }
-    .chip-green { background: var(--green-soft); color: var(--green); }
+    .scan-item-row:active { transform: scale(0.98); }
+    .row-left { display: flex; align-items: center; gap: 10px; }
+    .row-icon { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; flex-shrink: 0; }
+    .score-chip { padding: 4px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 800; white-space: nowrap; }
+    .chip-red { background: var(--red-soft); color: var(--coral); }
+    .chip-yellow { background: var(--amber-soft); color: #B8651B; }
+    .chip-green { background: var(--green-soft); color: var(--teal); }
 
     .tl-switcher { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
     .tl-btn {
       border: 1.5px solid var(--border-hairline); background: #FFFFFF; border-radius: 11px;
       padding: 7px 4px; font-size: 10.5px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
     }
-    .tl-btn.active-red { background: var(--red-soft); border-color: var(--red); color: var(--red); }
-    .tl-btn.active-yellow { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
-    .tl-btn.active-green { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+    .tl-btn.active-red { background: var(--red-soft); border-color: var(--coral); color: var(--coral); }
+    .tl-btn.active-yellow { background: var(--amber-soft); border-color: var(--amber); color: #B8651B; }
+    .tl-btn.active-green { background: var(--green-soft); border-color: var(--teal); color: var(--teal); }
 
     .traffic-banner { display: flex; align-items: center; justify-content: space-between; padding: 9px 11px; border-radius: 11px; margin-bottom: 11px; }
-    .traffic-banner.red { background: var(--red-soft); color: var(--red); }
-    .traffic-banner.yellow { background: var(--amber-soft); color: var(--amber); }
-    .traffic-banner.green { background: var(--green-soft); color: var(--green); }
-    .traffic-lights { display: flex; gap: 5px; background: rgba(255,255,255,0.85); padding: 4px 8px; border-radius: 999px; }
+    .traffic-banner.red { background: var(--red-soft); color: var(--coral); }
+    .traffic-banner.yellow { background: var(--amber-soft); color: #B8651B; }
+    .traffic-banner.green { background: var(--green-soft); color: var(--teal); }
+    .traffic-lights { display: flex; gap: 5px; background: rgba(255,255,255,0.88); padding: 4px 8px; border-radius: 999px; }
     .t-dot { width: 10px; height: 10px; border-radius: 50%; opacity: 0.22; }
-    .t-dot.r { background: var(--red); } .t-dot.y { background: var(--amber-bright); } .t-dot.g { background: var(--leaf); }
+    .t-dot.r { background: var(--coral); } .t-dot.y { background: var(--amber); } .t-dot.g { background: var(--teal); }
     .t-dot.lit { opacity: 1; }
 
     .metric-row { margin-bottom: 9px; }
     .metric-top { display: flex; justify-content: space-between; font-size: 11.5px; margin-bottom: 4px; }
-    .bar-track { height: 7px; background: #EDE7D6; border-radius: 999px; overflow: hidden; }
+    .bar-track { height: 7px; background: #EAE4D7; border-radius: 999px; overflow: hidden; }
     .bar-fill { height: 100%; border-radius: 999px; }
 
     .cta-primary {
-      width: 100%; background: var(--forest); color: #FFFFFF; border: none; border-radius: 13px;
-      padding: 11px 14px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+      width: 100%; background: linear-gradient(135deg, var(--forest), var(--teal)); color: #FFFFFF; border: none; border-radius: 13px;
+      padding: 12px 14px; font-size: 12.5px; font-weight: 700; cursor: pointer;
       display: flex; align-items: center; justify-content: center; gap: 7px;
+      box-shadow: 0 8px 18px -6px rgba(15, 61, 46, 0.35);
     }
-    .cta-yellow {
-      width: 100%; background: var(--yellow-bright); color: var(--forest); border: 1px solid rgba(27,78,57,0.18);
-      border-radius: 12px; padding: 9px 12px; font-size: 12px; font-weight: 800; cursor: pointer;
+    .cta-gold {
+      width: 100%; background: linear-gradient(135deg, var(--gold), var(--amber)); color: var(--forest); border: none;
+      border-radius: 12px; padding: 10px 12px; font-size: 12px; font-weight: 800; cursor: pointer;
       display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 8px;
     }
+
     .filter-row { display: flex; gap: 6px; overflow-x: auto; margin: 8px 0 10px; scrollbar-width: none; }
     .filter-chip { border: 1px solid var(--border-hairline); background: #FFFFFF; color: var(--ink-secondary); border-radius: 999px; padding: 5px 10px; font-size: 10.5px; font-weight: 700; white-space: nowrap; cursor: pointer; }
     .filter-chip.active { background: var(--forest); color: #FFFFFF; }
 
-    .btn-choose { background: var(--yellow-bright); color: var(--forest); border: 1px solid rgba(27,78,57,0.18); border-radius: 9px; padding: 7px 10px; font-size: 11px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
-    .btn-choose.chosen { background: var(--leaf); color: #FFFFFF; }
+    .btn-choose { background: linear-gradient(135deg, var(--gold), var(--amber)); color: var(--forest); border: none; border-radius: 9px; padding: 7px 11px; font-size: 11px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+    .btn-choose.chosen { background: var(--teal); color: #FFFFFF; }
 
-    .badges-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 8px; }
-    .badge-tile { border-radius: 12px; padding: 9px; border: 1px solid var(--border-hairline); background: #F5F1E3; font-size: 11px; }
-    .badge-tile.earned { background: var(--green-soft); border-color: rgba(34, 160, 107, 0.45); }
-    .badge-head { display: flex; align-items: center; gap: 6px; font-weight: 800; margin-bottom: 2px; }
+    .badges-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .badge-tile { border-radius: 13px; padding: 10px; border: 1px solid var(--border-hairline); background: #F5F2EC; font-size: 11px; }
+    .badge-tile.earned { background: var(--green-soft); border: 1.5px solid var(--teal); }
+    .badge-head { display: flex; align-items: center; gap: 6px; font-weight: 800; margin-bottom: 2px; color: var(--forest); }
 
-    .reward-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border-hairline); gap: 8px; font-size: 12px; }
+    .reward-row { display: flex; align-items: center; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid var(--border-hairline); gap: 8px; font-size: 12px; }
     .reward-row:last-child { border-bottom: none; }
-    .btn-redeem { background: var(--forest); color: #FFFFFF; border: none; border-radius: 8px; padding: 6px 9px; font-size: 10.5px; font-weight: 700; cursor: pointer; }
-    .btn-redeem.redeemed { background: var(--bg-sage); color: var(--forest); }
+    .reward-left { display: flex; align-items: center; gap: 9px; }
+    .reward-ico { width: 32px; height: 32px; border-radius: 10px; background: var(--mint-soft); color: var(--teal); display: grid; place-items: center; flex-shrink: 0; }
+    .btn-redeem { background: var(--forest); color: #FFFFFF; border: none; border-radius: 8px; padding: 7px 10px; font-size: 10.5px; font-weight: 700; cursor: pointer; }
+    .btn-redeem.redeemed { background: var(--mint-soft); color: var(--teal); }
 
     .feed-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--border-hairline); font-size: 11.5px; }
     .feed-row:last-child { border-bottom: none; }
 
     .bottom-nav {
-      position: absolute; bottom: 0; left: 0; right: 0; height: 70px;
-      background: #FFFFFF; border-top: 1px solid var(--border-hairline);
-      display: grid; grid-template-columns: repeat(5, 1fr); padding: 4px 6px 10px; z-index: 20;
+      position: absolute; bottom: 0; left: 0; right: 0; height: 74px;
+      background: rgba(255,255,255,0.96); backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border-hairline);
+      display: grid; grid-template-columns: repeat(5, 1fr); padding: 5px 6px 12px; z-index: 20;
     }
     .nav-btn { border: none; background: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 10px; font-weight: 700; color: var(--ink-muted); cursor: pointer; }
     .nav-btn.active { color: var(--forest); }
-    .nav-pill { padding: 3px 12px; border-radius: 999px; display: grid; place-items: center; }
-    .nav-btn.active .nav-pill { background: var(--bg-sage); }
+    .nav-pill { padding: 4px 12px; border-radius: 999px; display: grid; place-items: center; }
+    .nav-btn.active .nav-pill { background: var(--mint-soft); color: var(--teal); }
+
+    /* Sustainability Celebration Pop-Up + Ribbons, Stitched Threads & Eco-Coins */
+    .celebration-backdrop {
+      position: absolute; inset: 0; background: rgba(11, 30, 23, 0.72);
+      display: none; align-items: center; justify-content: center; padding: 18px; z-index: 80; overflow: hidden;
+    }
+    .celebration-backdrop.open { display: flex; }
+
+    .ribbon-threads-bg {
+      position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 1;
+    }
+    .coin-particle {
+      position: absolute; top: -28px; width: 22px; height: 22px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #FFF2B2, #E9C46A 60%, #D49337);
+      border: 1.5px solid #0F3D2E; color: #0F3D2E; font-size: 10px; font-weight: 900;
+      display: grid; place-items: center; animation: coinFall 2.4s linear infinite;
+    }
+    .leaf-particle {
+      position: absolute; top: -24px; width: 16px; height: 16px;
+      background: var(--teal); border-radius: 0 80% 0 80%;
+      animation: coinFall 2.8s linear infinite;
+    }
+    @keyframes coinFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(880px) rotate(320deg); opacity: 0.15; }
+    }
+
+    .achieve-modal {
+      width: 100%; background: #FFFFFF; border-radius: 24px; overflow: hidden; position: relative; z-index: 5;
+      isolation: isolate;
+      box-shadow: 0 24px 50px rgba(0,0,0,0.36); border: 2px solid var(--gold);
+      animation: popUp 300ms var(--spring) both;
+    }
+    @keyframes popUp { from { transform: scale(0.94) translateY(10px); } to { transform: scale(1) translateY(0); } }
+    .achieve-ribbon {
+      background: linear-gradient(135deg, var(--forest), var(--teal)); color: #FFFFFF;
+      padding: 18px 18px 14px; text-align: center; position: relative;
+    }
+    .achieve-badge-circle {
+      width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 8px;
+      background: linear-gradient(135deg, var(--gold), var(--amber));
+      color: var(--forest); display: grid; place-items: center;
+      border: 3px solid #FFFFFF; box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+    }
 
     .toast {
-      position: absolute; left: 14px; right: 14px; bottom: 78px; background: var(--forest); color: #FFFFFF;
-      padding: 9px 12px; border-radius: 11px; font-size: 11.5px; font-weight: 700;
+      position: absolute; left: 14px; right: 14px; bottom: 82px; background: var(--forest); color: #FFFFFF;
+      padding: 9px 12px; border-radius: 12px; font-size: 11.5px; font-weight: 700;
       opacity: 0; pointer-events: none; transition: opacity 200ms ease; z-index: 50; text-align: center;
+      border: 1px solid var(--gold);
     }
     .toast.show { opacity: 1; }
   </style>
@@ -239,77 +291,80 @@
     <div class="app-shell">
       <div class="status-bar"><span>9:41</span><div class="dynamic-island"></div><span>5G · 94%</span></div>
 
+      <!-- CLEAN TOP HEADER: LOGO + APP NAME + ECO-COINS PILL ONLY (Top tabs removed as requested) -->
       <header class="app-topbar">
         <div class="brand-lockup" onclick="go('home')">
           <div class="brand-mark">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFDE59" stroke-width="2.2" stroke-linecap="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#E9C46A" stroke-width="2.2" stroke-linecap="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
           </div>
-          <span class="brand-name">SustainStyle</span>
+          <div>
+            <div class="brand-name">SustainStyle</div>
+            <div class="brand-sub">Eco Fashion Assistant</div>
+          </div>
         </div>
-        <button class="points-pill" onclick="go('greenpoints')">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <button class="points-pill" onclick="go('greenpoints')" title="View Eco-Coins & Rewards">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5a3 3 0 1 0 0 5"/></svg>
           <span id="headerPoints">420</span> pts
         </button>
       </header>
-
-      <!-- TOPMOST NAVIGATION TABS -->
-      <div class="mobile-top-tabs">
-        <button class="top-tab active" data-tab="home" onclick="go('home')">Home</button>
-        <button class="top-tab" data-tab="scan" onclick="go('scan')">Scan</button>
-        <button class="top-tab" data-tab="score" onclick="go('score')">Score</button>
-        <button class="top-tab" data-tab="alternatives" onclick="go('alternatives')">Swap</button>
-        <button class="top-tab" data-tab="greenpoints" onclick="go('greenpoints')">Points</button>
-        <button class="top-tab" data-tab="closet" onclick="go('closet')">Closet</button>
-      </div>
 
       <main class="screens-viewport" id="viewport">
         <!-- 1. HOME -->
         <section id="home" class="screen active">
           <div class="leaf-banner">
-            <svg class="leaf-decor" width="110" height="110" viewBox="0 0 100 100" fill="none">
-              <path d="M85 15C50 15 25 40 25 75C60 75 85 50 85 15Z" fill="#DDE0BC"/>
-              <path d="M25 75C42 58 62 38 85 15" stroke="#FFDE59" stroke-width="3" stroke-linecap="round"/>
+            <svg class="leaf-decor" width="120" height="120" viewBox="0 0 100 100" fill="none">
+              <path d="M88 12C50 12 24 38 24 76C62 76 88 50 88 12Z" fill="#E9C46A"/>
+              <path d="M24 76C44 56 66 34 88 12" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <svg class="thread-decor" width="180" height="40" viewBox="0 0 180 40" fill="none">
+              <path d="M0 32 C45 8, 95 42, 180 14" stroke="#E9C46A" stroke-width="2" stroke-dasharray="5 4"/>
             </svg>
             <div class="eyebrow">Wear Better · Live Greener</div>
             <h1 class="serif-title">Good style. Better planet.</h1>
-            <p style="font-size:11.5px; opacity:0.9; margin-top:4px;">Scan garments, read simple traffic-light scores, and earn Reward Badges.</p>
+            <p style="font-size:11.5px; opacity:0.92; margin-top:4px;">Scan garments, read clear traffic-light scores, and earn Eco-Coins &amp; Reward Badges.</p>
           </div>
 
           <div class="stat-grid-2">
-            <div class="stat-box" style="background:var(--sky-soft)" onclick="go('closet')">
-              <div class="stat-lbl" style="color:var(--sky-ink)">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+            <div class="stat-box" style="background:var(--mint-soft)" onclick="go('closet')">
+              <div class="stat-lbl" style="color:var(--forest)">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
                 Water Saved
               </div>
               <div class="stat-val" id="homeWaterSaved">10,600 L</div>
             </div>
-            <div class="stat-box" style="background:#FFF6DB" onclick="go('greenpoints')">
-              <div class="stat-lbl" style="color:#8F5B00">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+            <div class="stat-box" style="background:#FEF5E4" onclick="go('greenpoints')">
+              <div class="stat-lbl" style="color:#9B5915">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#B8651B" stroke-width="2.2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
                 Reward Badges
               </div>
               <div class="stat-val" id="homeBadgesCount">0 / 6</div>
             </div>
           </div>
 
-          <div class="card card-amber">
-            <div style="font-size:11.5px; font-weight:800; color:#6D4200; display:flex; align-items:center; gap:5px">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6D4200" stroke-width="2.2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/></svg>
+          <div class="card card-coral">
+            <div style="font-size:11.5px; font-weight:800; color:#8A331E; display:flex; align-items:center; gap:6px">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8A331E" stroke-width="2.2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/></svg>
               Daily Impact Tip
             </div>
-            <div style="font-size:11.5px; color:#3D2C0F; margin-top:2px">One conventional cotton tee takes <strong>2,700 L of water</strong>. Scan or re-wear first!</div>
+            <div style="font-size:11.5px; color:#3F1D14; margin-top:2px">One conventional cotton tee takes <strong>2,700 L of water</strong>. Scan or re-wear first!</div>
           </div>
 
-          <button class="cta-primary" style="margin-bottom:11px" onclick="go('scan')">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFDE59" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-            Open Hybrid Barcode / OCR Scanner →
-          </button>
+          <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:8px;margin-bottom:12px">
+            <button class="cta-primary" onclick="go('scan')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E9C46A" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              Scan Garment
+            </button>
+            <button class="cta-gold" style="margin-top:0" onclick="go('closet')">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>
+              My Closet
+            </button>
+          </div>
 
           <div style="font-size:12.5px; font-weight:800; margin-bottom:7px; color:var(--forest)">Recent Garment Scans (Tap to inspect)</div>
           <div class="scan-item-row" onclick="selectAndView('poly_knit')">
             <div class="row-left">
               <div class="row-icon" style="background:var(--red-soft)">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E04F3E" stroke-width="2"><path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E76F51" stroke-width="2"><path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>
               </div>
               <div><div style="font-size:12.5px;font-weight:700">Ribbed Polyester Knit</div><div style="font-size:10.5px;color:var(--ink-muted)">Fast-Fashion · 13.9 kg CO₂e</div></div>
             </div>
@@ -318,7 +373,7 @@
           <div class="scan-item-row" onclick="selectAndView('blend_hoodie')">
             <div class="row-left">
               <div class="row-icon" style="background:var(--amber-soft)">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#C97A00" stroke-width="2"><path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#B8651B" stroke-width="2"><path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>
               </div>
               <div><div style="font-size:12.5px;font-weight:700">Cotton-Poly Hoodie</div><div style="font-size:10.5px;color:var(--ink-muted)">Blended · 7.8 kg CO₂e</div></div>
             </div>
@@ -327,7 +382,7 @@
           <div class="scan-item-row" onclick="selectAndView('linen_skirt')">
             <div class="row-left">
               <div class="row-icon" style="background:var(--green-soft)">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1B7A4B" stroke-width="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/></svg>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#148F77" stroke-width="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/></svg>
               </div>
               <div><div style="font-size:12.5px;font-weight:700">Organic Linen Skirt</div><div style="font-size:10.5px;color:var(--ink-muted)">GOTS Flax · 2.6 kg CO₂e</div></div>
             </div>
@@ -338,7 +393,7 @@
         <!-- 2. SCAN -->
         <section id="scan" class="screen">
           <div class="scanner-hero">
-            <div style="font-size:16px; font-weight:800; margin-bottom:8px; font-family:'Fraunces',serif">Meet your next piece.</div>
+            <div style="font-size:17px; font-weight:800; margin-bottom:8px; font-family:'Fraunces',serif">Meet your next piece.</div>
             <div class="mode-switch">
               <button class="mode-btn active" id="modeBarcode" onclick="setScanMode('barcode')">Barcode Scan</button>
               <button class="mode-btn" id="modeOcr" onclick="setScanMode('ocr')">Fabric Tag OCR</button>
@@ -353,14 +408,14 @@
               Scan Sample Garment (+10 pts)
             </button>
             <div class="sample-tags">
-              <button class="sample-tag" onclick="runScan('poly_knit')"><span class="dot" style="background:#E04F3E"></span>Knit · 34</button>
-              <button class="sample-tag" onclick="runScan('blend_hoodie')"><span class="dot" style="background:#FFB340"></span>Hoodie · 58</button>
-              <button class="sample-tag" onclick="runScan('linen_skirt')"><span class="dot" style="background:#22A06B"></span>Linen · 89</button>
+              <button class="sample-tag" onclick="runScan('poly_knit')"><span class="dot" style="background:#E76F51"></span>Knit · 34</button>
+              <button class="sample-tag" onclick="runScan('blend_hoodie')"><span class="dot" style="background:#F4A261"></span>Hoodie · 58</button>
+              <button class="sample-tag" onclick="runScan('linen_skirt')"><span class="dot" style="background:#148F77"></span>Linen · 89</button>
             </div>
           </div>
-          <div class="card" style="background:#EEF0D8">
+          <div class="card" style="background:var(--mint-soft)">
             <div style="font-size:12px;font-weight:800;color:var(--forest)">1-Tap Guest Scan (No Login Wall)</div>
-            <div style="font-size:11px;color:var(--ink-secondary);margin-top:3px">Tap any hangtag above to view its Red / Yellow / Green Eco-Score and automatically unlock your First Scan badge.</div>
+            <div style="font-size:11px;color:var(--ink-secondary);margin-top:3px">Tap any hangtag above to view its Red / Yellow / Green Eco-Score and trigger your First Scan Reward Badge celebration!</div>
           </div>
         </section>
 
@@ -368,9 +423,9 @@
         <section id="score" class="screen">
           <div style="font-size:11px;font-weight:800;color:var(--forest);margin-bottom:6px">Compare Traffic Light States (Red / Yellow / Green):</div>
           <div class="tl-switcher">
-            <button class="tl-btn" id="tlBtnRed" onclick="selectAndView('poly_knit')"><span class="dot" style="background:#E04F3E"></span>Red (34)</button>
-            <button class="tl-btn" id="tlBtnYellow" onclick="selectAndView('blend_hoodie')"><span class="dot" style="background:#FFB340"></span>Yellow (58)</button>
-            <button class="tl-btn" id="tlBtnGreen" onclick="selectAndView('linen_skirt')"><span class="dot" style="background:#22A06B"></span>Green (89)</button>
+            <button class="tl-btn" id="tlBtnRed" onclick="selectAndView('poly_knit')"><span class="dot" style="background:#E76F51"></span>Red (34)</button>
+            <button class="tl-btn" id="tlBtnYellow" onclick="selectAndView('blend_hoodie')"><span class="dot" style="background:#F4A261"></span>Yellow (58)</button>
+            <button class="tl-btn" id="tlBtnGreen" onclick="selectAndView('linen_skirt')"><span class="dot" style="background:#148F77"></span>Green (89)</button>
           </div>
 
           <div class="card">
@@ -380,7 +435,7 @@
             </div>
             <div style="display:flex;align-items:center;gap:12px;">
               <div style="min-width:68px;text-align:center;background:var(--bg-canvas);border-radius:12px;padding:10px 6px;">
-                <div id="scoreNum" style="font-family:'Fraunces',serif;font-size:24px;font-weight:700;color:#E04F3E;line-height:1;">34</div>
+                <div id="scoreNum" style="font-family:'Fraunces',serif;font-size:24px;font-weight:700;color:#E76F51;line-height:1;">34</div>
                 <div style="font-size:10px;font-weight:700;color:var(--ink-muted)">/ 100</div>
               </div>
               <div>
@@ -403,16 +458,16 @@
               <span>Cost-Per-Wear Calculator</span>
               <span id="cpwValue" style="color:var(--forest)">₹124 / wear (12 wears)</span>
             </div>
-            <input type="range" id="cpwSlider" min="5" max="60" value="12" oninput="updateCpw()" style="width:100%;accent-color:#1B4E39"/>
+            <input type="range" id="cpwSlider" min="5" max="60" value="12" oninput="updateCpw()" style="width:100%;accent-color:#148F77"/>
           </div>
 
           <button class="cta-primary" onclick="go('alternatives')">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFDE59" stroke-width="2.2"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#E9C46A" stroke-width="2.2"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/></svg>
             See Greener Swap Matches →
           </button>
-          <button class="cta-yellow" onclick="shareScore()">
+          <button class="cta-gold" onclick="shareScore()">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-            Share Eco-Score (+15 pts &amp; Badge)
+            Share Eco-Score (+15 Eco-Coins &amp; Badge)
           </button>
         </section>
 
@@ -431,14 +486,17 @@
 
         <!-- 5. POINTS & REWARD BADGES -->
         <section id="greenpoints" class="screen">
-          <div class="leaf-banner" style="padding:14px 16px">
+          <div class="leaf-banner" style="padding:15px 16px">
+            <svg class="thread-decor" width="220" height="44" viewBox="0 0 220 44" fill="none">
+              <path d="M0 36 C55 10, 125 46, 220 12" stroke="#E9C46A" stroke-width="2" stroke-dasharray="5 4"/>
+            </svg>
             <div class="eyebrow" id="gpLevelLabel">Level 3 · Circular Stylist</div>
-            <div style="font-family:'Fraunces',serif;font-size:28px;font-weight:700"><span id="gpTotalNum">420</span> pts</div>
-            <div style="height:7px;background:rgba(255,255,255,0.2);border-radius:999px;overflow:hidden;margin:6px 0"><div id="gpLevelBar" style="height:100%;width:70%;background:var(--yellow-bright)"></div></div>
-            <div style="font-size:10.5px;opacity:0.9" id="gpNextText">180 pts to Level 4</div>
+            <div style="font-family:'Fraunces',serif;font-size:29px;font-weight:700"><span id="gpTotalNum">420</span> Eco-Coins</div>
+            <div style="height:7px;background:rgba(255,255,255,0.22);border-radius:999px;overflow:hidden;margin:6px 0"><div id="gpLevelBar" style="height:100%;width:70%;background:var(--gold)"></div></div>
+            <div style="font-size:10.5px;opacity:0.92" id="gpNextText">80 pts to Eco-Champion Milestone (500)</div>
           </div>
 
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:10px">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:11px">
             <button class="btn-choose" onclick="logCircular(15,'Re-wore outfit')">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>
               Re-Wear (+15 pts)
@@ -450,15 +508,36 @@
           </div>
 
           <div class="card">
-            <div style="font-size:12.5px;font-weight:800">Reward Badges (<span id="badgeProgressText">0 / 6</span>)</div>
+            <div style="font-size:12.5px;font-weight:800;display:flex;align-items:center;gap:6px">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+              Reward Badges (<span id="badgeProgressText">0 / 6</span>)
+            </div>
             <div class="badges-grid" id="badgesGrid"></div>
           </div>
 
           <div class="card">
             <div style="font-size:12.5px;font-weight:800;margin-bottom:4px">Redeem Eco-Rewards</div>
-            <div class="reward-row"><div><strong>₹200 Tailor Voucher</strong><br><small style="color:var(--ink-muted)">400 pts · Mend instead of buying</small></div><button class="btn-redeem" id="rew1" onclick="redeemReward('rew1',400,'Tailor Voucher')">Redeem</button></div>
-            <div class="reward-row"><div><strong>15% Thrift Credit</strong><br><small style="color:var(--ink-muted)">350 pts · Partner pre-loved shops</small></div><button class="btn-redeem" id="rew2" onclick="redeemReward('rew2',350,'Thrift Credit')">Redeem</button></div>
-            <div class="reward-row"><div><strong>Plant 2 Mangroves</strong><br><small style="color:var(--ink-muted)">250 pts · Coastal restoration</small></div><button class="btn-redeem" id="rew3" onclick="redeemReward('rew3',250,'Plant 2 Mangroves')">Redeem</button></div>
+            <div class="reward-row">
+              <div class="reward-left">
+                <div class="reward-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg></div>
+                <div><strong>₹200 Tailor Voucher</strong><br><small style="color:var(--ink-muted)">400 pts · Mend instead of buying</small></div>
+              </div>
+              <button class="btn-redeem" id="rew1" onclick="redeemReward('rew1',400,'Tailor Voucher')">Redeem</button>
+            </div>
+            <div class="reward-row">
+              <div class="reward-left">
+                <div class="reward-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></div>
+                <div><strong>15% Thrift Credit</strong><br><small style="color:var(--ink-muted)">350 pts · Partner pre-loved shops</small></div>
+              </div>
+              <button class="btn-redeem" id="rew2" onclick="redeemReward('rew2',350,'Thrift Credit')">Redeem</button>
+            </div>
+            <div class="reward-row">
+              <div class="reward-left">
+                <div class="reward-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/></svg></div>
+                <div><strong>Plant 2 Mangroves</strong><br><small style="color:var(--ink-muted)">250 pts · Coastal restoration</small></div>
+              </div>
+              <button class="btn-redeem" id="rew3" onclick="redeemReward('rew3',250,'Plant 2 Mangroves')">Redeem</button>
+            </div>
           </div>
 
           <div class="card">
@@ -470,8 +549,8 @@
         <!-- 6. CLOSET / WARDROBE AUDITOR -->
         <section id="closet" class="screen">
           <h2 class="serif-title" style="font-size:19px">Digital Wardrobe Auditor</h2>
-          <p style="font-size:11.5px;color:var(--ink-secondary);margin:3px 0 10px">Track wears of clothes you already own and earn +15 pts per re-wear.</p>
-          <div class="card" style="background:#EEF0D8">
+          <p style="font-size:11.5px;color:var(--ink-secondary);margin:3px 0 10px">Track wears of clothes you already own and earn +15 Eco-Coins per re-wear.</p>
+          <div class="card" style="background:var(--mint-soft)">
             <div style="font-size:10.5px;font-weight:800;color:var(--forest);text-transform:uppercase">Wardrobe Eco Average</div>
             <div style="font-family:'Fraunces',serif;font-size:24px;font-weight:700;color:var(--forest)">68 / 100</div>
           </div>
@@ -483,8 +562,37 @@
         </section>
       </main>
 
+      <!-- SUSTAINABILITY ACHIEVEMENT POP-UP + RIBBON, THREADS & ECO-COINS -->
+      <div id="celebrationModal" class="celebration-backdrop" onclick="if(event.target===this) closeCelebration()">
+        <div class="ribbon-threads-bg" id="particlesLayer">
+          <svg width="390" height="844" viewBox="0 0 390 844" fill="none" style="position:absolute;inset:0">
+            <path d="M-20 120 C110 20, 260 210, 410 90" stroke="#E9C46A" stroke-width="5" stroke-opacity="0.85"/>
+            <path d="M-20 132 C110 32, 260 222, 410 102" stroke="#148F77" stroke-width="2.5" stroke-dasharray="6 5"/>
+            <path d="M-20 710 C130 610, 250 770, 410 660" stroke="#F4A261" stroke-width="4" stroke-opacity="0.8"/>
+            <path d="M-20 722 C130 622, 250 782, 410 672" stroke="#EAF4F0" stroke-width="2" stroke-dasharray="5 5"/>
+          </svg>
+        </div>
+        <div class="achieve-modal">
+          <div class="achieve-ribbon">
+            <div class="achieve-badge-circle" id="achieveIconWrap">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+            </div>
+            <div style="font-size:10px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold)">Sustainable Milestone Reached</div>
+            <h3 id="achieveTitle" style="font-family:'Fraunces',serif;font-size:21px;margin-top:3px">Achievement Unlocked!</h3>
+          </div>
+          <div style="padding:16px 18px 18px;text-align:center">
+            <p id="achieveDesc" style="font-size:12.5px;color:var(--ink-secondary);line-height:1.45;margin-bottom:12px"></p>
+            <div style="display:inline-flex;align-items:center;gap:6px;background:var(--mint-soft);color:var(--forest);padding:6px 14px;border-radius:999px;font-size:12px;font-weight:800;margin-bottom:14px">
+              <span id="achieveCoinsTag">+10 Eco-Coins Earned</span>
+            </div>
+            <button class="cta-primary" onclick="closeCelebration()">Awesome, Continue →</button>
+          </div>
+        </div>
+      </div>
+
       <div id="toast" class="toast"></div>
 
+      <!-- BOTTOM NAVIGATION BAR (Exclusive Screen Navigation) -->
       <nav class="bottom-nav">
         <button class="nav-btn active" data-tab="home" onclick="go('home')">
           <div class="nav-pill"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
@@ -516,8 +624,8 @@
         name: 'Ribbed Polyester Knit', price: 1490, score: 34, tier: 'red',
         tierLabel: 'RED · High Impact (Needs Swap)',
         summary: 'Made with 85% virgin polyester & high dye water waste. Swap for a pre-loved or organic knit.',
-        materials: ['85% Virgin Poly', 22, '#E04F3E'], carbon: ['13.9 kg CO₂e', 28, '#E04F3E'],
-        water: ['2,400 L', 40, '#FFB340'], labor: ['Unverified', 46, '#FFB340'],
+        materials: ['85% Virgin Poly', 22, '#E76F51'], carbon: ['13.9 kg CO₂e', 28, '#E76F51'],
+        water: ['2,400 L', 40, '#F4A261'], labor: ['Unverified', 46, '#F4A261'],
         alts: [
           { id: 'm1', cat: 'Pre-Loved Match', title: 'Vintage Merino Ribbed Knit', score: 94, price: '₹1,250', co2: '-88% CO₂', pts: 20 },
           { id: 'm2', cat: 'Certified Ethical', title: 'Organic Cotton Fisherman Knit', score: 88, price: '₹1,980', co2: '-71% CO₂', pts: 20 },
@@ -528,8 +636,8 @@
         name: 'Cotton-Poly Hoodie', price: 1899, score: 58, tier: 'yellow',
         tierLabel: 'YELLOW · Moderate Impact',
         summary: '60% conventional cotton / 40% polyester. Decent durability, but conventional cotton uses high water.',
-        materials: ['60% Cotton / 40% Poly', 54, '#FFB340'], carbon: ['7.8 kg CO₂e', 60, '#FFB340'],
-        water: ['1,650 L', 50, '#FFB340'], labor: ['Partial Audit', 68, '#22A06B'],
+        materials: ['60% Cotton / 40% Poly', 54, '#F4A261'], carbon: ['7.8 kg CO₂e', 60, '#F4A261'],
+        water: ['1,650 L', 50, '#F4A261'], labor: ['Partial Audit', 68, '#148F77'],
         alts: [
           { id: 'h1', cat: 'Pre-Loved Match', title: 'Pre-Loved Heavyweight Pullover', score: 95, price: '₹890', co2: '-91% CO₂', pts: 25 },
           { id: 'h2', cat: 'Certified Ethical', title: '100% Recycled Cotton Hoodie', score: 89, price: '₹1,950', co2: '-62% CO₂', pts: 20 }
@@ -539,8 +647,8 @@
         name: 'Organic Linen Skirt', price: 1850, score: 89, tier: 'green',
         tierLabel: 'GREEN · Eco-Friendly Choice',
         summary: '100% GOTS rain-fed flax linen with natural botanical dye and Fair Trade certified stitching.',
-        materials: ['100% GOTS Linen', 94, '#22A06B'], carbon: ['2.6 kg CO₂e', 88, '#22A06B'],
-        water: ['310 L Rain-Fed', 91, '#22A06B'], labor: ['Fair Trade', 84, '#22A06B'],
+        materials: ['100% GOTS Linen', 94, '#148F77'], carbon: ['2.6 kg CO₂e', 88, '#148F77'],
+        water: ['310 L Rain-Fed', 91, '#148F77'], labor: ['Fair Trade', 84, '#148F77'],
         alts: [
           { id: 'l1', cat: 'Pre-Loved Match', title: 'Pre-Loved Midi Flax Skirt', score: 96, price: '₹920', co2: '-89% CO₂', pts: 25 }
         ]
@@ -567,14 +675,37 @@
 
     let activeItemKey = 'poly_knit', currentFilter = 'all', points = 420, waterSaved = 10600;
     let scansCount = 0, highScoreScanned = false, circularCount = 0, sharedCount = 0;
-    const chosen = new Set(), redeemed = new Set(), unlocked = new Set();
+    const chosen = new Set(), redeemed = new Set(), unlocked = new Set(), milestones = new Set();
     const actions = [
       ['Scanned Organic Linen Skirt (89)', '+10 pts'],
       ['Swapped to Vintage Merino Knit', '+20 pts'],
       ['Re-wore Recycled Denim Jacket', '+15 pts']
     ];
 
-    function evalBadges() {
+    function triggerCelebration(title, desc, coinsText) {
+      document.getElementById('achieveTitle').textContent = title;
+      document.getElementById('achieveDesc').textContent = desc;
+      document.getElementById('achieveCoinsTag').textContent = coinsText;
+      const layer = document.getElementById('particlesLayer');
+      // Remove old particles while preserving the SVG threads
+      layer.querySelectorAll('.coin-particle, .leaf-particle').forEach(n => n.remove());
+      for (let i = 0; i < 14; i++) {
+        const isCoin = i % 2 === 0;
+        const p = document.createElement('div');
+        p.className = isCoin ? 'coin-particle' : 'leaf-particle';
+        if (isCoin) p.textContent = '$';
+        p.style.left = `${(i * 27 + 12) % 360}px`;
+        p.style.animationDelay = `${(i % 5) * 0.25}s`;
+        layer.appendChild(p);
+      }
+      document.getElementById('celebrationModal').classList.add('open');
+    }
+
+    function closeCelebration() {
+      document.getElementById('celebrationModal').classList.remove('open');
+    }
+
+    function evalBadges(coinDelta = 0) {
       const checks = {
         first_scan: scansCount >= 1, eco_80: highScoreScanned, swapper: chosen.size >= 1,
         rewear: circularCount >= 1, sharer: sharedCount >= 1, champ_500: points >= 500
@@ -590,12 +721,25 @@
         return `<div class="badge-tile ${ok ? 'earned' : ''}"><div class="badge-head">${BADGE_ICONS[id]}<span>${lbl}</span></div><div style="font-size:9.5px;color:var(--ink-secondary)">${ok ? 'Unlocked ✓' : desc}</div></div>`;
       }).join('');
       renderActions();
-      if (newly.length) showToast(`Unlocked Badge: ${newly.join(', ')}`);
+      if (newly.length) {
+        triggerCelebration(
+          `Achievement Unlocked: ${newly[0]}`,
+          `You earned ${newly.join(' & ')}! Every sustainable thread counts toward circular fashion.`,
+          coinDelta ? `+${coinDelta} Eco-Coins · ${points} Total` : `${points} Eco-Coins Total`
+        );
+      } else if (points >= 450 && !milestones.has(450)) {
+        milestones.add(450);
+        triggerCelebration(
+          '450 Eco-Coins Milestone!',
+          'You crossed 450 Eco-Coins! You are just 50 points away from Level 4 Eco-Champion.',
+          `+${coinDelta || 15} Eco-Coins · ${points} Total`
+        );
+      }
     }
 
     function renderActions() {
       document.getElementById('actionsFeed').innerHTML = actions.slice(0, 5).map(([a, d]) => {
-        const col = d.startsWith('+') || d === 'Badge' ? '#1B7A4B' : '#C97A00';
+        const col = d.startsWith('+') || d === 'Badge' ? '#148F77' : '#B8651B';
         return `<div class="feed-row"><span>${a}</span><strong style="color:${col}">${d}</strong></div>`;
       }).join('');
     }
@@ -608,24 +752,24 @@
     function go(id) {
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
       document.getElementById(id).classList.add('active');
-      document.querySelectorAll('.nav-btn, .top-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
       document.getElementById('viewport').scrollTop = 0;
     }
     function selectAndView(k) {
       activeItemKey = k;
       if (ITEMS[k].score >= 80) highScoreScanned = true;
-      renderItem(k); evalBadges(); go('score');
+      renderItem(k); evalBadges(0); go('score');
     }
     function runScan(k) {
       activeItemKey = k || 'poly_knit';
       scansCount += 1;
       if (ITEMS[activeItemKey].score >= 80) highScoreScanned = true;
       points += 10; actions.unshift([`Scanned ${ITEMS[activeItemKey].name}`, '+10 pts']);
-      updatePts(); renderItem(activeItemKey); evalBadges(); go('score');
-      showToast(`Scanned ${ITEMS[activeItemKey].name} (+10 pts)`);
+      updatePts(); renderItem(activeItemKey); evalBadges(10); go('score');
+      showToast(`Scanned ${ITEMS[activeItemKey].name} (+10 Eco-Coins)`);
     }
     function renderItem(k) {
-      const it = ITEMS[k], c = { red: '#E04F3E', yellow: '#C97A00', green: '#1B7A4B' }[it.tier];
+      const it = ITEMS[k], c = { red: '#E76F51', yellow: '#B8651B', green: '#148F77' }[it.tier];
       document.getElementById('tlBtnRed').className = 'tl-btn' + (it.tier === 'red' ? ' active-red' : '');
       document.getElementById('tlBtnYellow').className = 'tl-btn' + (it.tier === 'yellow' ? ' active-yellow' : '');
       document.getElementById('tlBtnGreen').className = 'tl-btn' + (it.tier === 'green' ? ' active-green' : '');
@@ -643,8 +787,7 @@
         document.getElementById(p + 'Bar').style.background = d[2];
       });
       document.getElementById('cpwSlider').value = it.tier === 'red' ? 12 : 40;
-      updateCpw();
-      renderAlts();
+      updateCpw(); renderAlts();
     }
     function updateCpw() {
       const it = ITEMS[activeItemKey];
@@ -654,8 +797,8 @@
     function shareScore() {
       sharedCount += 1; points += 15;
       actions.unshift([`Shared ${ITEMS[activeItemKey].name} Eco-Score`, '+15 pts']);
-      updatePts(); evalBadges();
-      showToast(`Shared ${ITEMS[activeItemKey].name} (+15 pts)`);
+      updatePts(); evalBadges(15);
+      showToast(`Shared ${ITEMS[activeItemKey].name} (+15 Eco-Coins)`);
     }
     function setAltFilter(f, btn) {
       currentFilter = f;
@@ -669,7 +812,7 @@
       document.getElementById('alternativesList').innerHTML = list.map(a => `
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center">
-            <div><div style="font-size:10px;font-weight:800;color:var(--forest);text-transform:uppercase">${a.cat}</div><div style="font-size:13.5px;font-weight:800">${a.title}</div></div>
+            <div><div style="font-size:10px;font-weight:800;color:var(--teal);text-transform:uppercase">${a.cat}</div><div style="font-size:13.5px;font-weight:800">${a.title}</div></div>
             <span class="score-chip chip-green">${a.score}/100</span>
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:7px;border-top:1px solid var(--border-hairline)">
@@ -684,11 +827,11 @@
       chosen.add(id); points += pts; waterSaved += 1800;
       actions.unshift([`Chose ${title}`, `+${pts} pts`]);
       document.getElementById('homeWaterSaved').textContent = `${waterSaved.toLocaleString()} L`;
-      updatePts(); renderAlts(); evalBadges();
+      updatePts(); renderAlts(); evalBadges(pts);
     }
     function logCircular(pts, lbl) {
       circularCount += 1; points += pts; actions.unshift([lbl, `+${pts} pts`]);
-      updatePts(); evalBadges(); showToast(`${lbl} (+${pts} pts)`);
+      updatePts(); evalBadges(pts); showToast(`${lbl} (+${pts} Eco-Coins)`);
     }
     function wearCloset(spanId, name) {
       const el = document.getElementById(spanId);
@@ -696,18 +839,19 @@
       logCircular(15, `Re-wore ${name}`);
     }
     function redeemReward(id, cost, lbl) {
-      if (redeemed.has(id) || points < cost) { showToast(points < cost ? `Need ${cost - points} more pts` : 'Already redeemed'); return; }
+      if (redeemed.has(id) || points < cost) { showToast(points < cost ? `Need ${cost - points} more Eco-Coins` : 'Already redeemed'); return; }
       redeemed.add(id); points -= cost;
       actions.unshift([`Redeemed: ${lbl}`, `-${cost} pts`]);
       const b = document.getElementById(id); b.classList.add('redeemed'); b.textContent = 'Unlocked ✓';
-      updatePts(); renderActions(); showToast(`Unlocked ${lbl}!`);
+      updatePts(); renderActions();
+      triggerCelebration(`Reward Redeemed: ${lbl}`, `Your eco-reward voucher is unlocked! Thank you for supporting circular fashion.`, `${points} Eco-Coins Remaining`);
     }
     function updatePts() {
       document.getElementById('headerPoints').textContent = points.toLocaleString();
       document.getElementById('gpTotalNum').textContent = points.toLocaleString();
-      const pct = Math.min(100, Math.round((points / 600) * 100));
+      const pct = Math.min(100, Math.round((points / 500) * 100));
       document.getElementById('gpLevelBar').style.width = pct + '%';
-      document.getElementById('gpNextText').textContent = points >= 600 ? 'Level 4 Unlocked: Eco-Champion!' : `${600 - points} pts to Level 4`;
+      document.getElementById('gpNextText').textContent = points >= 500 ? 'Level 4 Unlocked: Eco-Champion!' : `${500 - points} pts to Eco-Champion (500)`;
     }
     let tt;
     function showToast(m) {
@@ -716,8 +860,11 @@
     }
     const params = new URLSearchParams(window.location.search);
     if (params.get('capture') === '1') document.body.classList.add('capture-mode');
-    if (params.get('embed') === '1') document.body.classList.add('embed-mode');
-    renderItem(activeItemKey); updatePts(); evalBadges();
+    if (params.get('demo') === 'celebrate') {
+      scansCount = 1; points = 450; updatePts(); evalBadges(20);
+    } else {
+      renderItem(activeItemKey); updatePts(); evalBadges(0);
+    }
     if (params.get('screen')) go(params.get('screen'));
   </script>
 </body>

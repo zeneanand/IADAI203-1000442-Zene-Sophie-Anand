@@ -2,13 +2,14 @@
 
 **Student:** Zene Sophie Anand (`1000442` · Grade `12AI`)  
 **Course:** Critical and Creative Thinking (`IADAI203`)  
-**Color Palette (Coolors.co):** https://coolors.co/1b4e39-22a06b-dde0bc-f7f3e4-ffb340-ffde59-ffc368-e04f3e
+**Color Palette (Coolors.co):** https://coolors.co/0f3d2e-148f77-e9c46a-f4a261-e76f51-faf7f2  
+**Brand Logo & App Icon:** `justinmind_kit/logo/sustainstyle_logo.svg` & `sustainstyle_icon.svg`
 
 ---
 
 ## 1. Create the Justinmind Mobile Project
 1. Open **Justinmind** → **New Prototype** → **Mobile** → **iPhone 14 / 15 (`390 × 844 px`)**.
-2. Create **7 Screens** in the Screens panel:
+2. Create **8 Screens** in the Screens panel:
    - `01_Home`
    - `02_Scan`
    - `03a_EcoScore_Red`
@@ -16,6 +17,7 @@
    - `03c_EcoScore_Green`
    - `04_Swap`
    - `05_Points_Badges`
+   - `06_Achievement_Popup` (Sustainability ribbon, threads & Eco-Coins celebration)
 
 ---
 
@@ -48,11 +50,11 @@ Add **On Tap** events (using transparent **Hotspot** widgets or the pasted SVG g
 
 | Screen | Element Tapped | Justinmind Events |
 |---|---|---|
-| All Screens | `TopTab_home` / `Nav_home` | **Link To** → `01_Home` (Slide Right) |
-| All Screens | `TopTab_scan` / `Nav_scan` | **Link To** → `02_Scan` (Slide Left) |
-| All Screens | `TopTab_score` / `Nav_score` | **Link To** → `03a_EcoScore_Red` |
-| All Screens | `TopTab_swap` / `Nav_swap` | **Link To** → `04_Swap` |
-| All Screens | `TopTab_points` / `Nav_points` | **Link To** → `05_Points_Badges` |
+| All Screens | `Nav_home` / `Brand_Logo` | **Link To** → `01_Home` (Slide Right) |
+| All Screens | `Nav_scan` | **Link To** → `02_Scan` (Slide Left) |
+| All Screens | `Nav_score` | **Link To** → `03a_EcoScore_Red` |
+| All Screens | `Nav_swap` | **Link To** → `04_Swap` |
+| All Screens | `Nav_points` / `Header_Coins_Pill` | **Link To** → `05_Points_Badges` |
 | `01_Home` | `CTA_Open_Scanner` | **Link To** → `02_Scan` |
 | `01_Home` | `Ribbed Polyester Knit` row | **Link To** → `03a_EcoScore_Red` |
 | `01_Home` | `Cotton-Poly Hoodie` row | **Link To** → `03b_EcoScore_Yellow` |
@@ -64,7 +66,8 @@ Add **On Tap** events (using transparent **Hotspot** widgets or the pasted SVG g
 | `03a/b/c` | `CTA_See_Swaps` | **Link To** → `04_Swap` |
 | `04_Swap` | `Choose (+20 pts)` / `Choose (+25 pts)` | **Set Value** `GreenPoints = GreenPoints + 20`, `Badge_Swapper = true` → **Change Style** to `#22A06B` |
 | `05_Points_Badges` | `Re-Wear (+15 pts)` / `Repair (+30)` | **Set Value** `GreenPoints = GreenPoints + 15`, `Badge_ReWear = true` → **Show** `Re-Wear Pioneer` Unlocked state |
-| `05_Points_Badges` | `Redeem 400 / 350 / 250` | **Condition:** `GreenPoints >= cost` → **Set Value** `GreenPoints = GreenPoints - cost`, **Show** voucher popup |
+| `05_Points_Badges` | `Redeem 400 / 350 / 250` | **Condition:** `GreenPoints >= cost` → **Set Value** `GreenPoints = GreenPoints - cost` → **Link To** `06_Achievement_Popup` |
+| `06_Achievement_Popup` | `CTA_Continue` | **Link To** → `05_Points_Badges` (Fade) |
 
 ---
 
